@@ -1,0 +1,314 @@
+﻿@page "/Locations/{BparaId?}/{RestId?}/{CouponId?}/{Rtypeid?}/{CartParaId?}/{Address_Id?}"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Saved Address</h5>
+</div>
+
+<div class="page_content">
+    <!-- SEARCH BAR -->
+   @*  <div class="search-box mb-3">
+        <div class="input-group">
+            <input type="text" class="form-control search-input"
+                   placeholder="Search an area or address">
+            <span class="input-group-text search-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+        </div>
+    </div> *@
+
+    <!-- QUICK ACTION CARDS -->
+    <div class="d-flex gap-2 mb-4">
+        <a class="quick-card flex-fill" @onclick="GoToSelectedLocation">
+            @*  href="/SelectLocation" *@
+            <div class="quick-icon text-warning">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+            @*  <div class="quick-text">Use Current<br>Location</div> *@
+            <div class="quick-text">Add New Address </div>
+        </a>
+
+        @*   <button class="quick-card flex-fill">
+            <div class="quick-icon text-orange">
+                <i class="fa-solid fa-square-plus"></i>
+            </div>
+            <div class="quick-text">Add New<br>Address</div>
+        </button> *@
+
+        @*  <button class="quick-card flex-fill">
+            <div class="quick-icon text-success">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="quick-text">Request<br>Address</div>
+        </button> *@
+    </div>
+
+
+    <!-- SAVED ADDRESSES CARD -->
+    @* <section class="saved-card bg-white rounded-4 shadow-sm p-3 border">
+
+        @if (userAddressList.Any())
+        {
+            @foreach (var item in userAddressList)
+            {
+                <div class="address-row d-flex align-items-center mb-3  @(item.IS_DEFAULT == 1 ? "active-address" : "")" 
+                     @onclick="() => SelectAddress(item)">
+                    <div class="addr-icon-box me-3">
+                        <div class="addr-icon">
+                            <i class="fa fa-briefcase"></i> <br />
+                            <span class="addr-distance">8 m</span>
+                            @if (@item.IS_DEFAULT == 1)
+                            {
+                                <span class="addr-distance">Selected</span>
+                            }
+                           
+                        </div>
+
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center mb-1">
+                            @if (item.ADDRESS_LABLE != null)
+                            {
+                                <h6 class="mb-0 fw-semibold">@item.ADDRESS_LABLE</h6>
+                            }
+                            else
+                            {
+                                <h6 class="mb-0 fw-semibold">@item.AREA</h6>
+                            }
+                            @if (item.IS_DEFAULT == 1)
+                            {
+                                <span class="selected-pill ms-2">Selected</span>
+                            }
+                        </div>
+                        <p class="small text-muted mb-0">
+                            @item.ADDRESS_LINE1
+                        </p>
+                    </div>
+
+
+                    <button class="btn btn-link text-muted p-0 ms-2 remove_icon" @onclick:stopPropagation="true" @onclick="() => ShowDeletePopup(item.ADDRESS_ID)">
+                        <i class="fa fa-close" style="color:#FC6E5B"></i>
+                    </button>
+
+                </div>
+            }
+        }
+        <hr class="my-2">
+
+    </section> *@
+
+
+    <section class="saved-card bg-white rounded-4 shadow-sm p-3 border">
+        @if (userAddressList.Any())
+        {
+            @foreach (var item in userAddressList)
+            {
+                <div class="saved-address-card @(item.IS_DEFAULT == 1 ? "active-address" : "")"
+                     @onclick="() => SelectAddress(item)">
+
+                    <div class="address-top">
+
+                        <div class="address-left">
+
+                            <div class="address-title-row">
+                                <i class="fa fa-home address-home-icon"></i>
+
+                                @if (item.ADDRESS_LABLE != null)
+                                {
+                                    <h6>@item.ADDRESS_LABLE</h6>
+                                }
+                                else
+                                {
+                                    <h6>@item.AREA</h6>
+                                }
+
+                                @if (item.IS_DEFAULT == 1)
+                                {
+                                    <span class="default-badge">Default</span>
+                                }
+                            </div>
+
+                            <p class="address-text">
+                                @item.ADDRESS_LINE1
+                            </p>
+
+                        </div>
+
+                        <div class="address-actions">
+
+                            <button class="action-icon-btn"
+                                    @onclick:stopPropagation="true"
+                                    @onclick="() => EditAddress(item)">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+
+                            <button class="action-icon-btn delete-btn"
+                                    @onclick:stopPropagation="true"
+                                    @onclick="() => ShowDeletePopup(item.ADDRESS_ID)">
+                                <i class="fa fa-trash"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+    </section>
+</div>
+
+
+
+@if (showPopup)
+{
+    <div class="modal fade show" style="display:block;" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h5 class="text-orange">Are you sure you want to delete this address?</h5>
+                    <p>
+                        This action cannot be undone. Please confirm if you want to proceed.
+                    </p>
+
+                    <div class="text-end">
+                        <button type="button" class="modal-btn-cancel"
+                                @onclick="ClosePopup">
+                            No
+                        </button>
+
+                        <button type="button" class="modal-btn-success"
+                                @onclick="ConfirmDelete">
+                            Yes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- backdrop -->
+    <div class="modal-backdrop fade show"></div>
+}
+
+
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+
+    @* .saved-card .address-row {
+        padding: 10px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+    }
+    .saved-card .address-row.active-address {
+        border: 2px solid #3db87a !important;
+        background-color: #e8f8f0 !important;
+        } *@
+
+
+
+    .saved-address-card {
+        background: #fff;
+        border: 1px solid #ececec;
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 14px;
+        transition: 0.2s ease;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .saved-address-card.active-address {
+        border: 1.5px solid #38c172;
+        background: #f4fff8;
+    }
+
+    .address-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .address-left {
+        flex: 1;
+    }
+
+    .address-title-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 6px;
+    }
+
+    .address-home-icon {
+        color: #5c7cfa;
+        font-size: 13px;
+    }
+
+    .address-title-row h6 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    .default-badge {
+        background: #d8fff0;
+        color: #13a36b;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 30px;
+    }
+
+    .address-text {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #666;
+    }
+
+    .address-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .action-icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid #ececec;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #777;
+        transition: 0.2s;
+    }
+
+        .action-icon-btn i {
+            font-size: 13px;
+        }
+
+        .action-icon-btn:hover {
+            background: #f7f7f7;
+        }
+
+    .delete-btn {
+        color: #ff5b5b;
+    }
+
+        .delete-btn:hover {
+            background: #fff2f2;
+        }
+</style>

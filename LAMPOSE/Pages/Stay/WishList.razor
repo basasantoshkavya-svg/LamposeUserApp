@@ -1,0 +1,131 @@
+﻿@page "/Stay/WishList/{PTypeId?}"
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">WishList</h5>
+</div>
+
+
+<div class="page_content">
+
+    <div class="row g-0">
+      
+    <!-- Card 1 -->
+    @foreach (var items in GridData)
+        {
+            <div class="col-12 mb-3">
+                <div class="listing-card card-wrapper">
+                <!-- Carousel -->
+                <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+                    <!-- Indicators/dots -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+                    </div>
+
+                    <!-- The slideshow/carousel -->
+                    <div class="carousel-inner" >
+                            @if (items.Images != null && items.Images.Any())
+                            {
+                                int i = 0;
+                                foreach (var img in items.Images)
+                                {
+                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                        <img src="@img.IMAGE_URL" class="d-block slide-cart-ing" style="width:100%">
+                                    </div>
+                                    i++;
+                                }
+                            }
+                            else
+                            {
+                                <div class="carousel-item active">
+                                    <img src="default.jpg" class="d-block slide-cart-ing" style="width:100%">
+                                </div>
+                            }
+                    </div>
+
+                    <!-- Left and right controls/icons -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+
+
+                <div class="offer-badge"> 25% <small style="font-weight:700; font-size:.62rem;">OFF</small></div>
+
+               
+                    <div class="card-body">
+                        <div class="position-relative  stay-fav-icon ">
+                            <div class="property-reviews justify-content-end">
+
+
+                                <i class="fa fa-heart favorite-icon @(items.STATUS == 1 ? "text-danger" : "text-white")"
+                                   style="font-size:18px; cursor:pointer;z-index:1; "
+                                   @onclick="() => ToggleFavourite(items)"
+                                   @onclick:stopPropagation="true"></i>
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex gap-2 justify-content-between align-items-baseline">
+                                <label class="listing-title w-75 m-0">@items.PROPERTY_NAME</label><br />
+                                <span class="rating">★  @items.AVERAGE_RATING <small class="text-muted"></small></span>
+                            </div>
+
+                            
+                            @* <span class="status-available m-0"> @items.AVAILABILITY_STATUS</span> *@
+                        </div>
+                        @* <div class="listing-title">Green Valley Hostel</div>
+                        <div class="status-available">Available</div> *@
+
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="price">₹2500/month</div>
+                            <span>Check Availability  -></span>
+                        </div>
+
+                    </div>
+
+            </div>
+        </div>
+        }
+    
+    <!-- Card 2 -->
+        @*     <div class="col-12 mb-3">
+            <div class="listing-card card-wrapper">
+                <img src="https://picsum.photos/id/1025/900/400" class="card-img-top" alt="room 2">
+                <div class="offer-badge"> 25% <small style="font-weight:700; font-size:.62rem;">OFF</small></div>
+
+                <div class="card-body">
+                    <div class="d-flex gap-2 justify-content-between align-items-baseline">
+                        <div>
+                            <label class="listing-title w-100 m-0">Green Valley Hostel </label><br />
+                            <p class="m-0 fs-7 text-muted">Dwarakanagar 2nd Lane, Vishakapatnam</p>
+                        </div>
+                        <span class="status-available m-0"> Available </span>
+                    </div>
+
+                    <div class="price">₹3000/month</div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="rating">★ 4.2 <small class="text-muted"> (15 Reviews)</small></span>
+                        <i class="fa fa-heart hrt-active" style="font-size:18px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+
+
+
+
+    <!-- More cards can go here -->
+</div>
+
+</div>

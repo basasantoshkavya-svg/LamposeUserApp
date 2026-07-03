@@ -1,0 +1,102 @@
+﻿@page "/OrderTracking"
+
+
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Track Order</h5>
+</div>
+
+<div class="page_content">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <div>
+                <div class="fw-semibold">Sunshine Hostel Mess</div>
+                <small class="text-muted">Siripuram, Vizag</small>
+            </div>
+
+            <span class="badge bg-warning text-dark">Preparing</span>
+            <span class="badge bg-success text-white">Delivered</span>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between small text-muted">
+            <span>Ordered at 12:15 PM</span>
+            <span>ETA 12:40 PM</span>
+        </div>
+    </div>
+
+
+    <div class="card-body d-flex align-items-center justify-content-between my-3">
+        <div class="d-flex align-items-center">
+            <div class="rider-avatar">👨&zwj;🍳</div>
+
+            <div class="ms-2">
+                <div class="fw-semibold">Ravi Kumar</div>
+                <small class="text-muted">Delivery Partner</small>
+            </div>
+        </div>
+
+        <button class="btn call-btn">Call</button>
+    </div>
+
+
+    <!-- Tracking Timeline -->
+
+    <div class="card tracking-card">
+        <div class="card-body">
+            <div class="timeline">
+                <div class="step completed">
+                    <div class="dot"></div>
+                    <div class="content">
+                        <div class="fw-semibold">Order Placed</div>
+                        <small class="text-muted">12:15 PM</small>
+                    </div>
+                </div>
+
+                <div class="step completed">
+                    <div class="dot"></div>
+                    <div class="content">
+                        <div class="fw-semibold">Restaurant Accepted</div>
+                        <small class="text-muted">12:17 PM</small>
+                    </div>
+                </div>
+
+                <div class="step active">
+                    <div class="dot"></div>
+                    <div class="content">
+                        <div class="fw-semibold">Preparing Food</div>
+                        <small class="text-muted">In Progress</small>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="dot"></div>
+                    <div class="content">
+                        <div class="fw-semibold">Out for Delivery</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="dot"></div>
+                    <div class="content">
+                        <div class="fw-semibold">Delivered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card tracking-card mt-3">
+        <div class="map-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d7600.732077545385!2d83.30310740640964!3d17.727383915258347!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e9!4m3!3m2!1d17.7263494!2d83.3062252!4m5!1s0x3a39433c82d5b26b%3A0x4a59468a9961e828!2sSampath%20Software%20Solutions%2C%203rd%20floor%2C%20Isnar%20Plaza%2C%20Opp.%20HDFC%20Bank%2C%20Dwaraka%20Nagar%2C%20Visakhapatnam%2C%20Andhra%20Pradesh%20530016!3m2!1d17.7263849!2d83.30608079999999!5e0!3m2!1sen!2sin!4v1772790745282!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+</div>   

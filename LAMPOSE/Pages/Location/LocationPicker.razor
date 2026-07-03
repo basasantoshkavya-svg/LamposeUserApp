@@ -1,0 +1,287 @@
+﻿@*
+Location/LocationPicker.razor 
+ @page "/select-location"
+@inject IJSRuntime JS
+
+<h3>Select Delivery Location</h3>
+
+<div style="margin-bottom:10px">
+
+    <input @bind="SearchText"
+           placeholder="Search area or street"
+           style="width:250px;padding:6px" />
+
+    <button @onclick="SearchAddress">Search</button>
+
+    <button @onclick="DetectLocation">Use My Location</button>
+
+</div>
+
+@if (!string.IsNullOrEmpty(LocationErrorMessage))
+{
+    <div style="color:red;margin-bottom:10px">
+
+        <b>@LocationErrorMessage</b>
+
+        <br /><br />
+
+        Enable location permission:
+
+        <br />
+
+        1️⃣ Click 🔒 icon near browser address bar
+
+        <br />
+
+        2️⃣ Open Site Settings
+
+        <br />
+
+        3️⃣ Allow Location
+
+        <br /><br />
+
+        Then click <b>Use My Location</b> again.
+
+    </div>
+}
+
+<div id="map" style="height:450px;"></div>
+
+<br />
+
+<div>
+
+    <b>Latitude:</b> @Latitude <br />
+    <b>Longitude:</b> @Longitude <br />
+    <b>Address:</b> @Address
+
+</div>
+
+<br />
+
+<button class="btn btn-primary">Save Address</button>
+
+@code {
+
+    string SearchText = "";
+
+    double Latitude;
+    double Longitude;
+
+    string Address = "";
+
+    string LocationErrorMessage = "";
+
+    DotNetObjectReference<LocationPicker>? objRef;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            objRef = DotNetObjectReference.Create(this);
+
+            await JS.InvokeVoidAsync(
+                "initLocationMap",
+                objRef
+            );
+        }
+    }
+
+    async Task SearchAddress()
+    {
+        LocationErrorMessage = "";
+
+        await JS.InvokeVoidAsync(
+            "searchLocation",
+            SearchText
+        );
+    }
+
+    async Task DetectLocation()
+    {
+        LocationErrorMessage = "";
+
+        await JS.InvokeVoidAsync(
+            "getCurrentLocation"
+        );
+    }
+
+    [JSInvokable]
+    public void ReceiveLocation(double lat, double lng, string address)
+    {
+        Latitude = lat;
+        Longitude = lng;
+        Address = address;
+
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void LocationError(string message)
+    {
+        LocationErrorMessage = message;
+
+        StateHasChanged();
+    }
+
+} *@
+
+
+@page "/select-location"
+@inject IJSRuntime JS
+@inject Blazored.LocalStorage.ILocalStorageService localStorage
+<h3>Select Delivery Location</h3>
+
+<div style="margin-bottom:10px">
+
+    <input @bind="SearchText"
+           placeholder="Search area or street"
+           style="width:250px;padding:6px" />
+
+    <button @onclick="SearchAddress">Search</button>
+
+    <button @onclick="DetectLocation">
+        Use My Location
+    </button>
+
+</div>
+
+@if (!string.IsNullOrEmpty(LocationErrorMessage))
+{
+    <div style="color:red">
+
+        <b>@LocationErrorMessage</b>
+
+        <br /><br />
+
+        Enable location permission:
+
+        <br />
+
+        1️⃣ Click 🔒 icon near browser address bar
+
+        <br />
+
+        2️⃣ Open Site Settings
+
+        <br />
+
+        3️⃣ Allow Location
+
+        <br /><br />
+
+        Then click <b>Use My Location</b> again.
+
+    </div>
+}
+
+<div id="map" style="height:450px;"></div>
+
+<br />
+
+<div>
+    <b>Address :</b> @Address <br />
+    <b>Landmark :</b> @Landmark <br />
+    <b>Area :</b> @Area <br />
+    <b>City :</b> @City <br />
+    <b>Pincode :</b> @Pincode <br />
+    <b>Latitude :</b> @Latitude <br />
+    <b>Longitude :</b> @Longitude
+
+</div>
+
+<br />
+
+<button class="btn btn-primary">
+    Save Address
+</button>
+
+@code {
+
+    string SearchText = "";
+    string Address = "";
+    string Landmark = "";
+    string Area = "";
+    string City = "";
+    string Pincode = "";
+
+    double Latitude;
+    double Longitude;
+
+    string LocationErrorMessage = "";
+
+    DotNetObjectReference<LocationPicker>? objRef;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            objRef = DotNetObjectReference.Create(this);
+
+            await JS.InvokeVoidAsync(
+            "initLocationMap",
+            objRef
+            );
+        }
+    }
+
+    async Task SearchAddress()
+    {
+        LocationErrorMessage = "";
+
+        await JS.InvokeVoidAsync(
+        "searchLocation",
+        SearchText
+        );
+    }
+
+    async Task DetectLocation()
+    {
+        LocationErrorMessage = "";
+
+        await JS.InvokeVoidAsync(
+        "getCurrentLocation"
+        );
+    }
+    [JSInvokable]
+    public async Task ReceiveLocation(
+        double lat,
+        double lng,
+        string address,
+        string landmark,
+        string area,
+        string city,
+        string pincode)
+    {
+        Latitude = lat;
+        Longitude = lng;
+
+        Address = address;
+        Landmark = landmark;
+        Area = area;
+        City = city;
+        Pincode = pincode;
+
+        await localStorage.SetItemAsync(
+            "CurrentLatitude",
+            lat);
+
+        await localStorage.SetItemAsync(
+            "CurrentLongitude",
+            lng);
+
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void LocationError(string message)
+    {
+
+        LocationErrorMessage = message;
+
+        StateHasChanged();
+
+    }
+
+}

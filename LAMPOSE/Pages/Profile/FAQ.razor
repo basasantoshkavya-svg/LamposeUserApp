@@ -1,0 +1,169 @@
+﻿@page "/FAQ"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">FAQ</h5>
+</div>
+
+<div class="page_content">
+    <div class="search_input">
+        <i class="fa fa-search search_icon"></i>
+        <input type="search" class="form-control search_bar" placeholder="search.." />
+        @* <i class="fa fa-map-marker location_icon"></i> *@
+        <i class="fa fa-location-dot location_icon"></i>
+    </div>
+
+
+    <!-- Filters -->
+    <div class="filters d-flex">
+        <div>
+            <label class="chip faq_active"> All </label>
+            <label class="chip"> General </label>
+            <label class="chip"> Booking </label>
+            <label class="chip"> Food </label>
+            <label class="chip"> Payment </label>
+           
+        </div>
+        
+
+
+        @* <div class="chip">Sharing</div>
+        <div class="chip">Price</div>
+        <div class="chip">Location</div> *@
+    </div>
+
+
+    <!-- 1: GENERAL -->
+    <div class="faq-card">
+        <button class="faq-header" data-bs-toggle="collapse" data-bs-target="#faq1"
+                aria-expanded="false" aria-controls="faq1">
+            <div class="faq-question">What is Lampose?</div>
+            <div>
+                <span class="badge selected-pill">GENERAL</span>
+                <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </div>
+        </button>
+        <div id="faq1" class="collapse faq-collapse">
+            <div class="faq-body">
+                Lampose is an accommodation and food management platform where you can
+                discover hostels, PGs and mess services, compare options, and manage
+                your bookings and food orders in one place.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 2: BOOKINGS -->
+    <div class="faq-card">
+        <button class="faq-header" data-bs-toggle="collapse" data-bs-target="#faq2">
+            <div class="faq-question">How do I book a hostel?</div>
+            <div>
+                <span class="badge selected-pill">BOOKINGS</span>
+                <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </div>
+        </button>
+        <div id="faq2" class="collapse faq-collapse">
+            <div class="faq-body">
+                Search for your preferred area, open a property, check room details
+                and price, then tap <strong>Complete Booking</strong>. Fill your
+                details, pay the advance (if needed) and your booking appears under
+                <strong>My Bookings</strong>.
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-card">
+        <button class="faq-header" data-bs-toggle="collapse" data-bs-target="#faq3">
+            <div class="faq-question">Can I cancel my hostel booking?</div>
+            <div>
+                <span class="badge selected-pill">BOOKINGS</span>
+                <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </div>
+        </button>
+        <div id="faq3" class="collapse faq-collapse">
+            <div class="faq-body">
+                Yes. Go to <strong>My Bookings &gt; Stay Bookings</strong>, open the
+                reservation and choose <strong>Cancel Booking</strong>. Any charges
+                depend on the hostel’s cancellation policy shown on the booking page.
+            </div>
+        </div>
+    </div>
+
+    <!-- 3: FOOD -->
+    <div class="faq-card">
+        <button class="faq-header" data-bs-toggle="collapse" data-bs-target="#faq4">
+            <div class="faq-question">How does food delivery work?</div>
+            <div>
+                <span class="badge selected-pill">FOOD</span>
+                <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </div>
+        </button>
+        <div id="faq4" class="collapse faq-collapse">
+            <div class="faq-body">
+                Order from partner kitchens or hostel mess, confirm delivery address,
+                then pay online or COD. You can track the status from the
+                <strong>Food Orders</strong> tab.
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-card">
+        <button class="faq-header" data-bs-toggle="collapse" data-bs-target="#faq5">
+            <div class="faq-question">What are mess services?</div>
+            <div>
+                <span class="badge selected-pill">FOOD</span>
+                <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </div>
+        </button>
+
+        <div id="faq5" class="collapse faq-collapse">
+            <div class="faq-body">
+                Mess services provide daily or monthly meal plans from your hostel or
+                nearby kitchens. You can subscribe to plans, view menus, and pause or
+                resume meals directly through the app.
+            </div>
+        </div>
+    </div>
+
+    <!-- 4: PAYMENT -->
+    <div class="faq-card">
+        <button class="faq-header" data-bs-toggle="collapse" data-bs-target="#faq6">
+            <div class="faq-question">What payment methods do you accept?</div>
+            <div>
+                <span class="badge selected-pill">PAYMENT</span>
+                <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </div>
+            
+        </button>
+        <div id="faq6" class="collapse faq-collapse">
+            <div class="faq-body">
+                You can pay using UPI, debit/credit cards, net banking and supported
+                wallets. Available options may vary depending on your location.
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-card">
+        <button class="faq-header" data-bs-toggle="collapse" data-bs-target="#faq7">
+            <div class="faq-question">Is my payment information secure?</div>
+            <div>
+                <span class="badge selected-pill">PAYMENT</span>
+                <i class="fa-solid fa-chevron-down faq-chevron"></i>
+            </div>
+           
+        </button>
+        <div id="faq7" class="collapse faq-collapse">
+            <div class="faq-body">
+                Yes. All payments are processed via PCI-DSS compliant gateways.
+                Lampose does not store your full card or UPI numbers—only masked,
+                tokenized details are kept for faster future payments.
+            </div>
+        </div>
+    </div>
+
+
+</div>

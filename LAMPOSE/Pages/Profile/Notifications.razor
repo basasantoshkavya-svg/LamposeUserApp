@@ -1,0 +1,216 @@
+﻿@page "/Notifications"
+
+
+
+
+<!-- HEADER -->
+<header class="d-flex align-items-center justify-content-between px-3 py-3 border-bottom bg-white">
+   
+    <button class="btn btn-link p-0 text-dark me-2">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    
+    <h5 class="m-0 fw-semibold">Notifications</h5>
+
+    <button class="btn btn-link p-0 text-orange fw-semibold small">
+        Mark all read
+    </button>
+</header>
+
+
+<!-- TABS -->
+<ul class="nav nav-tabs notif-tabs bg-white px-2" id="notifTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#tab-all" type="button" role="tab">
+            All (8)
+        </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="food-tab" data-bs-toggle="tab" data-bs-target="#tab-food" type="button" role="tab">
+            Food (4)
+        </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="stay-tab" data-bs-toggle="tab" data-bs-target="#tab-stay" type="button" role="tab">
+            Stay (4)
+        </button>
+    </li>
+</ul>
+
+
+<!-- CLEAR ALL -->
+<div class="px-3 py-2 bg-white d-flex justify-content-end">
+    <button class="btn btn-clear-all">
+        <i class="fa-regular fa-trash-can me-1"></i> Clear All
+    </button>
+</div>
+
+
+
+<!-- TAB PANES -->
+<div class="tab-content px-2 pb-5">
+
+    <!-- ALL -->
+    <div class="tab-pane fade show active" id="tab-all">
+
+        <div class="notif-card notif-food">
+            <div class="notif-icon food">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">Order Delivered</div>
+                <div class="small text-muted">Your Biryani has been delivered successfully</div>
+                <div class="small text-muted mt-1">5 min ago</div>
+            </div>
+            <span class="notif-dot"></span>
+        </div>
+
+        <div class="notif-card notif-stay">
+            <div class="notif-icon stay">
+                <i class="fa-solid fa-house"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">Booking Confirmed</div>
+                <div class="small text-muted">Your booking for Dec 10–15 is confirmed</div>
+                <div class="small text-muted mt-1">2 hours ago</div>
+            </div>
+            <span class="notif-dot"></span>
+        </div>
+
+        <div class="notif-card">
+            <div class="notif-icon offer">
+                <i class="fa-solid fa-tag"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">Special Offer</div>
+                <div class="small text-muted">Get 40% off on your food order!</div>
+                <div class="small text-muted mt-1">5 hours ago</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOD ONLY -->
+    <div class="tab-pane fade" id="tab-food">
+
+        <div class="notif-card notif-food">
+            <div class="notif-icon food"><i class="fa-solid fa-utensils"></i></div>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">Order Delivered</div>
+                <div class="small text-muted">Your food order was delivered</div>
+                <div class="small text-muted mt-1">5 min ago</div>
+            </div>
+            <span class="notif-dot"></span>
+        </div>
+
+        <div class="notif-card">
+            <div class="notif-icon offer"><i class="fa-solid fa-tag"></i></div>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">Special Offer</div>
+                <div class="small text-muted">Get 40% OFF today only!</div>
+                <div class="small text-muted mt-1">5 hours ago</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAY ONLY -->
+    <div class="tab-pane fade" id="tab-stay">
+
+        <div class="notif-card notif-stay">
+            <div class="notif-icon stay"><i class="fa-solid fa-house"></i></div>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">Booking Confirmed</div>
+                <div class="small text-muted">Green Valley Hostel booking confirmed</div>
+                <div class="small text-muted mt-1">2 hours ago</div>
+            </div>
+            <span class="notif-dot"></span>
+        </div>
+
+        <div class="notif-card">
+            <div class="notif-icon star"><i class="fa-solid fa-star"></i></div>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">Review Reminder</div>
+                <div class="small text-muted">How was your stay? Please share.</div>
+                <div class="small text-muted mt-1">1 day ago</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!-- GLOBAL NOTIFICATION SETTINGS -->
+<section class="settings-card mt-3">
+    <h6 class="fw-semibold mb-3">Notification Settings</h6>
+
+    <!-- Push Notifications -->
+    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+        <div class="d-flex align-items-center">
+            <i class="fa-solid fa-bell me-3"></i>
+            <span>Push Notifications</span>
+        </div>
+        <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" checked>
+        </div>
+    </div>
+
+    <!-- Email Notifications -->
+    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+        <div class="d-flex align-items-center">
+            <i class="fa-solid fa-envelope me-3"></i>
+            <span>Email Notifications</span>
+        </div>
+        <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" checked>
+        </div>
+    </div>
+
+    <!-- Food Order Updates -->
+    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+        <div class="d-flex align-items-center">
+            <i class="fa-solid fa-utensils me-3"></i>
+            <span>Food Order Updates</span>
+        </div>
+        <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" checked>
+        </div>
+    </div>
+
+    <!-- Stay Booking Updates -->
+    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+        <div class="d-flex align-items-center">
+            <i class="fa-solid fa-house me-3"></i>
+            <span>Stay Booking Updates</span>
+        </div>
+        <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" checked style="accent-color:#00b86f;">
+        </div>
+    </div>
+
+    <!-- Offers & Promotions -->
+    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+        <div class="d-flex align-items-center">
+            <i class="fa-solid fa-tag me-3"></i>
+            <span>Offers & Promotions</span>
+        </div>
+        <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" checked style="accent-color:#ff0095;">
+        </div>
+    </div>
+
+    <!-- Review Reminders -->
+    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+        <div class="d-flex align-items-center">
+            <i class="fa-solid fa-star me-3"></i>
+            <span>Review Reminders</span>
+        </div>
+        <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox">
+        </div>
+    </div>
+
+</section>

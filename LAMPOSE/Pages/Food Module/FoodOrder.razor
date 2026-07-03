@@ -1,0 +1,145 @@
+﻿@page "/FoodOrder/{ParaId2?}"
+
+
+<div class="container">
+    <!-- Header -->
+    <div class="order_header">
+        <div class="order_header-left">
+            <i class="fas fa-arrow-left back-arrow" @onclick="Back"></i>
+            <div class="order-info">
+                <h1>ORDER ID #@OrderMasterVM.ORDER_CODE</h1>
+                <div class="order-status">Processing , @OrderMasterVM.OItemsCount Items , ₹@OrderMasterVM.TOTAL_AMOUNT</div>
+            </div>
+        </div>
+        <div class="help-btn">HELP</div>
+    </div>
+
+    <!-- Location Container with Dotted Line -->
+    <div class="location-container">
+        <!-- Restaurant Address -->
+        <div class="address-section">
+            <div class="order-icon-wrapper">
+                <div class="icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+            </div>
+            <div class="address-content">
+                <h3>@OrderMasterVM.RESTAURANT_Name</h3>
+                <p>Siripuram-Door No 9 14 1,Vip Towers,Vip Road,Cbm Comp...</p>
+            </div>
+        </div>
+
+        <!-- Office Address -->
+        <div class="address-section">
+            <div class="order-icon-wrapper">
+                <div class="icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+            </div>
+            <div class="address-content office">
+                <h3>Office</h3>
+                <p>Sampath, Opp. Hdfc Bank, Dwaraka Nagar, Visakhapatnam, Andhra Pradesh 530016, India</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Progress -->
+    <div class="progress-section">
+        <div class="progress-icon-wrapper">
+            <i class="fas fa-box progress-icon"></i>
+        </div>
+        <div class="progress-content">
+            <h3>Order in progress</h3>
+            <p>Delivery Executive TITHI SOMULU assigned</p>
+        </div>
+    </div>
+
+    <!-- Bill Details -->
+    <div class="bill-section">
+       
+            <h2 class="bill-section-title">Bill Details</h2>
+
+            <div class="bill-item">
+                <div class="bill-item-name">
+                @foreach (var item in GridData)
+                {
+                    <div class="bill-veg-icon">
+                        <div class="bill-veg-dot"></div>
+                    </div>
+                    <span>@item.ITEM_NAME x @item.ITEM_PRICE</span>
+                }
+                </div>
+                @* <div class="bill-item-price">₹@OrderMasterVM.TOTAL_AMOUNT</div> *@
+            </div>
+
+            <div class="bill-row">
+                <span>Item Total</span>
+                <span class="value">₹@OrderMasterVM.TOTAL_AMOUNT.00</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Restaurant Packaging</span>
+                <span class="value">₹2.73</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Platform fee with GST</span>
+                <span class="value">₹17.58</span>
+            </div>
+
+            <div class="bill-row free">
+                <span>Delivery fee (Free with 99 store)</span>
+                <span class="value"><span class="strikethrough">₹7.00</span>FREE</span>
+            </div>
+
+            <div class="bill-row discount">
+                <span>Discount Applied</span>
+                <span class="value">-₹10.00</span>
+            </div>
+
+            <div class="bill-row discount">
+                <span>Extra discount for you</span>
+                <span class="value">-₹15.00</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Taxes</span>
+                <span class="value">₹5.09</span>
+            </div>
+
+            <div class="bill-total">
+                <div class="label">To Pay Cash</div>
+                <div class="total-right">
+                    <div class="total-label">Bill Total</div>
+                    <div class="amount">₹@OrderMasterVM.TOTAL_AMOUNT</div>
+                </div>
+            </div>
+            
+        
+      
+    </div>
+
+    <!-- Conversation Threads -->
+    <!-- Track Order Button -->
+    <div class="bill-track-button">
+        <button class="bill-track-btn" @onclick="Back">Track Order</button>
+    </div>
+</div>
+@code {
+
+}
+<style>
+    .container {
+        max-width: 540px;
+        margin: 0 auto;
+        background-color: white;
+        min-height: 100vh;
+        --bs-gutter-x: 0rem;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+</style>

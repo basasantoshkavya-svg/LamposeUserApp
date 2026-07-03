@@ -1,0 +1,281 @@
+﻿@page "/MessDetails/{ParaId?}/{Addres_Id?}/{Rtypeid?}"
+
+ 
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark"  @onclick="Back" >
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Mess Details</h5>
+</div>
+
+<div class="page_content mb-5">
+    <div class="food-card">
+
+        <div class="img-box">
+            <img src="https://www.theparkhotels.com/images/site-specific/visakhapatnam/dining/aqua/aqua_01.jpg">
+            <span class="tag subscribe">Subscription</span>
+            @* <span class="tag normal">Normal</span> *@
+
+
+            <span class="tag mess"><i class="fa fa-heart"></i></span>
+        </div>
+
+        <div class="htl_card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <h6 class="mb-1">@RestaurantVm.RESTAURANT_NAME</h6>
+                <span class="food-rating"><i class="bi bi-star-fill"></i> 4.5</span>
+            </div>
+
+            <p class="location text-muted fs-7fs-7">
+                <i class="bi bi-geo-alt"></i> @RestaurantVm.City,@RestaurantVm.AddressLine1
+                <br><small>0.8 km away</small>
+            </p>
+
+            <hr>
+
+
+            <!-- Features -->
+            @* <h6>Features:</h6>
+            <div class="row features fs-8 text-muted">
+                <div class="col-6 mb-1"><i class="bi bi-check-circle-fill color_green"></i> Monthly subscription available</div>
+                <div class="col-6 mb-1"><i class="bi bi-check-circle-fill color_green"></i> Online payment only</div>
+                <div class="col-6 mb-1"><i class="bi bi-check-circle-fill color_green"></i> Home delivery</div>
+                <div class="col-6 mb-1"><i class="bi bi-check-circle-fill color_green"></i> Pure vegetarian</div>
+                <div class="col-6 mb-1"><i class="bi bi-check-circle-fill color_green"></i> Hygienic kitchen</div>
+                <div class="col-6 mb-1"><i class="bi bi-check-circle-fill color_green"></i> Fresh ingredients daily</div>
+            </div> *@
+
+            <hr>
+
+            <!-- TABS -->
+            <ul class="nav nav-tabs notif-tabs bg-white px-2" id="notifTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#tab-all" type="button" role="tab">
+                        Menu
+                    </button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="food-tab" data-bs-toggle="tab" data-bs-target="#tab-food" type="button" role="tab">
+                        Price
+                    </button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="stay-tab" data-bs-toggle="tab" data-bs-target="#tab-stay" type="button" role="tab">
+                        Timings
+                    </button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="Rating-tab" data-bs-toggle="tab" data-bs-target="#Rating-stay" type="button" role="tab">
+                        Rating
+                    </button>
+                </li>
+            </ul>
+
+
+
+
+            <!-- TAB PANES -->
+            <div class="tab-content px-2">
+
+                <!-- ALL -->
+                <div class="tab-pane fade show active" id="tab-all">
+
+                    <!-- Breakfast -->
+                    @if (BreakfastItems.Any())
+                    {
+                        <h6 class="section-title mt-3">Breakfast (7:00 AM - 10:00 AM)</h6>
+                        <div class="menu-box mess_features">
+                            @foreach (var item in BreakfastItems)
+                            {
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i>  @item.ITEM_NAME</p>
+                                @* <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Dosa</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Upma</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Poha</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Tea / Coffee</p> *@
+                            }
+                        </div>
+                    }
+                    <!-- Breakfast -->
+                    @if (LunchItems.Any())
+                    {
+                        <h6 class="section-title mt-3">Lunch (12:00 PM - 03:00 PM)</h6>
+                        <div class="menu-box mess_features">
+                            @foreach (var item in LunchItems)
+                            {
+
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> @item.ITEM_NAME</p>
+                                @* <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Dal</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Sambar</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Rasam</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Vegetable Curry</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Curd</p>
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Pickle</p> *@
+                            }
+                        </div>
+                    }
+                    <!-- Breakfast -->
+                    @if (DinnerItems.Any())
+                    {
+                        <h6 class="section-title mt-3">Dinner (07:00 PM - 10:00 PM)</h6>
+                        <div class="menu-box mess_features">
+                            @foreach (var item in DinnerItems)
+                            {
+
+                                <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> @item.ITEM_NAME</p>
+                         @* <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Rice</p>
+                        <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Dal</p>
+                        <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> 2 Vegetable Curry</p>
+                        <p class="text-muted mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Curd</p>
+                        <p class=" mb-1"><i class="bi bi-check-circle-fill me-2 color_green"></i> Sweet</p> *@
+                            }
+                        </div>
+
+                    }
+
+
+                </div>
+
+                <!-- FOOD ONLY -->
+                <div class="tab-pane fade" id="tab-food">
+
+                    <div class="menu-box mess_features mt-3">
+                        <h6 class="fs-5">Monthly Subscription </h6>
+                        <label class="color-warning fs-3 fw-600">₹2500/ Montly</label>
+                        <hr />
+
+                        <span class="fs-7 mb-2"> • Whats include</span>
+                        <p class="text-muted mb-1"> • Breakfast, Lunch, Snacks & Dinner </p>
+                        <p class="text-muted mb-1"> • 30 Days Unlimited Meals </p>
+                        <p class="text-muted mb-1"> • Home Delivery available</p>
+                        <p class="text-muted mb-1"> • No Hidden Charges</p>
+                    </div>
+
+                </div>
+
+                <!-- STAY ONLY -->
+                <div class="tab-pane fade" id="tab-stay">
+                    <div class="menu-box mess_features mt-3">
+                        <h6 class="fs-5">Operationg Hours </h6>
+                        <label class="color-warning">07.00 AM - 10.00 PM</label>
+                        <hr />
+
+                        <div class="time-row">
+                            <div class="left">
+                                <i class="bi bi-brightness-high-fill breakfast"></i>
+                                <span>Breakfast</span>
+                            </div>
+                            <span class="time">7:00 AM - 10:00 AM</span>
+                        </div>
+
+                        <div class="time-row">
+                            <div class="left">
+                                <i class="bi bi-egg-fried lunch"></i>
+                                <span>Lunch</span>
+                            </div>
+                            <span class="time">12:00 PM - 3:00 PM</span>
+                        </div>
+
+                        <div class="time-row">
+                            <div class="left">
+                                <i class="bi bi-cup-hot-fill snacks"></i>
+                                <span>Snacks</span>
+                            </div>
+                            <span class="time">4:00 PM - 6:00 PM</span>
+                        </div>
+
+                        <div class="time-row">
+                            <div class="left">
+                                <i class="bi bi-moon-fill dinner"></i>
+                                <span>Dinner</span>
+                            </div>
+                            <span class="time">7:00 PM - 10:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- STAY ONLY -->
+                <div class="tab-pane fade" id="Rating-stay">
+                    <div class="menu-box mess_features mt-3">
+                        <!-- Overall rating -->
+                        <div class="overall-rating text-center">
+                            <div class="score">4.5</div>
+
+                            <div class="stars">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                            </div>
+
+                            <p class="review-count">324 reviews</p>
+                        </div>
+
+                        <hr>
+
+                        <!-- Breakdown -->
+                        <h6 class="mb-3">Rating Breakdown:</h6>
+
+                        <div class="break-row">
+                            <span>Food Quality</span>
+                            <div class="progress-wrap">
+                                <div class="bar" style="width: 90%"></div>
+                            </div>
+                            <span class="value">4.5</span>
+                        </div>
+
+                        <div class="break-row">
+                            <span>Service</span>
+                            <div class="progress-wrap">
+                                <div class="bar" style="width: 84%"></div>
+                            </div>
+                            <span class="value">4.2</span>
+                        </div>
+
+                        <div class="break-row">
+                            <span>Hygiene</span>
+                            <div class="progress-wrap">
+                                <div class="bar" style="width: 94%"></div>
+                            </div>
+                            <span class="value">4.7</span>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+
+
+
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Bottom Bar -->
+<div class="Subscribe-bottom-bar">
+    <button class="subscribe-btn" @onclick="ChoosePlan">
+        Subscribe Now   
+    </button>
+</div>
+
+
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+</style>
+
+

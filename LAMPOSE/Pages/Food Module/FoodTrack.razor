@@ -1,0 +1,253 @@
+﻿@page "/FoodTrack/{ParaId2?}"
+
+<div class="container">
+    <!-- Map Section -->
+    <div class="map-section">
+        <div class="map-placeholder">
+           @*  <iframe src="https://www.google.com/maps?q=17.6868,83.2185&z=15&output=embed" style="width: 100%; height: 30vh;opacity: 0.9;">
+            </iframe> *@
+           
+                <div class="map-area">
+                    <div id="map"></div>
+            </div>
+            
+            <div class="map-header">
+                <div class="track-back-btn" @onclick="Back">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="restaurant-name">@OrderMasterVM.RESTAURANT_Name</div>
+                @* <div class="menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                </div> *@
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Status Card -->
+    <div class="track-status-card">
+       
+        <div class="tracking-main">
+            <div class="d-flex flex-column">
+             <div class="on-time-badge">
+            <i class="fas fa-check-circle"></i>
+            <span>ON TIME</span>
+        </div>
+            <div class="tracking-info">
+                <h3>@GetOrderStatusText(OrderMasterVM.ORDER_STATUS)</h3>
+                @* <p>TITHI SOMULU is on the way to the<br>restaurant to pick your order</p> *@
+            </div>
+            </div>
+            @* <div class="time-bubble">
+                <span class="mins" id="etaText">0</span>
+                <span class="mins-label">mins</span>
+            </div> *@
+        </div>
+      
+    </div>
+
+    <!-- Promotion Card -->
+    <section class="my-3">
+        <div class="sec-hdr">
+            <span class="sec-ttl">Hot offers</span>
+            @* <button class="see-all">See all</button> *@
+        </div>
+        <div id="myCarousel" class="carousel carousel-stay slide" data-bs-ride="carousel">
+
+
+            <div class="carousel-indicators">
+                @foreach (var item in BannerList)
+                {
+                    var i = BannerList.IndexOf(item);
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@i" class="@(i == card ? "active" : "a")" aria-current="true" aria-label="Slide 1"></button>
+                }
+            </div>
+            <div class="banners-area">
+                <div class="btrack" id="btrack">
+                    @foreach (var item in BannerList)
+                    {
+                        var i = BannerList.IndexOf(item);
+                        <div class="carousel-item  @(i == card ? "active" : "a")">
+                            <div class="bnr bnr1">
+
+                                <div class="bnr-left">
+                                    <span class="bnr-badge"> @item.BANNER_TITLE</span>
+                                    <div>
+                                        <div class="bnr-ttl">@item.BANNER_SUBTITLE</div>
+                                        <div class="bnr-sub">@item.VALID_FROM.ToString("ddd") - @item.VALID_TO.ToString("ddd")  ONLY</div>
+                                    </div>
+                                    <button class="bnr-cta" style="color: #b71c1c">
+                                        Grab deal
+                                    </button>
+                                </div>
+
+                                <div class="bnr-art">
+                                    <img src=@item.BANNER_IMAGE"
+                                         alt="Biryani"
+                                         onerror="this.style.display = 'none'" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev" onclick="@OnClickPrev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next" onclick="@OnClickNext">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <div class="section-divider"></div>
+
+
+    <div class="order-details">
+        <div class="order-details-title">Order Details</div>
+
+        <!-- Restaurant -->
+        <div class="order-detail-row">
+            <div class="detail-icon-wrap orange">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="detail-text">
+                <div class="detail-label">@OrderMasterVM.RESTAURANT_Name</div>
+                <div class="detail-sub">Door No 9-14-1, Vip Towers, Vip Road, Cbm C...</div>
+            </div>
+            <div class="detail-action">
+                <a href="tel:@RestaurantVm.PhoneNumber">
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Delivery address -->
+        <div class="order-detail-row" @onclick="FoodOrderDetails">
+            <div class="detail-icon-wrap blue">
+                <i class="fas fa-location-dot"></i>
+            </div>
+            <div class="detail-text">
+                <div class="detail-label">Delivering to Office</div>
+                <div class="detail-sub">Sampath, Dwaraka Nagar, Opp. HDFC Ba...</div>
+            </div>
+            <div class="detail-action" ><i class="fas fa-chevron-right"></i></div>
+        </div>
+
+
+      @*   <div class="order-detail-row">
+            <div class="detail-icon-wrap orange">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="detail-text">
+                <div class="detail-label">Assigned To Ravi</div>
+                <div class="detail-sub">Call To Confrim</div>
+            </div>
+            <div class="detail-action"><i class="fas fa-phone"></i></div>
+        </div> *@
+        @if (RiderVm != null && RiderVm.RiderId > 0)
+        {
+            <div class="order-detail-row">
+
+                <div class="detail-icon-wrap orange">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+
+                <div class="detail-text">
+
+                    <div class="detail-label">
+                        Assigned To @UserVM.UserName
+                    </div>
+
+                    <div class="detail-sub">
+                        @UserVM.PhoneNumber
+                    </div>
+
+                </div>
+
+                <div class="detail-action">
+                    <a href="tel:@UserVM.PhoneNumber">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+
+</div>
+
+<style>
+    .container {
+        max-width: 540px;
+        margin: 0 auto;
+        background-color: #f5f5f5;
+        min-height: 100vh;
+        position: relative;
+    }
+
+        .container,
+        .container * {
+            box-sizing: border-box;
+        }
+  
+
+    .section-divider {
+        height: 8px;
+        background: #f5f5f5;
+        margin: 4px 0;
+    }
+
+    .footer_nav {
+        display: none !important;
+    }
+
+
+    .map-section {
+        position: relative;
+        height: 320px;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .map-area {
+        width: 100%;
+        height: 100%;
+    }
+
+    #map {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 320px;
+        display: block;
+    }
+
+    .track-status-card {
+        position: relative;
+        z-index: 999;
+        margin-top: -40px;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    .gm-style {
+        background-color: white !important;
+    }
+
+        .gm-style img {
+            max-width: none !important;
+            height: auto !important;
+        }
+</style>
+
+        

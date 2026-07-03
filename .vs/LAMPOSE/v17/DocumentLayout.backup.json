@@ -1,0 +1,1321 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\bookingconfirmed.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\bookingconfirmed.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\bookingconfirmed.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\bookingconfirmed.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\foodtrack.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\foodtrack.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\foodtrack.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\foodtrack.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\viewcart.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\viewcart.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\viewmodels\\stayinviewmodels\\ordermasterviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\viewmodels\\stayinviewmodels\\ordermasterviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\paymentoptions.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\paymentoptions.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\foodorder.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\foodorder.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\foodorder.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\foodorder.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\confirmed.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\confirmed.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\confirmed.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\confirmed.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\paymentoptions.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\paymentoptions.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\viewcart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\viewcart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\selectedhotel.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\selectedhotel.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\mess\\messservices.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\mess\\messservices.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\mess\\messdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\mess\\messdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\foodservices\\dineinservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\foodservices\\dineinservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\bookings\\foodbookings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\bookings\\foodbookings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\dineselecthotel.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\dineselecthotel.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\foodservices\\restaurantuserservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\foodservices\\restaurantuserservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\dineselecthotel.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\dineselecthotel.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\dineinpayments.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\dineinpayments.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\dineinpayments.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\dineinpayments.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\stay_dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\stay_dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\booktable.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\booktable.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\dinein\\booktable.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\dinein\\booktable.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\mess\\subscriptionconfrimed.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\mess\\subscriptionconfrimed.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\mess\\subscriptionconfrimed.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\mess\\subscriptionconfrimed.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\mess\\messdetails.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\mess\\messdetails.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\viewmodels\\foodviewmodels\\messsubviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\viewmodels\\foodviewmodels\\messsubviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\mess\\chooseplan.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\mess\\chooseplan.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\mess\\chooseplan.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\mess\\chooseplan.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\viewmodels\\commonviewmodels\\loginviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\viewmodels\\commonviewmodels\\loginviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\commonservices\\bannersservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\commonservices\\bannersservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\foodservices\\messsubservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\foodservices\\messsubservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\fooddashboard.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\fooddashboard.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\foodservices\\irestaurantuserservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\foodservices\\irestaurantuserservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\foodservices\\imesssubservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\foodservices\\imesssubservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\foodservices\\irestaurantitemsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\foodservices\\irestaurantitemsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\foodservices\\idineinservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\foodservices\\idineinservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\commonservices\\dineinpaymentstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\commonservices\\dineinpaymentstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\voucher_offers.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\voucher_offers.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\voucher_offers.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\voucher_offers.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\faq.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\faq.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\profile.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\profile.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\loginpages\\otp_login.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\loginpages\\otp_login.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\loginpages\\otp_login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\loginpages\\otp_login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\loginpages\\user_login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\loginpages\\user_login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\food module\\fooddashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\food module\\fooddashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\coupons.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\coupons.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\coupons.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\coupons.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\selectlocation.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\selectlocation.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\commonservices\\amenitymappingservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\commonservices\\amenitymappingservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\locations.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\locations.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\selectlocation.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\selectlocation.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\bookingconfirmation.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\bookingconfirmation.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\bookingconfirmation.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\bookingconfirmation.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\completebooking.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\completebooking.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\stay_hotels.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\stay_hotels.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\stay_hotels.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\stay_hotels.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\utilities\\listtodatatable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\utilities\\listtodatatable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\utilities\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\utilities\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\utilities\\encodeanddecode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\utilities\\encodeanddecode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\lampose.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\lampose.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\commonservices\\useraddressservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\commonservices\\useraddressservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\paymenttype.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\paymenttype.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\bookings\\staybookings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\bookings\\staybookings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\loginpages\\user_login.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\loginpages\\user_login.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\wwwroot\\js\\locationpicker.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\wwwroot\\js\\locationpicker.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\wwwroot\\css\\foodstyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\wwwroot\\css\\foodstyle.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\services\\commonservices\\loginservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\services\\commonservices\\loginservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\profile\\notifications.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\profile\\notifications.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\requestsent.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\requestsent.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\requestsent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\requestsent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\stay\\hotalsdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\stay\\hotalsdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|c:\\kavya\\lampose\\lampose user\\lampose\\lampose\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EDD7FC9-B59D-4C81-8D15-B1A38E0C45B6}|LAMPOSE\\LAMPOSE.csproj|solutionrelative:lampose\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ViewCart.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\ViewCart.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\ViewCart.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\ViewCart.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\ViewCart.razor.cs",
+              "ViewState": "AgIAABsCAAAAAAAAAAAuwCsCAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T05:11:29.271Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FoodTrack.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodTrack.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\FoodTrack.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodTrack.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\FoodTrack.razor",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAPwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-28T06:45:29.426Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FoodTrack.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodTrack.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\FoodTrack.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodTrack.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\FoodTrack.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-28T06:44:17.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FoodOrder.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodOrder.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\FoodOrder.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodOrder.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\FoodOrder.razor.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAmwD0AAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T12:10:53.229Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FoodOrder.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodOrder.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\FoodOrder.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodOrder.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\FoodOrder.razor",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAmwJAAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-02T09:38:31.924Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ViewCart.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\ViewCart.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\ViewCart.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\ViewCart.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\ViewCart.razor",
+              "ViewState": "AgIAAKcCAAAAAAAAAAAqwMYCAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-24T05:10:40.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OrderMasterViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\ViewModels\\StayInViewModels\\OrderMasterViewModels.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\ViewModels\\StayInViewModels\\OrderMasterViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\ViewModels\\StayInViewModels\\OrderMasterViewModels.cs",
+              "RelativeToolTip": "LAMPOSE\\ViewModels\\StayInViewModels\\OrderMasterViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T12:26:51.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BookingConfirmed.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T11:26:58.178Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BookingConfirmed.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookingConfirmed.razor",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABsAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T10:45:39.952Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Confirmed.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\Confirmed.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\Confirmed.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\Confirmed.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\Confirmed.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-02T05:29:51.87Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PaymentOptions.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor.cs",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAUwBABAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-02T09:44:54.5Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Confirmed.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\Confirmed.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\Confirmed.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\Confirmed.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\Confirmed.razor",
+              "ViewState": "AgIAABIAAAAAAAAAAAAmwDEAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-26T11:33:34.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PaymentOptions.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\PaymentOptions.razor",
+              "ViewState": "AgIAABMBAAAAAAAAAAAqwDIBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T09:34:35.104Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SelectedHotel.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\SelectedHotel.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\SelectedHotel.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\SelectedHotel.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\SelectedHotel.razor",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADYAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T06:54:58.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MessServices.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\MessServices.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\MESS\\MessServices.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\MessServices.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\MESS\\MessServices.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-30T07:55:02.896Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MessDetails.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-30T06:07:51.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FoodBookings.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Bookings\\FoodBookings.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Bookings\\FoodBookings.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Bookings\\FoodBookings.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Bookings\\FoodBookings.razor",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACIAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-26T12:04:12.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DineinServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\DineinServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\FoodServices\\DineinServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\DineinServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\FoodServices\\DineinServices.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAAwFoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T10:09:14.9Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "DineSelectHotel.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T04:30:44.471Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RestaurantUserServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\RestaurantUserServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\FoodServices\\RestaurantUserServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\RestaurantUserServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\FoodServices\\RestaurantUserServices.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAuwG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T09:36:04.278Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DineInPayments.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-24T05:09:59.452Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DineInPayments.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineInPayments.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T11:16:52.385Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "DineSelectHotel.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\DineSelectHotel.razor.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAcwGMAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T09:14:13.102Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Stay_Dashboard.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\Stay_Dashboard.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\Stay_Dashboard.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\Stay_Dashboard.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\Stay_Dashboard.razor",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAE0AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T06:11:29.609Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "BookTable.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAYwPMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T13:02:19.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "BookTable.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\DineIn\\BookTable.razor",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAFwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T11:30:01.728Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "SubscriptionConfrimed.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T07:08:26.382Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "MessSubViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\ViewModels\\FoodViewModels\\MessSubViewModels.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\ViewModels\\FoodViewModels\\MessSubViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\ViewModels\\FoodViewModels\\MessSubViewModels.cs",
+              "RelativeToolTip": "LAMPOSE\\ViewModels\\FoodViewModels\\MessSubViewModels.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAvwDcAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T06:41:12.483Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "MessDetails.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\MESS\\MessDetails.razor.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAiwE8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T06:08:04.373Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "SubscriptionConfrimed.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\MESS\\SubscriptionConfrimed.razor",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABsAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T04:56:59.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ChoosePlan.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADEAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-30T06:18:20.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ChoosePlan.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\MESS\\ChoosePlan.razor.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAjwGEAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T06:21:08.134Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "LoginViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\ViewModels\\CommonViewModels\\LoginViewModels.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\ViewModels\\CommonViewModels\\LoginViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\ViewModels\\CommonViewModels\\LoginViewModels.cs",
+              "RelativeToolTip": "LAMPOSE\\ViewModels\\CommonViewModels\\LoginViewModels.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAIA5wEAAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T09:09:20.945Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "BannersServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\BannersServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\CommonServices\\BannersServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\BannersServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\CommonServices\\BannersServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T09:20:57.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "MessSubServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\MessSubServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\FoodServices\\MessSubServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\MessSubServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\FoodServices\\MessSubServices.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAiwDIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T06:20:39.605Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "FoodDashboard.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T11:33:06.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "IRestaurantUserServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IRestaurantUserServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\FoodServices\\IRestaurantUserServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IRestaurantUserServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\FoodServices\\IRestaurantUserServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T09:50:27.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "IMessSubServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IMessSubServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\FoodServices\\IMessSubServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IMessSubServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\FoodServices\\IMessSubServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T06:21:31.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "DineInPaymentState.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\DineInPaymentState.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\CommonServices\\DineInPaymentState.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\DineInPaymentState.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\CommonServices\\DineInPaymentState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T09:15:13.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Program.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Program.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Program.cs",
+              "RelativeToolTip": "LAMPOSE\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T06:06:20.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "IDineinServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IDineinServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\FoodServices\\IDineinServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IDineinServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\FoodServices\\IDineinServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T05:59:13.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "IRestaurantItemsServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IRestaurantItemsServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\FoodServices\\IRestaurantItemsServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\FoodServices\\IRestaurantItemsServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\FoodServices\\IRestaurantItemsServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-30T06:08:59.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Coupons.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Coupons.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Coupons.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Coupons.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Coupons.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-26T04:54:34.256Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Profile.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Profile.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Profile.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Profile.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Profile.razor",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAQAAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-05T09:07:44.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Profile.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Profile.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Profile.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Profile.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Profile.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T09:09:37.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Voucher_Offers.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAQwCoAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T11:29:52.528Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Voucher_Offers.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Voucher_Offers.razor",
+              "ViewState": "AgIAANAAAAAAAAAAAAAAAD4AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-25T06:23:38.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "FAQ.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\FAQ.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\FAQ.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\FAQ.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\FAQ.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-26T04:53:08.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Coupons.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Coupons.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Coupons.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Coupons.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Coupons.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-26T04:54:46.054Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "User_Login.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\User_Login.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\LoginPages\\User_Login.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\User_Login.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\LoginPages\\User_Login.razor",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-26T07:37:06.793Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "OTP_login.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\OTP_login.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\LoginPages\\OTP_login.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\OTP_login.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\LoginPages\\OTP_login.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-26T07:38:05.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "OTP_login.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\OTP_login.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\LoginPages\\OTP_login.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\OTP_login.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\LoginPages\\OTP_login.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-26T07:38:08.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "FoodDashboard.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Food Module\\FoodDashboard.razor",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADAAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-26T09:24:12.606Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "SelectLocation.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\SelectLocation.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\SelectLocation.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\SelectLocation.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\SelectLocation.razor.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T06:31:44.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "AmenityMappingServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\AmenityMappingServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\CommonServices\\AmenityMappingServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\AmenityMappingServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\CommonServices\\AmenityMappingServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T04:14:20.969Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "Locations.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Locations.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Locations.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Locations.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Locations.razor.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAASwCAAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T06:31:59.216Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "SelectLocation.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\SelectLocation.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\SelectLocation.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\SelectLocation.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\SelectLocation.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-25T06:31:37.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "BookingConfirmation.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T05:32:07.942Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "BookingConfirmation.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\BookingConfirmation.razor.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAuwCUAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T05:33:40.885Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "CompleteBooking.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\CompleteBooking.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\CompleteBooking.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\CompleteBooking.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\CompleteBooking.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T07:49:19.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "UserAddressServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\UserAddressServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\CommonServices\\UserAddressServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\UserAddressServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\CommonServices\\UserAddressServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T09:34:35.542Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "JwtHelper.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Utilities\\JwtHelper.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Utilities\\JwtHelper.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Utilities\\JwtHelper.cs",
+              "RelativeToolTip": "LAMPOSE\\Utilities\\JwtHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T11:18:53.969Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "EncodeAndDecode.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Utilities\\EncodeAndDecode.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Utilities\\EncodeAndDecode.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Utilities\\EncodeAndDecode.cs",
+              "RelativeToolTip": "LAMPOSE\\Utilities\\EncodeAndDecode.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T11:18:55.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "LAMPOSE.csproj",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\LAMPOSE.csproj",
+              "RelativeDocumentMoniker": "LAMPOSE\\LAMPOSE.csproj",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\LAMPOSE.csproj",
+              "RelativeToolTip": "LAMPOSE\\LAMPOSE.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-05-27T11:13:09.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "Stay_Hotels.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor",
+              "ViewState": "AgIAAAsCAAAAAAAAAAAAADACAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T05:31:34.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "Stay_Hotels.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\Stay_Hotels.razor.cs",
+              "ViewState": "AgIAAAgCAAAAAAAAAAAmwBYCAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T06:56:00.107Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\App.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\App.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\App.razor",
+              "RelativeToolTip": "LAMPOSE\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-23T05:36:59.338Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "ListtoDataTable.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Utilities\\ListtoDataTable.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Utilities\\ListtoDataTable.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Utilities\\ListtoDataTable.cs",
+              "RelativeToolTip": "LAMPOSE\\Utilities\\ListtoDataTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T11:18:52.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "PaymentType.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\PaymentType.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\PaymentType.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\PaymentType.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\PaymentType.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-27T06:33:25.018Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "StayBookings.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Bookings\\StayBookings.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Bookings\\StayBookings.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Bookings\\StayBookings.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Bookings\\StayBookings.razor",
+              "ViewState": "AgIAANgAAAAAAAAAAAAAAB4AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T05:31:48.344Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "User_Login.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\User_Login.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\LoginPages\\User_Login.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\LoginPages\\User_Login.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\LoginPages\\User_Login.razor.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAkwEsAAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-15T12:42:04.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "LoginServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\LoginServices.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Services\\CommonServices\\LoginServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Services\\CommonServices\\LoginServices.cs",
+              "RelativeToolTip": "LAMPOSE\\Services\\CommonServices\\LoginServices.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAArwGIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T09:09:37.87Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "locationPicker.js",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\wwwroot\\js\\locationPicker.js",
+              "RelativeDocumentMoniker": "LAMPOSE\\wwwroot\\js\\locationPicker.js",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\wwwroot\\js\\locationPicker.js",
+              "RelativeToolTip": "LAMPOSE\\wwwroot\\js\\locationPicker.js",
+              "ViewState": "AgIAAGcDAAAAAAAAAAAMwAgDAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-26T09:34:38.179Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "LAMPOSE\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T06:34:06.686Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "FoodStyle.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\wwwroot\\css\\FoodStyle.css",
+              "RelativeDocumentMoniker": "LAMPOSE\\wwwroot\\css\\FoodStyle.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\wwwroot\\css\\FoodStyle.css",
+              "RelativeToolTip": "LAMPOSE\\wwwroot\\css\\FoodStyle.css",
+              "ViewState": "AgIAALAGAAAAAAAAAAAAAL8GAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-26T12:19:55.31Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "Notifications.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Notifications.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Profile\\Notifications.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Profile\\Notifications.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Profile\\Notifications.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-05T09:17:18.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "RequestSent.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\RequestSent.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\RequestSent.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\RequestSent.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\RequestSent.razor",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAAAHcAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T06:05:25.054Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "RequestSent.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\RequestSent.razor.cs",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\RequestSent.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\RequestSent.razor.cs",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\RequestSent.razor.cs",
+              "ViewState": "AgIAALgAAAAAAAAAAAAtwNgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T06:02:19.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "HotalsDetails.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\HotalsDetails.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Stay\\HotalsDetails.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Stay\\HotalsDetails.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Stay\\HotalsDetails.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T05:37:51.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "LAMPOSE\\wwwroot\\index.html",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\wwwroot\\index.html",
+              "RelativeToolTip": "LAMPOSE\\wwwroot\\index.html",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAAIIAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-05-27T06:35:56.61Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "LAMPOSE\\Pages\\Home.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose User\\LAMPOSE\\LAMPOSE\\Pages\\Home.razor",
+              "RelativeToolTip": "LAMPOSE\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-27T06:29:17.15Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

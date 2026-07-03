@@ -1,0 +1,301 @@
+﻿@page "/SelectLocation/{BparaId?}/{RestId?}/{CouponId?}/{Rtypeid?}/{CartParaId?}/{Address_Id?}"
+
+
+@inject IJSRuntime JS
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Select Your Location</h5>
+</div>
+
+
+
+<div class="page_content">
+    <!-- SEARCH BAR -->
+    <div class="search-box mb-3">
+        <div class="input-group border">
+            <input id="searchInput"
+                   type="text"
+                   class="form-control search-input"
+                   placeholder="Search for area, street name..."
+                   @bind="SearchText"
+                   @bind:event="oninput" />
+            <span class="input-group-text search-icon"
+                >
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+        </div>
+    </div>
+    <button class="current-location-btn"
+            @onclick="DetectLocation">
+
+        <i class="fa-solid fa-location-crosshairs"></i>
+        Use Current Location
+
+    </button>
+
+    <!-- Map area (just design, you can put real map later) -->
+    @* <div class="map-area">
+        <div style="width:100%; height:561px;">
+            <iframe width="100%"
+                    height="100%"
+                    style="border:0;"
+                    loading="lazy"
+                    allowfullscreen
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3826.3578686579696!2d83.30350517589369!3d17.726384993270763!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a39433c82d5b26b%3A0x4a59468a9961e828!2sSampath%20Software%20Solutions!5e0!3m2!1sen!2sin!4v1709999999999!5m2!1sen!2sin">
+            </iframe>
+        </div>
+
+       
+        <div class="map-pin">
+            <div class="pin-shadow"></div>
+            <div class="pin-body"></div>
+        </div>
+    </div> *@
+
+    <div class="map-area">
+        <div id="map" style="width:100%;height:calc(100vh - 210px);">
+        </div>
+    </div>
+
+
+
+</div>
+<!-- Bottom sheet -->
+<div class="bottom-sheet">
+    <p class="small text-muted mb-1">Order will be delivered here</p>
+
+    <div class="d-flex align-items-start mb-3">
+        <div class="location-icon me-2">
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div>
+            @* <div class="fw-bold">@Latitude</div>
+            <div class="fw-bold">@Longitude</div> *@
+            <div class="fw-bold text-dark fs-6">
+                @(string.IsNullOrWhiteSpace(Area)
+                                ? "Select delivery location"
+                                : Area)
+            </div>
+            <p class="small text-muted multi-ellipsis m-0">
+                @* Opp. HDFC Bank, Dwaraka Nagar, Visakhapatnam,
+                Andhra Pradesh 530016, India *@
+
+                @Address
+            </p>
+        </div>
+    </div>
+
+    <button class="btn btn-confirm w-100" data-bs-toggle="offcanvas" data-bs-target="#demo">
+        Confirm &amp; proceed
+    </button>
+</div>
+
+<div class="offcanvas offcanvas-bottom" id="demo">
+
+    <div class="offcanvas-body">
+
+        <!-- Top place info -->
+        <div class="place-info mb-3">
+            <div class="d-flex align-items-start">
+                <div class="place-icon me-2">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="location_pop_head">
+                    <h5 class="fw-bold mb-1 text-truncate">@Area</h5>
+                    <p class="small text-muted mb-0">
+                        @Area,@City,@Pincode
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info banner -->
+        <div class="alert-detail mb-3">
+            <span>A detailed address will help our Delivery Partner reach your doorstep easily</span>
+        </div>
+
+        <!-- Form fields -->
+        <form>
+            <div class="field">
+
+                <div class="d-flex gap-3">
+                    <div class="radio-pill">
+                        <input type="radio" name="rcptType" id="Home" checked>
+                        <label for="Home"><i class="fa-solid fa-house"></i> Home</label>
+                    </div>
+                    <div class="radio-pill">
+                        <input type="radio" name="rcptType" id="Office">
+                        <label for="Office"><i class="fa-solid fa-briefcase"></i>Office</label>
+                    </div>
+                    <div class="radio-pill">
+                        <input type="radio" name="rcptType" id="Other">
+                        <label for="Other"><i class="fa-solid fa-location-arrow"></i>Other</label>
+                    </div>
+                </div>
+            </div>
+            <!-- House / Flat / Block -->
+            <div class="mb-3">
+                <label class="field-label">HOUSE / FLAT / BLOCK NO.</label>
+                <input type="text" class="form-control field-underline" id="houseNo" @bind="UserAddresssVM.ADDRESS_LABLE">
+            </div>
+
+            <!-- Apartment / Road / Area -->
+            <div class="mb-3">
+                <label class="field-label">
+                    APARTMENT / ROAD / AREA
+                    <span class="text-muted">(RECOMMENDED)</span>
+                </label>
+                <input type="text" class="form-control field-underline" id="area" @bind="UserAddresssVM.ADDRESS_LINE1">
+            </div>
+            <div class="mb-3">
+                <label class="field-label">
+                    Area / Locality
+
+                </label>
+                <textarea class="form-control field-underline"
+                          id="area"
+                          @bind="UserAddresssVM.ADDRESS_LINE2" disabled>
+</textarea>
+            </div>
+
+            <!-- Bottom button -->
+            <div class="fixed-btn">
+                <button type="button" class="btn btn-green w-100" data-bs-dismiss="offcanvas" aria-label="Close" @onclick="SaveAddress">
+                    Save Address
+                </button>
+            </div>
+        </form>
+
+
+    </div>
+</div>
+
+
+
+
+<style>
+    .bottom-sheet {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0px;
+        padding: 14px 18px 18px;
+        background: #ffffff;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.1);
+        z-index: 4;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .page_content {
+        position: relative;
+        overflow: hidden;
+    }
+
+
+    .footer_nav {
+        display: none !important;
+    }
+
+    .multi-ellipsis {
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* number of lines */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .offcanvas {
+        bottom: 0px;
+    }
+
+    .radio-pill input[type="radio"] {
+        display: none;
+    }
+
+
+    .radio-pill input:checked + label {
+        background: #eff6ff;
+        color: #2563eb;
+        border-color: rgba(37, 99, 235, 0.25);
+        font-weight: 600;
+    }
+
+    .radio-pill label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        border: 1px solid #e5e7eb;
+        background: #fafafa;
+        cursor: pointer;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: #6b7280;
+        transition: all .15s;
+        user-select: none;
+    }
+
+
+
+
+    .search-box {
+        position: absolute;
+        top: 75px;
+        left: 15px;
+        right: 15px;
+        z-index: 1000;
+    }
+
+    .search-input {
+        border: none !important;
+        box-shadow: none !important;
+        font-size: 14px;
+    }
+
+    .search-icon {
+        background: #fff;
+        border: none;
+        cursor: pointer;
+    }
+
+    .current-location-btn {
+        position: absolute;
+        top: 132px;
+        left: 15px;
+        z-index: 1000;
+        border: none;
+        background: #fff;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+
+    .bottom-sheet {
+        padding-bottom: calc(env(safe-area-inset-bottom) + 18px);
+        z-index: 1001;
+    }
+
+    .map-area {
+        position: relative;
+    }
+
+    .offcanvas {
+        height: 75vh !important;
+        border-radius: 24px 24px 0 0;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+    }
+
+    .leaflet-container {
+        z-index: 1;
+    }
+</style>

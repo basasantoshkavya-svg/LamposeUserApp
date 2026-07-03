@@ -1,0 +1,146 @@
+﻿@page "/Scan_QR"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    @* <h5 class="w-100 text-center m-0 fw-semibold">Profile Details</h5> *@
+</div>
+
+<div class="page_content">
+    <!-- QR block -->
+    <section class="qr-box text-center py-4 px-3 mb-3">
+        <h4 class="fw-semibold mb-1">Scan QR Code</h4>
+        <p class="text-muted mb-3">Position the QR code within the frame to scan</p>
+
+        <!-- Frame -->
+        <div class="qr-frame mx-auto my-3">
+            <div class="corner top-left"></div>
+            <div class="corner top-right"></div>
+            <div class="corner bottom-left"></div>
+            <div class="corner bottom-right"></div>
+
+            <i class="fa-solid fa-qrcode fa-3x text-secondary"></i>
+        </div>
+
+        <!-- Start Scanning button -->
+        <button class="btn btn-primary btn-scan">
+            <i class="fa-solid fa-qrcode me-2"></i> Start Scanning
+        </button>
+    </section>
+
+    <!-- HOW TO SCAN -->
+    <section class="card-block mb-3">
+        <h6 class="fw-semibold mb-3">How to scan:</h6>
+
+        <div class="step d-flex mb-2">
+            <div class="step-badge bg-step1 me-3">1</div>
+            <p class="mb-0 small">
+                Click "Start Scanning" button to activate the scanner
+            </p>
+        </div>
+
+        <div class="step d-flex mb-2">
+            <div class="step-badge bg-step2 me-3">2</div>
+            <p class="mb-0 small">
+                Hold your device steady and point at the QR code
+            </p>
+        </div>
+
+        <div class="step d-flex">
+            <div class="step-badge bg-step3 me-3">3</div>
+            <p class="mb-0 small">
+                Wait for automatic detection and processing
+            </p>
+        </div>
+    </section>
+
+
+    @* -----------------scan sucess card ------------------------ *@
+
+    <!-- SUCCESS CARD -->
+    <section class="success-card bg-white rounded-4 shadow-sm p-4 mb-3 text-center border">
+        <div class="success-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
+            <i class="fa-solid fa-check fa-2x"></i>
+        </div>
+
+        <h4 class="fw-bold mb-1">QR Code Scanned!</h4>
+        <p class="text-muted mb-4">Successfully scanned the QR code</p>
+
+        @* <div class="scanned-box mb-4">
+            <div class="small text-muted mb-1">Scanned Data:</div>
+            <div class="scanned-value">PAYMENT-QR-CODE-12345</div>
+        </div> *@
+
+        <div class="d-grid gap-2">
+            @* <button class="btn btn-primary btn-lg fw-semibold">
+                Scan Another QR
+            </button> *@
+            <button class="btn btn-outline-secondary btn-lg fw-semibold">
+                Back to Profile
+            </button>
+        </div>
+    </section>
+
+
+    @* ----------------------------Scan Failed ------------------------------- *@
+
+
+    <!-- FAILED CARD -->
+    <section class="failed-card bg-white rounded-4 shadow-sm p-4 mb-3 text-center border">
+        <div class="failed-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
+            <i class="fa-solid fa-xmark fa-2x"></i>
+        </div>
+
+        <h4 class="fw-bold mb-1 text-danger">QR Scan Failed</h4>
+        <p class="text-muted mb-3">We couldn't read this QR code. Please try again.</p>
+
+        <div class="error-box mb-4">
+            <div class="small text-muted mb-1">Error details:</div>
+            <div class="error-value">Invalid or unsupported QR data</div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button class="btn btn-primary btn-lg fw-semibold">
+                Try Scanning Again
+            </button>
+            <button class="btn btn-outline-secondary btn-lg fw-semibold">
+                Back to Profile
+            </button>
+        </div>
+    </section>
+
+    <!-- TIPS CARD -->
+    <section class="info-card mb-3">
+        <h6 class="fw-semibold mb-3">Tips to get a better scan:</h6>
+
+        <div class="step d-flex mb-2">
+            <div class="step-badge bg-step1 me-3"><i class="fa-solid fa-sun fa-xs"></i></div>
+            <p class="mb-0 small">
+                Make sure the QR code is clearly visible and well lit.
+            </p>
+        </div>
+
+        <div class="step d-flex mb-2">
+            <div class="step-badge bg-step2 me-3"><i class="fa-solid fa-arrows-up-down-left-right fa-xs"></i></div>
+            <p class="mb-0 small">
+                Hold your phone steady and keep the full code inside the frame.
+            </p>
+        </div>
+
+        <div class="step d-flex">
+            <div class="step-badge bg-step3 me-3"><i class="fa-solid fa-qrcode fa-xs"></i></div>
+            <p class="mb-0 small">
+                Check if the code is damaged or printed incorrectly.
+            </p>
+        </div>
+    </section>
+
+
+
+</div>
+
+
+

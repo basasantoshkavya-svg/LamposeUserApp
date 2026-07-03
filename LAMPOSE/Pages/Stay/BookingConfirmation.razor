@@ -1,0 +1,375 @@
+﻿@page "/BookingConfirmation/{bookid?}/{ParaId?}/{Address_Id?}"
+@using System.Globalization
+
+@if (PageBackId == 2)
+{
+    <div class="d-flex align-items-center px-3 py-3  bg-white page_header">
+        <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+            <i class="fa-solid fa-arrow-left fs-4"></i>
+        </button>
+
+    </div>
+}
+<div class="page_content">
+    @if (PageBackId == 1)
+{
+    <div class="success-card">
+
+        <!-- SUCCESS ICON -->
+        <div class="success-icon">
+            ✔
+        </div>
+
+        <!-- TEXT -->
+        <p class="status-text">Your booking is confirmed</p>
+
+        
+    </div>
+}
+    <div class="border booking-card shadow-sm p-3 mb-3 bg-white rounded-4" >
+        <div class="d-flex justify-content-between">
+            <h5 class="fw-semibold mb-1">@BookingMasterVM.PROPERTYNAME</h5>
+            @*    <span class="status-badge @GetStatusClass(items.BookingStatusName)">@items.BookingStatusName</span> *@
+
+
+            @if (@BookingMasterVM.BOOKING_STATUS == 21)
+            {
+                <span class="status-badge @GetStatusClass(BookingMasterVM.BOOKING_STATUS)">Completed</span>
+            }
+            else if (@BookingMasterVM.BOOKING_STATUS == 23)
+            {
+                <span class="status-badge @GetStatusClass(BookingMasterVM.BOOKING_STATUS)">Cancled</span>
+            }
+            else
+            {
+                <span class="status-badge @GetStatusClass(19)">Pending</span>
+            }
+           
+          
+        </div>
+
+           <div class="text-muted mb-2">
+                <i class="fa-solid fa-location-dot me-1"></i>
+            @BookingMasterVM.PropertyAddress
+            </div>
+
+        <div class="row mt-3">
+
+            <div class="col-6">
+                <div class="fw-semibold">
+                    <i class="fa-regular fa-clock me-1"></i>
+                    @if (@BookingMasterVM.DURATION_DAYS > 0)
+                    {
+                        <label class="text-muted small">Short Stay</label>
+                        @if (@BookingMasterVM.DURATION_DAYS == 1)
+                        {
+                            <span class="days">@BookingMasterVM.DURATION_DAYS day</span>
+                        }
+                        else
+                        {
+                            <span class="days">@BookingMasterVM.DURATION_DAYS days</span>
+                        }
+
+                    }
+                    else if (@BookingMasterVM.DURATION_MONTHS > 0)
+                    {
+                        <label class="text-muted small">Long Stay</label>
+                        <span class="days">@BookingMasterVM.DURATION_MONTHS months</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+           @*  <div class="fw-bold fs-5">₹50000</div> *@
+            <div class="fw-bold fs-5">₹@(Convert.ToInt32(@BookingMasterVM.PRICE_CONFIRMATION))</div>
+        </div>
+    </div>
+    <div class="login_credentials">
+    <h6 class="section-title"><b> Verification Pin</b></h6>
+
+<div class="mb-3 d-flex gap-2 otp_inputs">
+
+    <label class="form-control text-center">
+        @BookingMasterVM.VerificationPin.ToString("D6")[0]
+    </label>
+
+    <label class="form-control text-center">
+        @BookingMasterVM.VerificationPin.ToString("D6")[1]
+    </label>
+
+    <label class="form-control text-center">
+        @BookingMasterVM.VerificationPin.ToString("D6")[2]
+    </label>
+
+    <label class="form-control text-center">
+        @BookingMasterVM.VerificationPin.ToString("D6")[3]
+    </label>
+
+    <label class="form-control text-center">
+        @BookingMasterVM.VerificationPin.ToString("D6")[4]
+    </label>
+
+    <label class="form-control text-center">
+        @BookingMasterVM.VerificationPin.ToString("D6")[5]
+    </label>
+
+</div>
+
+    <div class="send_to_otp">
+
+        <p class="enter_num mt-3">
+            Didn't receive code? or expaired
+            <span style="color:#214a9b;" @onclick="resendOtp">
+                Resend
+            </span>
+        </p>
+
+    </div>
+
+</div>
+
+
+
+
+@*     <h6 class="section-title">You got Amazing Coupons</h6
+    <div class="stay-offer-display">
+        <div class="offer-card ">
+            <div class="offer-content">
+                <div class="offer-card-title">Stay Offers & Hotel Deals</div>
+
+                <div class="offer-card-desc">
+                    Book hotels and stays with exclusive discounts and rewards.
+                </div>
+
+                <button class="order-btn">Book now</button>
+            </div>
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/426452722.jpg?k=76ae3b462af1eadd770ac26bbe3427a96bbf7b2f468943e360d4cb5cfa119b0b&o=" class="offer-img" />
+        </div>
+
+
+        <div class="offer-card ">
+            <div class="content">
+                <div class="offer-card-title">Stay Offers & Hotel Deals</div>
+
+                <div class="offer-card-desc">
+                    Book hotels and stays with exclusive discounts and rewards.
+                </div>
+
+                <button class="order-btn">Book now</button>
+            </div>
+
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/426452722.jpg?k=76ae3b462af1eadd770ac26bbe3427a96bbf7b2f468943e360d4cb5cfa119b0b&o="
+                 class="offer-img" />
+        </div>
+
+        <div class="offer-card ">
+            <div class="content">
+                <div class="offer-card-title">Stay Offers & Hotel Deals</div>
+
+                <div class="offer-card-desc">
+                    Book hotels and stays with exclusive discounts and rewards.
+                </div>
+
+                <button class="order-btn">Book now</button>
+            </div>
+
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/426452722.jpg?k=76ae3b462af1eadd770ac26bbe3427a96bbf7b2f468943e360d4cb5cfa119b0b&o="
+                 class="offer-img" />
+        </div>
+
+        <div class="offer-card ">
+            <div class="content">
+                <div class="offer-card-title">Stay Offers & Hotel Deals</div>
+
+                <div class="offer-card-desc">
+                    Book hotels and stays with exclusive discounts and rewards.
+                </div>
+
+                <button class="order-btn">Book now</button>
+            </div>
+
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/426452722.jpg?k=76ae3b462af1eadd770ac26bbe3427a96bbf7b2f468943e360d4cb5cfa119b0b&o="
+                 class="offer-img" />
+        </div>
+    </div> *@
+
+
+
+    @{
+        var lat = BookingMasterVM.LATITUDE.ToString(CultureInfo.InvariantCulture);
+        var lng = BookingMasterVM.LONGITUDE.ToString(CultureInfo.InvariantCulture);
+
+        var googleMapUrl = $"https://maps.google.com/?q={lat},{lng}";
+    }
+
+    <div class="map-card">
+
+        <iframe src="@($"https://maps.google.com/maps?q={lat},{lng}&z=15&output=embed")">
+        </iframe>
+
+        <a href="@googleMapUrl"
+           target="_blank"
+           class="map-btn">
+            Open in Maps ↗
+        </a>
+
+    </div>
+
+</div>
+@if (PageBackId == 1)
+{
+    <div class="d-flex justify-content-center mt-3">
+    <button type="button"
+            class="btn confirm-btn w-50"
+            @onclick='() => NavigationManager.NavigateTo("/Stay_Dashboard")'>
+        GoTo Dashboard
+    </button>
+    </div>
+}
+
+
+<style>
+
+       .footer_nav {
+        display: none !important;
+    }
+
+    .direction {
+        font-size: 16px;
+    }
+    .page_content {
+    padding: 30px 13px 0px 13px;
+}
+    /* BACKGROUND */
+body {
+    background: #ffff
+}
+
+/* SUCCESS CARD */
+.success-card {
+    text-align: center;
+  
+    margin-bottom: 14px;
+   
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    background: #16a34a;
+    color: #fff;
+    font-size: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.status-text {
+    margin-top: 10px;
+    color: #e53935;
+    font-weight: 500;
+}
+
+.distance-text {
+    color: #2e7d32;
+    font-weight: 700;
+}
+
+/* SECTION TITLE */
+.section-title {
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+/* COUPON CARD */
+.coupon-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e8f5e9;
+    border-radius: 14px;
+    padding: 14px;
+    gap: 10px;
+}
+
+.coupon-card img {
+    width: 100px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.coupon-title {
+    font-weight: 700;
+}
+
+.coupon-desc {
+    font-size: 12px;
+    color: #555;
+}
+
+.coupon-btn {
+    background: #000;
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    border: none;
+}
+
+/* MAP CARD */
+.map-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.map-card iframe {
+    width: 100%;
+    height: 220px;
+    border: none;
+}
+
+.map-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* MAIN BUTTON */
+.main-cta {
+    width: 100%;
+    background: linear-gradient(45deg, #43a047, #2e7d32);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-top: 16px;
+    box-shadow: 0 6px 15px rgba(46,125,50,0.3);
+}
+
+.main-cta:hover {
+    opacity: 0.9;
+}
+
+    .confirm-btn {
+        
+        background: linear-gradient(45deg, #43a047, #2e7d32);
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px;
+        font-weight: 600;
+        border: none;
+    }
+</style>

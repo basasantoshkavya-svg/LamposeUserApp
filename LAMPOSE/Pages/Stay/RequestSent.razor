@@ -1,0 +1,1451 @@
+@page "/RequestSent/{BookId?}/{PTypeId?}"
+
+
+    <div class="rs-page">
+
+        <!-- TOP HEADER BAR -->
+        <div class="rs-header">
+            <div class="rs-header-inner">
+                <div class="rs-badge-sent">
+                    <i class="bi bi-send-check-fill"></i>
+                    Request Sent
+                </div>
+                <div class="timer-chip">
+                    <i class="bi bi-hourglass-split"></i>
+                    @timerDisplay
+                </div>
+            </div>
+        </div>
+
+        <div class="rs-body">
+
+            
+        @if (RequestSentDialogue == true)
+
+        {
+
+            <!-- TRACKING TIMELINE -->
+            <div class="section-label">Booking Progress</div>
+             <div class="timeline-card">
+                 <div class="d-flex gap-3">
+                     <div>
+                        <div>
+
+                            <!-- STEP 1 -->
+                            <div class="tl-left step-1">
+
+                                <div class="tl-dot @GetStepClass(1)">
+                                    <i class="bi @GetStepIcon(1)"></i>
+                                </div>
+
+                                <div class="tl-line active-line"></div>
+
+                            </div>
+
+                            <!-- STEP 2 -->
+                            <div class="tl-left step-2">
+
+                                <div class="tl-dot @GetStepClass(2)">
+                                    <i class="bi @GetStepIcon(2)"></i>
+                                </div>
+
+                                <div class="tl-line @(AnimatedStep >= 3 ? "active-line" : "")"></div>
+
+                            </div>
+
+                            <!-- STEP 3 -->
+                            <div class="tl-left step-3">
+
+                                <div class="tl-dot @GetStepClass(3)">
+                                    <i class="bi @GetStepIcon(3)"></i>
+                                </div>
+
+                                <div class="tl-line @(AnimatedStep >= 4 ? "active-line" : "")"></div>
+
+                            </div>
+
+                            <!-- STEP 4 -->
+                            <div class="tl-left step-4">
+
+                                <div class="tl-dot @GetStepClass(4)">
+                                    <i class="bi @GetStepIcon(4)"></i>
+                                </div>
+
+                                <div class="tl-line @(AnimatedStep >= 5 ? "active-line" : "")"></div>
+
+                            </div>
+
+                            <!-- STEP 5 -->
+                            <div class="tl-left step-5">
+
+                                <div class="tl-dot @GetStepClass(5)">
+                                    <i class="bi @GetStepIcon(5)"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                     </div>
+                     <div>
+                        <div class="tl-content done">
+                            <div class="tl-step">Step 1</div>
+                            <div class="tl-title">Request Sent</div>
+                            <div class="tl-desc">Your booking request has been submitted to the owner.</div>
+                        </div>
+                        <div class="tl-content pulse-step">
+                            <div class="tl-step">Step 2</div>
+                            <div class="tl-title">Waiting for Confirmation</div>
+                            <div class="tl-desc">The owner is reviewing your request.</div>
+                        </div>
+                        <div class=" tl-content inactive">
+                            <div class="tl-step">Step 3</div>
+                            <div class="tl-title">Owner Has Seen Your Request</div>
+                            <div class="tl-desc">Owner is notified and reviewing the availability.</div>
+                        </div>
+                        <div class="tl-content inactive">
+                            <div class="tl-step">Step 4</div>
+                            <div class="tl-title">Room is Available</div>
+                            <div class="tl-desc">Your selected room has been confirmed available.</div>
+                        </div>
+                        <div class="tl-content inactive">
+                            <div class="tl-step">Step 5</div>
+                            <div class="tl-title">Contact Owner</div>
+                            <div class="tl-desc">You can now directly contact the owner to proceed.</div>
+                        </div>
+                     </div>
+                 </div>
+              
+
+            </div> 
+
+       
+            <!-- INFO NOTE -->
+            <div class="info-strip">
+                <i class="bi bi-geo-alt-fill info-strip-icon"></i>
+                <span>Directions will be available after booking confirmation</span>
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="action-row">
+
+
+                <button type="button"
+                        class="@(BookingMasterVM.BOOKING_STATUS == 19 ? "btn-primary-rs" : "btn-disabled-rs")"
+                        @onclick="@(() => HandleSumbit(20, BookingMasterVM.BOOKING_ID))">
+
+                    <i class="bi bi-check2-circle"></i>
+                    Confirm Booking
+
+                </button>
+
+  
+                <button class="btn-cancel-rs" data-bs-toggle="modal" data-bs-target="#cancle">
+                    <i class="bi bi-x-circle"></i>
+                    Cancel
+                </button>
+            </div>
+            }
+
+        @if (NoVaccencyDialogue == true)
+        {
+            <div class="rs-empty-state">
+                <div class="rs-empty-icon rs-empty-warn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </div>
+                <h2 class="rs-empty-title">No Vacancy Available</h2>
+                <p class="rs-empty-desc">Sorry, there are no rooms available at this property right now.</p>
+                <button type="button" class="rs-btn-back" @onclick=Back>Browse Other Properties</button>
+            </div>
+        }
+
+        @if (TimerZeroDialogue == true)
+        {
+            <div class="rs-empty-state">
+                <div class="rs-empty-icon rs-empty-time">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" /><path d="M12 7v5.5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+                </div>
+                <h2 class="rs-empty-title">Request Timed Out</h2>
+                <p class="rs-empty-desc">The owner did not respond in time. Please try again later.</p>
+                <button type="button" class="rs-btn-back" @onclick=Back>View Properties</button>
+            </div>
+        }
+
+            <!-- TERMS CARD -->
+            <div class="terms-card">
+                <div class="terms-card-header">
+                    <i class="bi bi-shield-check terms-icon"></i>
+                    <span class="terms-card-title">Terms &amp; Conditions</span>
+                </div>
+                <div class="terms-body">
+                    <div class="terms-item">
+                        <span class="terms-num">01</span>
+                        <div>
+                            <div class="terms-item-title">Valid Information Required</div>
+                            <div class="terms-item-desc">Users must provide accurate personal and contact information while booking or listing a stay property.</div>
+                        </div>
+                    </div>
+                    <div class="terms-item">
+                        <span class="terms-num">02</span>
+                        <div>
+                            <div class="terms-item-title">Room Availability</div>
+                            <div class="terms-item-desc">Stay availability depends on real-time confirmation from the property owner. LAMPOSE does not guarantee instant availability.</div>
+                        </div>
+                    </div>
+                </div>
+                <label class="terms-show-more" data-bs-toggle="modal" data-bs-target="#TermsConditions">
+                    Show all terms <i class="bi bi-arrow-right"></i>
+                </label>
+            </div>
+
+            <!-- NEARBY & ADS PLACEHOLDERS -->
+            <div class="section-label mt-section">Hotels Nearby</div>
+            <div>
+                @* @if (GridData != null && GridData.Count > 0)
+                { *@
+                    <div class="rs-card-scroll">
+                        @foreach (var items in GridData)
+                        {
+                            <div class="rs-prop-card" >
+                                <div id="demo_@items.PROPERTY_ID" class="carousel slide rs-carousel" data-bs-ride="carousel">
+                                <div class="carousel-indicators">
+                                    @if (items.Images != null && items.Images.Count > 0)
+                                    {
+                                        @for (int i = 0; i < items.Images.Count; i++)
+                                        {
+                                            <button type="button"
+                                                    data-bs-target="#demo_@items.PROPERTY_ID"
+                                                    data-bs-slide-to="@i"
+                                                    class="@(i == 0 ? "active" : "")">
+                                            </button>
+                                        }
+                                    }
+                                </div>
+                                <div class="carousel-inner">
+                                        @if (items.Images != null && items.Images.Count > 0)
+                                        {
+                                            @for (int i = 0; i < items.Images.Count; i++)
+                                            {
+                                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                                <img src="@items.Images[i].IMAGE_URL"
+                                                     class="d-block slide-cart-ing"
+                                                     style="width:100%" />
+                                            </div>
+                                        }
+                                        }
+                                else
+                                {
+                                    <div class="carousel-item active">
+                                        @*  <img src="/Images/noimage.png"
+                                         class="d-block slide-cart-ing"
+                                         style="width:100%" /> *@
+                                        <label class="d-block slide-cart-ing"
+                                               style="width:100%">No image preview available</label>
+                                    </div>
+                                }
+                                <button class="carousel-control-prev" type="button" data-bs-target="#demo_@items.PROPERTY_ID" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#demo_@items.PROPERTY_ID" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                                    </div>
+                                    @* @if (items.Images == null || items.Images.Count == 0)
+                                    {
+                                        <div class="rs-no-img">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.2" /><circle cx="8.5" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.2" /><path d="M3 17l5-5 3 3 3-3 4 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                            <span>No image</span>
+                                        </div>
+                                    } *@
+                                </div>
+                                @* <div class="rs-offer-badge">25% OFF</div> *@
+                                <div class="rs-prop-body">
+                                    <div class="rs-prop-top">
+                                        <span class="rs-prop-name">@items.PROPERTY_NAME</span>
+                                        <span class="rs-prop-rating">★ @items.AVERAGE_RATING</span>
+                                    </div>
+                                    <p class="rs-prop-addr">
+                                        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" style="vertical-align:-1px;flex-shrink:0"><path d="M8 1.5A4.5 4.5 0 018 10.5C5 10.5 1.5 8 1.5 5.5a6.5 6.5 0 0113 0c0 2.5-3.5 5-6.5 5z" stroke="currentColor" stroke-width="1.3" /><circle cx="8" cy="5.5" r="1.5" stroke="currentColor" stroke-width="1.3" /><path d="M8 10.5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>
+                                        @items.CITY, @items.STATE
+                                    </p>
+                                    <div class="rs-prop-foot">
+                                        <span class="rs-prop-price">₹@items.MIN_PRICE<small>/mo</small></span>
+                                        @* <span class="rs-prop-cta">Check availability →</span> *@
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                @* } *@
+
+            </div>
+
+            <div class="section-label mt-section">Advertisements</div>
+            <div class="rs-card-scroll">
+            @for (int i = 0; i < BannerList.Count; i++)
+            {
+                var item = BannerList[i];
+
+                <div class="rs-ad-card @GetBannerClass(i)">
+
+                    <div class="rs-ad-body">
+
+                        <span class="rs-ad-badge">@item.BANNER_TITLE</span>
+
+                        <p class="rs-ad-title">@item.BANNER_SUBTITLE</p>
+
+                        <p class="rs-ad-desc">
+                            @item.VALID_FROM.ToString("ddd") -
+                            @item.VALID_TO.ToString("ddd") ONLY
+                        </p>
+
+                        @* <span class="rs-ad-cta">View details →</span> *@
+
+                    </div>
+
+                    <div class="rs-ad-img-wrap">
+                        <img src="@item.BANNER_IMAGE"
+                             class="rs-ad-img"
+                             alt="Ad offer" />
+                    </div>
+
+                </div>
+            }
+                @* <div class="rs-ad-card rs-ad-alt">
+                    <div class="rs-ad-body">
+                        <span class="rs-ad-badge rs-badge-orange">Limited Time</span>
+                        <p class="rs-ad-title">Hostel Deluxe</p>
+                        <p class="rs-ad-desc">Starting ₹2,200/mo · AC included</p>
+                        <span class="rs-ad-cta">View details →</span>
+                    </div>
+                    <div class="rs-ad-img-wrap">
+                        <img src="/css/images/offer.png" class="rs-ad-img" alt="Ad offer" />
+                    </div>
+                </div> *@
+            </div>
+
+            <div class="section-label mt-section">Food Offers</div>
+            <div class="rs-food-banner">
+                <img src="/css/images/foodoffer.png" class="rs-food-img" alt="Food offer" />
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+<!-- CANCEL MODAL -->
+<div class="modal fade" id="cancle">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rs-modal">
+            <div class="rs-modal-header">
+                <div class="rs-modal-title">
+                    <i class="bi bi-exclamation-triangle-fill modal-warn-icon"></i>
+                    Cancel Booking
+                </div>
+                <button type="button" class="rs-modal-close" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="modal-body rs-modal-body">
+                <p class="cancel-warning-text">Cancelling now means you may lose app support and verified booking benefits.</p>
+                <div class="cancel-reason-label">Select a cancellation reason</div>
+                <div class="cancel-reasons">
+                    @foreach (var item in CancleRList)
+                    {
+                        <label class="reason-option">
+                            <input type="radio"
+                                   id="reason_@item.CancelBookingId"
+                                   name="reason"
+                                   value="@item.CancelBookingId"
+                                   @onchange="() => SelectedReason = item.CancelBookingId" />
+                            <span class="reason-label-text">@item.REASONS</span>
+                        </label>
+                    }
+                </div>
+                <div class="cancel-modal-actions">
+                    <button type="button" class="btn-cancel-modal" data-bs-dismiss="modal">Keep Booking</button>
+                    <button type="button" class="btn-confirm-cancel" data-bs-dismiss="modal"
+                            @onclick="@(() => HandleSumbit(23, BookingMasterVM.BOOKING_ID))">
+                        Confirm Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- TERMS MODAL -->
+<div class="modal fade" id="TermsConditions">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rs-modal">
+            <div class="rs-modal-header">
+                <div class="rs-modal-title">
+                    <i class="bi bi-shield-check modal-shield-icon"></i>
+                    Terms &amp; Conditions
+                </div>
+                <button type="button" class="rs-modal-close" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="modal-body rs-modal-body terms-modal-body">
+                @{
+                    var termsList = new[]
+                    {
+                        ("Valid Information Required", "Users must provide accurate personal and contact information while booking or listing a stay property."),
+                        ("Room Availability", "Stay availability depends on real-time confirmation from the property owner or manager. LAMPOSE does not guarantee instant availability."),
+                        ("Booking Confirmation", "A booking is considered confirmed only after the owner accepts the request and confirmation is shown in the application."),
+                        ("Payment Responsibility", "Users must complete payments through the approved payment method or as instructed by the property owner."),
+                        ("Cancellation Policy", "Cancellation and refund rules may vary based on the property owner's policies. Users should review details before confirming booking."),
+                        ("User Conduct", "Guests must maintain proper behavior during their stay and avoid damaging property, disturbing neighbors, or violating local rules."),
+                        ("Property Accuracy", "Property owners are responsible for uploading correct photos, pricing, amenities, and stay details."),
+                        ("Security & Safety", "Users are responsible for keeping their account credentials secure. Suspicious or fraudulent activity may result in account suspension."),
+                        ("Check-in & Check-out Rules", "Guests must follow the check-in and check-out timings mentioned by the property owner or within the application."),
+                        ("Platform Rights", "LAMPOSE reserves the right to update, suspend, or remove listings, bookings, or accounts that violate platform policies or legal requirements.")
+                    };
+                    int tNum = 1;
+                    foreach (var (title, desc) in termsList)
+                    {
+                        <div class="terms-modal-item">
+                            <span class="terms-modal-num">@(tNum.ToString("D2"))</span>
+                            <div>
+                                <div class="terms-item-title">@title</div>
+                                <div class="terms-item-desc">@desc</div>
+                            </div>
+                        </div>
+                        tNum++;
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    /* ── ROOT & RESET ─────────────────────────────── */
+    :root {
+        --green-50:  #f0fdf4;
+        --green-100: #dcfce7;
+        --green-200: #bbf7d0;
+        --green-500: #22c55e;
+        --green-600: #16a34a;
+        --green-700: #15803d;
+        --green-800: #166534;
+        --amber-50:  #fffbeb;
+        --amber-500: #f59e0b;
+        --amber-700: #b45309;
+        --red-50:    #fff1f2;
+        --red-500:   #ef4444;
+        --red-700:   #b91c1c;
+        --gray-50:   #f9fafb;
+        --gray-100:  #f3f4f6;
+        --gray-200:  #e5e7eb;
+        --gray-400:  #9ca3af;
+        --gray-600:  #4b5563;
+        --gray-700:  #374151;
+        --gray-900:  #111827;
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+        --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+    }
+
+    .footer_nav { display: none !important; }
+
+    /* ── PAGE WRAPPER ─────────────────────────────── */
+    .rs-page {
+        min-height: 100vh;
+        background: var(--gray-50);
+        padding-bottom: 40px;
+    }
+
+    /* ── HEADER ───────────────────────────────────── */
+    .rs-header {
+        background: #fff;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 14px 18px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .rs-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .rs-badge-sent {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--green-100);
+        color: var(--green-700);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--green-200);
+    }
+
+    .rs-badge-sent i { font-size: 14px; }
+
+    .timer-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--red-50);
+        color: var(--red-700);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 13px;
+        border-radius: 999px;
+        border: 1px solid #fecaca;
+        letter-spacing: 0.03em;
+    }
+
+    .timer-chip i { font-size: 13px; }
+
+    /* ── BODY ─────────────────────────────────────── */
+    .rs-body {
+        padding: 20px 16px 0;
+    }
+
+    /* ── HERO CARD ────────────────────────────────── */
+    .hero-card-rs {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--green-200);
+        padding: 20px 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-sm);
+        animation: slideDown 0.5s ease both;
+    }
+
+    .hero-icon-wrap {
+        width: 52px;
+        height: 52px;
+        background: var(--green-100);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        animation: popIn 0.6s ease 0.2s both;
+    }
+
+    .hero-icon-wrap i {
+        font-size: 26px;
+        color: var(--green-600);
+    }
+
+    .hero-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0 0 5px;
+        line-height: 1.3;
+    }
+
+    .hero-sub {
+        font-size: 13px;
+        color: var(--gray-600);
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    /* ── SECTION LABEL ────────────────────────────── */
+    .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gray-400);
+        margin-bottom: 10px;
+    }
+
+    .mt-section { margin-top: 24px; }
+
+    /* ── TIMELINE ─────────────────────────────────── */
+    .timeline-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--gray-200);
+        padding: 18px 16px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .tl-item {
+        display: flex;
+        gap: 14px;
+
+    }
+
+  
+
+    .tl-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .tl-dot {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+        transition: all 0.4s ease;
+    }
+
+    .tl-dot.done {
+        background: var(--green-500);
+        color: #fff;
+        border: 2px solid var(--green-600);
+            animation: greenPop 0.4s ease;
+    }
+
+    .tl-dot.pulse {
+        background: var(--amber-50);
+        color: var(--amber-700);
+        border: 2px solid #fcd34d;
+        animation: pulseRing 2s ease-in-out infinite;
+    }
+
+    .tl-dot.inactive {
+        background: var(--gray-100);
+        color: var(--gray-400);
+        border: 2px solid var(--gray-200);
+    }
+
+    .tl-line {
+        width: 2px;
+        flex: 1;
+        min-height: 47px;
+        background: var(--gray-200);
+        margin: 4px 0;
+    }
+
+    .tl-content {
+        padding-bottom: 20px;
+        flex: 1;
+    }
+
+    .tl-content .done {
+        background: var(--green-500);
+        color: #fff;
+        border: 2px solid var(--green-600);
+    }
+    .tl-item.last .tl-content {
+        padding-bottom: 0;
+    }
+
+    .tl-step {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--gray-400);
+        margin-bottom: 2px;
+    }
+
+    .tl-item.done .tl-step { color: var(--green-600); }
+    .tl-item.pulse-step .tl-step { color: var(--amber-700); }
+
+    .tl-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 3px;
+    }
+
+    .tl-item.inactive .tl-title { color: var(--gray-400); }
+
+    .tl-desc {
+        font-size: 12px;
+        color: var(--gray-600);
+        line-height: 1.5;
+    }
+
+    .tl-item.inactive .tl-desc { color: var(--gray-400); }
+
+    /* ── INFO STRIP ───────────────────────────────── */
+    .info-strip {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: var(--amber-50);
+        border: 1px solid #fde68a;
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: var(--amber-700);
+        font-weight: 500;
+    }
+
+    .info-strip-icon { font-size: 15px; flex-shrink: 0; }
+
+    /* ── ACTION BUTTONS ───────────────────────────── */
+    .action-row {
+        display: flex;
+        @* gap: 10px; *@
+        margin-bottom: 24px;
+        justify-content:space-around;
+    }
+
+    .btn-primary-rs {
+       
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--green-600);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-md);
+        padding: 13px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+        width: 57%;
+    }
+
+    .btn-primary-rs:hover { background: var(--green-700); }
+    .btn-primary-rs:active { transform: scale(0.98); }
+    .btn-primary-rs i { font-size: 16px; }
+
+    .btn-cancel-rs {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: var(--red-50);
+        color: var(--red-700);
+        border: 1px solid #fecaca;
+        border-radius: var(--radius-md);
+        padding: 13px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+        white-space: nowrap;
+    }
+
+    .btn-cancel-rs:hover { background: #fee2e2; }
+    .btn-cancel-rs:active { transform: scale(0.98); }
+    .btn-cancel-rs i { font-size: 15px; }
+
+    /* ── TERMS CARD ───────────────────────────────── */
+    .terms-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--gray-200);
+        padding: 16px 16px 12px;
+        margin-bottom: 8px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .terms-card-header {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 14px;
+    }
+
+    .terms-icon {
+        font-size: 18px;
+        color: var(--green-600);
+    }
+
+    .terms-card-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--gray-900);
+    }
+
+    .terms-body { display: flex; flex-direction: column; gap: 14px; }
+
+    .terms-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .terms-num {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--green-600);
+        background: var(--green-50);
+        border: 1px solid var(--green-200);
+        border-radius: 6px;
+        padding: 2px 6px;
+        flex-shrink: 0;
+        margin-top: 1px;
+        letter-spacing: 0.04em;
+    }
+
+    .terms-item-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 2px;
+    }
+
+    .terms-item-desc {
+        font-size: 12px;
+        color: var(--gray-600);
+        line-height: 1.5;
+    }
+
+    .terms-show-more {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--green-600);
+        cursor: pointer;
+        padding-top: 12px;
+        border-top: 1px solid var(--gray-100);
+        display: flex;
+        justify-content: end;
+    }
+
+    .terms-show-more:hover { color: var(--green-700); }
+    .terms-show-more i { font-size: 12px; }
+
+    /* ── PLACEHOLDER CARDS ────────────────────────── */
+    .placeholder-card {
+        background: #fff;
+        border-radius: var(--radius-md);
+        border: 1px dashed var(--gray-200);
+        padding: 22px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gray-400);
+        font-size: 13px;
+    }
+
+    .placeholder-icon { font-size: 20px; }
+
+    /* ── FULL PAGE STATES ─────────────────────────── */
+    .state-fullpage {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 24px;
+        text-align: center;
+        background: var(--gray-50);
+        gap: 16px;
+    }
+
+    .state-icon-wrap {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+    }
+
+    .state-icon-wrap.error {
+        background: var(--red-50);
+        color: var(--red-500);
+        border: 2px solid #fecaca;
+    }
+
+    .state-icon-wrap.warning {
+        background: var(--amber-50);
+        color: var(--amber-500);
+        border: 2px solid #fde68a;
+    }
+
+    .state-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin: 0;
+    }
+
+    .state-desc {
+        font-size: 14px;
+        color: var(--gray-600);
+        max-width: 300px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* ── MODALS ───────────────────────────────────── */
+    .rs-modal {
+        border-radius: var(--radius-xl) !important;
+        border: none;
+        overflow: hidden;
+    }
+
+    .rs-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--gray-100);
+        background: var(--gray-50);
+    }
+
+    .rs-modal-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--gray-900);
+    }
+
+    .modal-warn-icon { font-size: 17px; color: var(--red-500); }
+    .modal-shield-icon { font-size: 17px; color: var(--green-600); }
+
+    .rs-modal-close {
+        background: var(--gray-100);
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray-600);
+        cursor: pointer;
+        font-size: 13px;
+        transition: background 0.2s;
+    }
+
+    .rs-modal-close:hover { background: var(--gray-200); }
+
+    .rs-modal-body { padding: 18px; }
+
+    .cancel-warning-text {
+        font-size: 13px;
+        color: var(--gray-600);
+        background: var(--red-50);
+        border: 1px solid #fecaca;
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin-bottom: 18px;
+        line-height: 1.5;
+    }
+
+    .cancel-reason-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--gray-400);
+        margin-bottom: 10px;
+    }
+
+    .cancel-reasons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .reason-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--gray-50);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        padding: 11px 13px;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+    }
+
+    .reason-option:has(input:checked) {
+        background: var(--green-50);
+        border-color: var(--green-500);
+    }
+
+    .reason-option input[type="radio"] {
+        accent-color: var(--green-600);
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .reason-label-text {
+        font-size: 13px;
+        color: var(--gray-700);
+        font-weight: 500;
+    }
+
+    .cancel-modal-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-cancel-modal {
+        flex: 1;
+        background: var(--gray-100);
+        color: var(--gray-700);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-cancel-modal:hover { background: var(--gray-200); }
+
+    .btn-confirm-cancel {
+        flex: 1;
+        background: var(--red-500);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-md);
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-confirm-cancel:hover { background: var(--red-700); }
+
+    .terms-modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+
+    .terms-modal-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--gray-100);
+    }
+
+    .terms-modal-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .terms-modal-num {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--green-700);
+        background: var(--green-50);
+        border: 1px solid var(--green-200);
+        border-radius: 6px;
+        padding: 3px 7px;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+
+    /* ── ANIMATIONS ───────────────────────────────── */
+    @@keyframes slideDown {
+        from { opacity: 0; transform: translateY(-12px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @@keyframes fadeUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @@keyframes popIn {
+        from { transform: scale(0.7); opacity: 0; }
+        to   { transform: scale(1); opacity: 1; }
+    }
+
+    @@keyframes pulseRing {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.35); }
+        50%       { box-shadow: 0 0 0 6px rgba(245,158,11,0); }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @@media (min-width: 1000px) {
+        .rs-page { max-width: 480px; margin: 0 auto; }
+        .rs-header { max-width: 480px; left: 50%; transform: translateX(-50%); }
+    }
+
+    .rs-empty-state {
+        background: #fff;
+        border-radius: 20px;
+        border: 1px solid #e8e8e8;
+        padding: 40px 20px;
+        text-align: center;
+        margin-bottom: 16px;
+    }
+
+    .rs-empty-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+    }
+
+    .rs-empty-warn {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .rs-empty-time {
+        background: #ede9fe;
+        color: #7c3aed;
+    }
+
+    .rs-empty-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 6px;
+    }
+
+    .rs-empty-desc {
+        font-size: 13px;
+        color: #6b7280;
+        margin: 0 0 20px;
+        line-height: 1.5;
+    }
+
+    .rs-btn-back {
+        background: #111827;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .rs-card-scroll {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+        .rs-card-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+    .rs-section-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #374151;
+        margin-bottom: 10px;
+        margin-top: 4px;
+    }
+
+    .rs-prop-card {
+        min-width: 220px;
+        max-width: 220px;
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #e8e8e8;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+        .rs-prop-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+    .rs-carousel {
+        height: 130px;
+        overflow: hidden;
+    }
+
+    .rs-no-img {
+        height: 130px;
+        background: #f3f4f6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        color: #9ca3af;
+        font-size: 12px;
+    }
+
+    .rs-offer-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #dc2626;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 6px;
+    }
+
+    .rs-prop-body {
+        padding: 10px 12px;
+    }
+
+    .rs-prop-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+    }
+
+    .rs-prop-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #111827;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .rs-prop-rating {
+        font-size: 12px;
+        color: #f59e0b;
+        font-weight: 700;
+        flex-shrink: 0;
+        margin-left: 6px;
+    }
+
+    .rs-prop-addr {
+        font-size: 11px;
+        color: #9ca3af;
+        margin: 0 0 8px;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .rs-prop-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .rs-prop-price {
+        font-size: 14px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+        .rs-prop-price small {
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+    .rs-prop-cta {
+        font-size: 11px;
+        color: #16a34a;
+        font-weight: 600;
+    }
+
+    /* ---- AD CARDS ---- */
+    .rs-ad-card {
+        min-width: 240px;
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        border-radius: 14px;
+        border: 1px solid #bbf7d0;
+        padding: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .rs-ad-alt {
+        background: linear-gradient(135deg, #fff7ed, #fed7aa);
+        border-color: #fdba74;
+    }
+
+    .rs-ad-badge {
+        display: inline-block;
+        background: #16a34a;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 20px;
+        margin-bottom: 6px;
+    }
+
+    .rs-badge-orange {
+        background: #ea580c;
+    }
+
+    .rs-ad-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #14532d;
+        margin: 0 0 3px;
+    }
+
+    .rs-ad-alt .rs-ad-title {
+        color: #7c2d12;
+    }
+
+    .rs-ad-desc {
+        font-size: 11px;
+        color: #166534;
+        margin: 0 0 8px;
+    }
+
+    .rs-ad-alt .rs-ad-desc {
+        color: #9a3412;
+    }
+
+    .rs-ad-cta {
+        font-size: 12px;
+        font-weight: 700;
+        color: #16a34a;
+    }
+
+    .rs-ad-alt .rs-ad-cta {
+        color: #ea580c;
+    }
+
+    .rs-ad-img-wrap {
+        flex-shrink: 0;
+    }
+
+    .rs-ad-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+
+    .rs-food-banner {
+        margin-bottom: 20px;
+    }
+
+    .rs-food-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 1px solid #e8e8e8;
+    }
+
+
+
+
+
+
+
+
+ /* Button*/
+    .btn-disabled-rs {
+        background: #e5e7eb;
+        color: black;
+        border: none;
+        border-radius: 12px;
+        padding: 13px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+
+
+    .banner-green {
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        border: 1px solid #bbf7d0;
+    }
+
+    /* ORANGE */
+
+    .banner-orange {
+        background: linear-gradient(135deg, #fff7ed, #fed7aa);
+        border: 1px solid #fdba74;
+    }
+
+    /* BLUE */
+
+    .banner-blue {
+        background: linear-gradient(135deg, #eff6ff, #bfdbfe);
+        border: 1px solid #93c5fd;
+    }
+
+    /* PINK */
+
+    .banner-pink {
+        background: linear-gradient(135deg, #fdf2f8, #fbcfe8);
+        border: 1px solid #f9a8d4;
+    }
+
+    /* PURPLE */
+
+    .banner-purple {
+        background: linear-gradient(135deg, #f5f3ff, #ddd6fe);
+        border: 1px solid #c4b5fd;
+    }
+
+    .carousel-control-next, .carousel-control-prev {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 15%;
+        padding: 0;
+        color: #fff;
+        text-align: center;
+        background: 0 0;
+        border: 0;
+        opacity: .5;
+        transition: opacity .15s ease;
+    }
+   
+</style>

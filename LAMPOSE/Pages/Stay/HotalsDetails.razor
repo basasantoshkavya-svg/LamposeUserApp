@@ -1,0 +1,696 @@
+﻿@page "/HotalsDetails/{ParaId?}"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="GoBack">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Hotel Details</h5>
+</div>
+
+<div class="page_content">
+    <div class="hotal_card_img card-wrapper">
+        @if (GridData != null && GridData.Any())
+        {
+            @foreach (var items in GridData)
+            {
+                <div class="property-info">
+                    <div id="demo_@items.PROPERTY_ID" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            @if (items.Images != null && items.Images.Count > 0)
+                            {
+                                @for (int i = 0; i < items.Images.Count; i++)
+                                {
+                                    <button type="button"
+                                            data-bs-target="#demo_@items.PROPERTY_ID"
+                                            data-bs-slide-to="@i"
+                                            class="@(i == 0 ? "active" : "")">
+                                    </button>
+                                }
+                            }
+                        </div>
+                        <div class="carousel-inner">
+
+                            @if (items.Images != null && items.Images.Count > 0)
+                            {
+                                @for (int i = 0; i < items.Images.Count; i++)
+                                {
+                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                        <img src="@items.Images[i].IMAGE_URL"
+                                             class="d-block slide-cart-ing"
+                                             style="width:100%" />
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="carousel-item active">
+                                    <label class="d-block slide-cart-ing"
+                                           style="width:100%">No image preview available</label>
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- Left and right controls/icons -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#demo_@items.PROPERTY_ID" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#demo_@items.PROPERTY_ID" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                    
+                    <div class="property-reviews">
+                        <div class="rating bg-rating" @onclick="GoToPage">
+                            <span class="">★ @items.AVERAGE_RATING</span>
+                            <small class="text-white"> (@items.TOTAL_REVIEWS  Reviews)</small>
+                        </div>
+
+
+                    </div>
+                   
+
+                    <div class="property-desc">
+                        <label class="listing-title w-100">@items.PROPERTY_NAME </label><br />
+                        <p class="m-0 address-overflow">@items.ADDRESS @items.CITY @items.STATE @items.PINCODE </p>
+                    </div>
+                </div>
+               
+
+                <div class="">
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                    </div>
+
+
+                    <p class="text-muted mt-2 mb-3">@items.DESCRIPTION</p>
+
+                    <!-- Amenities -->
+                    <section class="amenities p-3 mb-2">
+                        <h6 class="mb-1">Amenities:</h6>
+                        @if (AmenityList != null && AmenityList.Any())
+                        {
+                            <div class="row amenity-row mt-2">
+                                @foreach (var item in AmenityList)
+                                {
+                                    <div class="col-6">
+                                        <ul class="list-unstyled mb-0">
+
+                                            <li class="mb-2">
+
+                                                @if (!string.IsNullOrEmpty(item.AMENITY_ICON))
+                                                {
+                                                    <i class="@item.AMENITY_ICON me-2 amenity-icon"></i>
+                                                }
+                                                else
+                                                {
+                                                    <span class="me-2 text-success">✓</span>
+                                                }
+                                                @item.AMENITY_NAME
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted m-0">No amenities available</p>
+                        }
+
+
+                    </section>
+
+
+
+                    <section class="amenities p-3 mb-2">
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" placeholder="Enter your name" @bind="BookingVm.FULLNAME">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Are you looking for *</label>
+
+                            <div class="row mb-0">
+
+                                <!-- First Dropdown -->
+                                <div class="col-md-6 col-6">
+                                    <select class="form-control w-100 custom-select-constant"
+                                            @onchange="OnStayTypeChange">
+                                        <option value="">--Stay Type--</option>
+
+                                        @foreach (var item in StayTypeDD)
+                                        {
+                                            <option value="@item.Value">@item.Lable</option>
+                                        }
+                                </select>
+
+                        </div>
+
+                                <!-- Second Dropdown -->
+                                <div class="col-md-6 col-6">
+                                    <select class="form-control w-100 custom-select-constant"
+                                            @onchange="OnDurationChange">
+                                        <option value="0">Select Days</option>
+
+                                @foreach (var item in FilteredTypeDD)
+                                        {
+                                            <option value="@item.Value">
+                                                @(SelectedStayMFID == 26
+                                                                                    ? item.Lable + " Day" + (item.Lable == "1" ? "" : "s")
+                                                                                    : item.Lable + " Month" + (item.Lable == "1" ? "" : "s"))
+                                </option>
+                                                                }
+                                </select>
+                        </div>
+
+                            </div>
+                        </div>
+                @if (SelectedStayMFID == 27 && BookingVm.DURATION_MONTHS != 0)
+                        {
+                            <h6 class="mb-1">Rooms Share Per Month :</h6>
+
+                            <div class="row">
+                                @foreach (var item in RoomList)
+                                {
+                                    <div class="col-6 mb-2">
+                                        @* <div class="share-type  @(BookingVm.SHARE_TYPE == item.ROOM_SHARING_TYPE_ID ? "select-share-type" : "")"
+                                             @onclick="() => SelectShareType(item.ROOM_SHARING_TYPE_ID, Convert.ToInt32(item.SHARING_COST))">
+                                            <label>@item.ROOM_TYPE_ID Share</label>
+                                        </div> *@
+                                        <div class="share-type
+                                           @(BookingVm.SHARE_TYPE == item.ROOM_SHARING_TYPE_ID ? "select-share-type" : "")
+                                           @(item.ACTIVE == 0 ? "inactive-share-type" : "")"
+                                             @onclick="@(item.ACTIVE == 0 ? null : (() => SelectShareType(item.ROOM_SHARING_TYPE_ID, Convert.ToInt32(item.SHARING_COST))))">
+
+                                            <label>@item.ROOM_TYPE_ID Share</label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        @if (SelectedStayMFID == 26 && BookingVm.DURATION_DAYS != 0)
+                        {
+                            <div class="mb-3">
+                                <label class="form-label">Price per Day </label>
+                                <input type="text" class="form-control" placeholder="Enter your name" @bind="PropertyMasterVM.MIN_PRICE_PER_DAY" disabled>
+                            </div>
+                        }
+
+
+
+                        <h6 class="mb-1">
+                            Mess Facility:
+                            @if (PropertyMasterVM.is_mess == 0)
+                            {
+                                <label>Without Mess</label>
+                            }
+                        </h6>
+
+                        <div class="row mt-2">
+
+
+                            @if (PropertyMasterVM.is_mess == 1)
+                            {
+                                <div class="col-6 mb-2">
+                                    <div class="share-type @( BookingVm.IS_MESS == 1 ? "select-share-type" : "") @(PropertyMasterVM.is_mess == 0 ? "disabled-share" : "")"
+                                         @onclick="() => SelectMessType(1, Convert.ToInt32(PropertyMasterVM.mess_price))">
+                                        <label>With Mess</label>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <div class="share-type @( BookingVm.IS_MESS == 0 ? "select-share-type" : "")"
+                                         @onclick="() => SelectMessType(0, 0)">
+                                        <label>Without Mess</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                    </section>
+
+                    <div class="amenities">
+                        <h6 class="section-title mt-0">Estimated Cost</h6>
+
+                        <!-- Share types -->
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Base Price:</h6>
+
+                            @if (monthprice >0)
+                            {
+                                <span>₹@monthprice/Month </span>
+                            }
+                            else
+                            {
+                                <span>₹@RoomSharePrice/- </span>
+                            }
+                        </section>
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Mess Price:</h6>
+                            <span>₹@MessPrice/- </span>
+                        </section>
+                        <hr 1px solid #100f0f7a>
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Total  Price:</h6>
+                            <span>
+                                ₹@(monthprice > 0 ? total_price + "/Month" : total_price + "/-")
+                    </span>
+                        </section>
+
+
+                    </div>
+
+                    <div class="offers-offer">
+                        <h6 class="mt-0 fw-bold">Special Offers</h6>
+
+                        <ol>
+                            <li>Flat 20% Off on Weekday Bookings</li>
+                            <li>Free Breakfast for All Guests</li>
+                        </ol>
+
+                        <!-- Collapse content -->
+                        <div class="collapse"  @(showMoreOffers ? "show" : "")" id="moreOffers">
+                            <ol start="3">
+                                <li>Early Bird Offer – Book 10 Days in Advance & Get 15% Off</li>
+                                <li>Last Minute Deal – 25% Off for Same-Day Check-ins</li>
+                                <li>Complimentary Dinner on Stays Above 2 Nights</li>
+                                <li>Weekend Special – Save 30% on Friday to Sunday Stays</li>
+                            </ol>
+                        </div>
+
+                        <!-- Toggle button -->
+                        <a class="text-success fw-bold d-block text-end"
+                           data-bs-toggle="collapse"
+                           href="#moreOffers" @onclick="ToggleOffers">
+                            @(showMoreOffers ? "Show Less" : "Show More")
+                        </a>
+                    </div>
+
+                    @if (PropertyMasterVM.ACTIVE == 1)
+                    {
+                        <div class=" align-content-center text-center mt-2">
+                            <button class="btn btn-booking"
+                                    @onclick="HandleSumbit"
+                                    disabled="@(!IsFormValid())">
+                                Check Availability
+                            </button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class=" align-content-center text-center mt-2">
+                            <button class="btn btn-booking btn-booking-offline">
+                                Owner is offline
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center p-5">
+                <p class="text-muted">Loading property details...</p>
+            </div>
+        }
+    </div>
+
+
+    @* <!-- GALLERY TITLE -->
+    <h6 class="section-title">Gallery</h6>
+
+    <!-- IMAGE GALLERY -->
+    <div class="gallery-scroll">
+        <img src="https://r1imghtlak.mmtcdn.com/d897ca95-5cc5-47d6-816d-e8837bab0d83.jpg?downsize=540:*" data-bs-toggle="modal" data-bs-target="#myModal" />
+        <img src="https://r1imghtlak.mmtcdn.com/933ed13e0ac711eb90ba0242ac110003.jpg?downsize=540:*" />
+        <img src="https://i.travelapi.com/lodging/5000000/4710000/4706600/4706565/w3000h2066x0y184-adb0e3a7_z.jpg" />
+        <img src="https://i.travelapi.com/lodging/5000000/4710000/4706600/4706565/8263885c_z.jpg" />
+        <img src="https://q-xx.bstatic.com/xdata/images/hotel/max500/28510128.jpg?k=4a7e667a94e322ba6b9104cbb9a3407fe743d90c70ae54d067ddc69a14c937ad&o=" />
+    </div> *@
+
+</div>
+
+
+
+<!-- The Modal -->
+<div class="modal fade" id="myModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+
+
+            <!-- Modal body -->
+            <div class="modal-body position-relative">
+                <div class="text-end">
+                    <button type="button" class="prev-modal-close" data-bs-dismiss="modal"> <i class="bi bi-x-circle"></i></button>
+                </div>
+
+                <img class="gal-img-preview" src="https://r1imghtlak.mmtcdn.com/d897ca95-5cc5-47d6-816d-e8837bab0d83.jpg?downsize=540:*" data-bs-toggle="modal" data-bs-target="#myModal" />
+                <div class="preview-img-clicks">
+                    <i class="bi bi-chevron-left"></i>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+<!-- The Modal -->
+@* <div class="modal fade" id="offer">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Hostel Offers</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body position-relative">
+                <div class="card offer_card form-card mb-2">
+                    <div class="card-body">
+                        <ol class="d-flex flex-column gap-2">
+                            <li>Flat 20% Off on Weekday Bookings</li>
+                            <li>Free Breakfast for All Guests</li>
+                            <li>Early Bird Offer – Book 10 Days in Advance & Get 15% Off</li>
+                            <li>Last Minute Deal – 25% Off for Same-Day Check-ins</li>
+                            <li>Complimentary Dinner on Stays Above 2 Nights</li>
+                            <li>Weekend Special – Save 30% on Friday to Sunday Stays</li>
+                        </ol>
+                        <div class="text-end">
+                            <button type="button" class="btn btn_cancel" data-bs-dismiss="modal" aria-label="Close">Got it</button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+    </div>
+</div> *@
+
+
+
+
+<div class="modal fade" id="profile">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Update Your Profile</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body position-relative">
+                <div class="card form-card mb-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-clipboard-user profile-icon"></i>
+                        <p class="mb-2">
+                            Before checking availability, please make sure your profile details are complete.
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 mb-2">
+                        <a href="/Profile">
+                            @* <button class="btn btn-booking mb-2">Booking Confirmation</button> *@
+                            <button class="btn btn-book-confirm"> Update Profile Now</button>
+                        </a>
+                    </div>
+                    <div class="col-6 mb-2">
+                        <button class="btn btn_cancel" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+@* <div class="modal" id="summary">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Fee Summary</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+
+            <div class="modal-body position-relative">
+                <div class="card form-card mb-4">
+                    <div class="card-body">
+                        <h6 class="section-title mt-0">Estimated Cost</h6>
+
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Base Price:</h6>
+                            <span>₹5000/- </span>
+                        </section>
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Mess Price:</h6>
+                            <span>₹5000/- </span>
+                        </section>
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Platform Price:</h6>
+                            <span>₹5000/- </span>
+                        </section>
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Tax:</h6>
+                            <span>₹5000/- </span>
+                        </section>
+                        <hr 1px solid #100f0f7a>
+                        <section class="share-types d-flex justify-content-between align-content-center align-items-center mb-2">
+                            <h6 class="mb-1">Total  Price:</h6>
+                            <span>₹5000/- </span>
+                        </section>
+
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6 mb-2">
+                        <a href="/RequestSent">
+
+                            <button class="btn btn-book-confirm">Check Availability</button>
+                        </a>
+                    </div>
+                    <div class="col-6 mb-2">
+                        <button class="btn btn_cancel" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div> *@
+
+
+
+<div class="modal fade" id="AddUserDetails">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Send Booking Request</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+
+                <div class="card form-card mb-4">
+                    <div class="card-body">
+                        <h6 class="section-title mt-0">Personal Information</h6>
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" placeholder="Enter your name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="number" class="form-control" placeholder="+91 XXXXX XXXXX">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Aadhar Number</label>
+                            <input type="number" class="form-control" placeholder="XXXX XXXXX XXXX">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">I'd like to know what are you like about staying here</label>
+                            <div class="d-flex gap-3">
+                                <input type="radio" class="form-check" />
+                                <label>A Job seeker</label>
+                            </div>
+
+                            <div class="d-flex gap-3">
+                                <input type="radio" class="form-check" />
+                                <label>A Student</label>
+                            </div>
+
+                            <div class="d-flex gap-3">
+                                <input type="radio" class="form-check" />
+                                <label>A Working Professional</label>
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea rows="2" class="form-control"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card form-card mb-4">
+                    <div class="card-body">
+                        <h6 class="section-title mt-0">Personal Information</h6>
+
+                        <!-- Share types -->
+                        <section class="share-types">
+                            <h6 class="mb-1">Rooms Share:</h6>
+                            <div class="row justify-content-evenly">
+                                <div class="col-6 mb-2">
+                                    <div class="share-type select-share-type">
+                                        <label>1 Share</label>
+                                        <label>₹5000/-</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 mb-2">
+                                    <div class="share-type">
+                                        <label>2 Share</label>
+                                        <label>₹4000/-</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="mb-3">
+                            <label class="form-label">Are you looking for *</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="form-label">Days</label>
+                                    <input type="number" class="form-control" placeholder="ex: 15 Days">
+                                </div>
+
+                                <div class="col-6">
+                                    <label class="form-label">Months</label>
+                                    <input type="number" class="form-control" placeholder="ex:2 months">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        @* <div class="mb-3">
+                            <label class="form-label">Mess Options *</label>
+                            <div class="mess-option option-select"> With Mess (₹150/day)</div>
+                            <div class="mess-option">Without Mess (₹100/day)</div>
+                        </div> *@
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6 mb-2">
+                        <a href="/RequestSent">
+                            @* <button class="btn btn-booking mb-2">Booking Confirmation</button> *@
+                            <button class="btn btn-book-confirm">Book</button>
+                        </a>
+                    </div>
+                    <div class="col-6 mb-2">
+                        <button class="btn btn_cancel">Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<style>
+    .custom-select-constant {
+        background-color: #dddddd3b !important;
+        color: #000;
+        border: 1px solid #ced4da;
+    }
+
+    .profile-icon {
+        font-size: 28px;
+        line-height: 40px;
+        text-align: center;
+    }
+
+    .offer {
+        background: #f35a34;
+        color: #fff;
+        font-weight: 500;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        /* line-height: 1; */
+    }
+</style>
+@* .stay-fav-icon {
+        font-size: 18px;
+        color: #ffffff;
+        z-index: 15;
+    } *@
+
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+
+    .btn-booking:disabled {
+        background: #f7f7f7 !important;
+        border-color: #b5b5b5 !important;
+        color: #3b3939 !important;
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .btn-booking-offline {
+        background: #f9f9f9 !important;
+        border-color: #d7d7d7 !important;
+        color: #8f8d8d !important;
+        cursor: not-allowed;
+    }
+
+    .inactive-share-type {
+        background-color: #f8d7da; /* pale red */
+        color: #842029;
+        cursor: not-allowed;
+        opacity: 0.7;
+        pointer-events: none;
+    }
+    }
+</style>
+
+@code {
+    public void GoToPage()
+    {
+        NavigationManager.NavigateTo("/Reviews");
+    }
+}

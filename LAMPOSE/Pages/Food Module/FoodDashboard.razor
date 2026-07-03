@@ -1,0 +1,956 @@
+﻿@page "/FoodDashboard/{Address_Id?}"
+@implements IDisposable
+
+
+<!-- HEADER -->
+<div class="topbar" style="position:unset;">
+    <div class="loc-row" @onclick="GoToSaveAddress">
+        <div class="loc-left">
+            <div class="pin-wrap">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B6B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+            </div>
+           
+            <div>
+               @*  <div class="loc-label">
+                    @(SelectedAddress?.ADDRESS_LABLE ?? "Select Location")
+                </div> *@
+
+                <div class="loc-name">
+                    <span class="selectaddress">
+                        @if (AddressId == 0)
+                        {
+                            @(SelectedAddress != null
+                                                    ? $" {SelectedAddress.AREA}, {SelectedAddress.CITY}"
+                                                    : "Select Location")
+                                                }
+                        else if (AddressId > 0)
+                        {
+                            @(SelectedAddress != null
+                                                    ? $"{SelectedAddress.ADDRESS_LABLE},{SelectedAddress.AREA}, {SelectedAddress.CITY}"
+                                                    : "Select Location")
+                                                }
+                    </span>
+                    <span class="loc-caret"></span>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="avatar-btn" style="position:relative;" @onclick="Profile">
+                <i class="bi bi-person-fill"></i>
+                @* <div class="pulse-dot"></div> *@
+            </div>
+  
+    </div>
+   
+</div>
+
+<div class="foodDash_top_content">
+
+    <div class="search_input">
+        <i class="fa fa-search search_icon"></i>
+        <input type="text"
+               class="form-control search_bar"
+               placeholder="search.."
+               value="@SearchText"
+               oninput="@SearchRestaurants" />
+    </div>
+
+
+    <!-- BANNERS -->
+
+    <section class="my-3">
+        <div class="sec-hdr">
+            @* <span class="sec-ttl">Hot offers</span><button class="see-all">See all</button> *@
+        </div>
+        <div id="myCarousel" class="carousel carousel-stay slide" data-bs-ride="carousel">
+
+
+            <div class="carousel-indicators">
+                @foreach (var item in BannerList)
+                {
+                    var i = BannerList.IndexOf(item);
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@i" class="@(i == card ? "active" : "a")" aria-current="true" aria-label="Slide 1"></button>
+                }
+            </div>
+            <div class="banners-area">
+                <div class="btrack" id="btrack">
+                    @foreach (var item in BannerList)
+                    {
+                        var i = BannerList.IndexOf(item);
+                        <div class="carousel-item  @(i == card ? "active" : "a")">
+                            <div class="bnr bnr1">
+
+                                <div class="bnr-left">
+                                    <span class="bnr-badge"> @item.BANNER_TITLE</span>
+                                    <div>
+                                        <div class="bnr-ttl">@item.BANNER_SUBTITLE</div>
+                                        <div class="bnr-sub">@item.VALID_FROM.ToString("ddd") - @item.VALID_TO.ToString("ddd")  ONLY</div>
+                                    </div>
+                                    <button class="bnr-cta" style="color: #b71c1c">
+                                        Grab deal
+                                    </button>
+                                </div>
+
+                                <div class="bnr-art">
+                                    <img src="@item.BANNER_IMAGE"
+                                         alt="Biryani"
+                                         onerror="this.style.display = 'none'" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev" onclick="@OnClickPrev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next" onclick="@OnClickNext">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="mod-tabs">
+        @foreach (var item in TypeListData)
+        {
+            @if (item.RESTAURANT_TYPE_ID == 2)
+            {
+                <button class="mtab on" id="tab-mess" @onclick="() => GoToMess_hOMEList(item.RESTAURANT_TYPE_ID)">
+                    @* onclick="switchTab('home') *@
+                    <i class="bi bi-fork-knife"></i>
+                    Mess Food
+                </button>
+            }
+            else if (item.RESTAURANT_TYPE_ID == 3)
+            {
+                <button class="mtab off" id="tab-home " @onclick="() => GoToMess_hOMEList(item.RESTAURANT_TYPE_ID)">
+                    @* onclick="switchTab('mess')" *@
+                    <i class="bi bi-house-door"></i>
+                    Home Food
+
+                </button>
+            }
+        }
+    </div>
+
+</div>
+
+
+<section class="selected-food_item pos-sticky-t35">
+    <label class="fs-6 mt-3  food-font ps-2">Whats on your mind?</label>
+
+    <!-- Filters -->
+
+    <div class="filters-category d-flex mb-2">
+        @foreach (var items in CatListData)
+        {
+            <div class="food_item text-center
+         @(SelectedCategoryId == items.CATEGORY_ID ? "food_item_active" : "")"
+                 @onclick="() => SelectCategory(items.CATEGORY_ID)">
+                <img class="food_badge" src="@items.CATEGORY_ICON" />
+                <span class="item-category-title">@items.CATEGORY_NAME</span>
+            </div>
+        }
+    </div>
+
+    <div class="food_filter">
+
+        <div class="filters d-flex">
+
+            <!-- FILTER OFFCANVAS -->
+            <div>
+                <label class="chip @(HasSelectedFilter ? "chip-active" : "")"
+                       @onclick="HandleFilterButton"
+                       data-bs-toggle="@(HasSelectedFilter ? "" : "offcanvas")"
+                       data-bs-target="@(HasSelectedFilter ? "" : "#filterCanvas1")">
+
+                    <i class="fas fa-sliders-h"></i>
+
+                    @(HasSelectedFilter ? "Clear" : "Filters")
+
+                </label>
+
+                <div class="offcanvas offcanvas-bottom"
+                     tabindex="-1"
+                     id="filterCanvas1"
+                     style="height:50vh;">
+
+                    <div class="offcanvas-header">
+
+                        <h5 class="offcanvas-title">
+                            Filters
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close text-reset"
+                                data-bs-dismiss="offcanvas">
+                        </button>
+
+                    </div>
+
+                    <div class="offcanvas-body">
+
+                        <div class="row h-100">
+
+                            <!-- LEFT SIDE -->
+                            <div class="col-4">
+
+                                <ul class="nav nav-tabs1 flex-column gap-3">
+
+                                    @foreach (var master in FilterMasterList)
+                                    {
+                                        var tabId =
+                                        master.FILTER_NAME
+                                        .Replace(" ", "")
+                                        .Replace("/", "");
+
+                                        <li class="nav-item">
+
+                                            <a class="nav-link @(FilterMasterList.First().FILTER_MASTER_ID == master.FILTER_MASTER_ID ? "active" : "")"
+                                               data-bs-toggle="tab"
+                                               href="#@tabId">
+
+                                                @master.FILTER_NAME
+
+                                            </a>
+
+                                        </li>
+                                    }
+
+                                </ul>
+
+                            </div>
+
+                            <!-- RIGHT SIDE -->
+                            <div class="col-8">
+
+                                <div class="tab-content custom-tab-content">
+
+                                    @foreach (var master in FilterMasterList)
+                                    {
+                                        var tabId =
+                                        master.FILTER_NAME
+                                        .Replace(" ", "")
+                                        .Replace("/", "");
+
+                                        <div id="@tabId"
+                                             class="tab-pane fade @(FilterMasterList.First().FILTER_MASTER_ID == master.FILTER_MASTER_ID ? "show active" : "")">
+
+                                            <div class="form-group mt-3">
+
+                                                <label class="fw-bold label-filter mb-2">
+
+                                                    @master.FILTER_NAME
+
+                                                </label>
+
+                                                @if (FilterItemsDictionary.ContainsKey(master.FILTER_MASTER_ID))
+                                                {
+                                                    @foreach (var item in FilterItemsDictionary[master.FILTER_MASTER_ID])
+                                                    {
+                                                        <div class="form-check">
+
+                                                            <input class="form-check-input"
+                                                                   type="radio"
+                                                                   name="@master.FILTER_MASTER_ID"
+                                                                   value="@item.FILTER_VALUE"
+                                                                   checked="@(TempFilterValue == item.FILTER_VALUE)"
+                                                                   @onchange="e =>
+                                                                   {
+                                                                       TempFilterValue = item.FILTER_VALUE;
+                                                                   }" />
+
+                                                            <label class="form-check-label label-filter">
+
+                                                                @item.FILTER_ITEM_NAME
+
+                                                            </label>
+
+                                                        </div>
+                                                    }
+                                                }
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="offcanvas-footer d-flex justify-content-between gap-2 p-3 border-top bg-white">
+
+                        <button type="button"
+                                class="btn btn_cancel"
+                                @onclick="ClearFilters">
+                            Clear
+
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-booking w-25"
+                                data-bs-dismiss="offcanvas"
+                                @onclick="ApplySelectedFilter">
+
+                            Apply
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TOP DROPDOWNS -->
+            @foreach (var master in FilterMasterList)
+            {
+                <div>
+
+                    <label class="chip dropdown-toggle
+           @(FilterItemsDictionary.ContainsKey(master.FILTER_MASTER_ID)
+                                  &&
+                                  FilterItemsDictionary[master.FILTER_MASTER_ID]
+                                  .Any(x => x.FILTER_VALUE == SelectedFilterValue)
+                                  ? "chip-active"
+                                  : "")"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        @master.FILTER_NAME
+
+                    </label>
+
+                    <ul class="dropdown-menu">
+
+                        @if (FilterItemsDictionary.ContainsKey(master.FILTER_MASTER_ID))
+                        {
+                            @foreach (var item in FilterItemsDictionary[master.FILTER_MASTER_ID])
+                            {
+                                <li>
+
+                                    <a class="dropdown-item
+               @(SelectedFilterValue == item.FILTER_VALUE ? "dropdown-active" : "")"
+                                       href="javascript:void(0)"
+                                       @onclick="() => ApplyFilter(item.FILTER_VALUE)">
+
+                                        @item.FILTER_ITEM_NAME
+
+                                    </a>
+
+                                </li>
+                            }
+                        }
+
+                    </ul>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+   @*  <div class="food_filter">
+        <div class="filters d-flex">
+            <div>
+                <label class="chip chip-active" data-bs-toggle="offcanvas" data-bs-target="#filterCanvas1">  <i class="fas fa-sliders-h"></i> Filters </label>
+                <div class="offcanvas offcanvas-bottom" tabindex="-1" id="filterCanvas1" style="height: 50vh;">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">Filters</h5>
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+                    </div>
+
+                    <div class="offcanvas-body">
+                        <div class="row" style="height:100%">
+
+                            <div class="col-4" style="height:100%">
+                                <div class="border-right-1 pt-2 d-flex flex-column justify-content-between" style="height:-webkit-fill-available;">
+                                    <ul class="nav nav-tabs1 flex-column nav-tabs1 gap-3">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" data-bs-toggle="tab" href="#sort">Sort</a>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#foffers">Offers</a>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#rating">Ratings</a>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#pre">Veg/Non-Veg</a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <div class="col-8">
+                                <div class="tab-content custom-tab-content">
+
+                                    <div id="sort" class="tab-pane fade show active">
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Sort By</label>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc1" value="Relevance">
+                                                <label class="form-check-label label-filter" for="loc1">Relevance</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc2" value="DeliveryTime">
+                                                <label class="form-check-label label-filter" for="loc2">Delivery Time</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc3" value="Rating">
+                                                <label class="form-check-label label-filter" for="loc3">Rating</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc4" value="lth">
+                                                <label class="form-check-label label-filter" for="loc4">Cost:Low to High</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc4" value="htl">
+                                                <label class="form-check-label label-filter" for="loc4">Cost:High to Low</label>
+                                            </div>
+
+
+
+
+                                        </div>
+
+
+                                    </div>
+
+                                    <div id="foffers" class="tab-pane fade">
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Offers</label>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="1" value="1">
+                                                <label class="form-check-label label-filter" for="1">Offer 1</label>
+                                            </div>
+
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="2" value="2">
+                                                <label class="form-check-label label-filter" for="2"> Offer 2 </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="3" value="3">
+                                                <label class="form-check-label label-filter" for="3">3 ShareOffer 3</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="4" value="4">
+                                                <label class="form-check-label label-filter" for="4">Offer 4</label>
+                                            </div>
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div id="rating" class="tab-pane fade">
+
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Ratings</label>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="price1" value="4.5">
+                                                <label class="form-check-label label-filter" for="price1">Rating 4.5+</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="price2" value="4.0">
+                                                <label class="form-check-label label-filter" for="price2">Rating 4.0+</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="price3" value="3.5">
+                                                <label class="form-check-label label-filter" for="price3">Rating 3.5+</label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div id="pre" class="tab-pane fade">
+
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Veg/Non Veg</label>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="v" value="v">
+                                                <label class="form-check-label label-filter" for="v">Pure Veg</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="nv" value="nv">
+                                                <label class="form-check-label label-filter" for="nv">Non Veg</label>
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="offcanvas-footer d-flex justify-content-between gap-2 p-3 border-top bg-white">
+                        <button type="button" class="btn btn_cancel">Clear</button>
+                        <button type="button" class="btn btn-booking w-25">Apply</button>
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <label class="chip dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Sort By</label>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Relevance</a></li>
+                    <li><a class="dropdown-item" href="#">Delivery Time</a></li>
+                    <li><a class="dropdown-item" href="#">Rating</a></li>
+                    <li><a class="dropdown-item" href="#">Cost:Low to High</a></li>
+                    <li><a class="dropdown-item" href="#">Cost:High to Low</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <label class="chip dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Offers</label>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Action</a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <label class="chip dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Ratings</label>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Rating 4.5+</a></li>
+                    <li><a class="dropdown-item" href="#">Rating 4.0+</a></li>
+                    <li><a class="dropdown-item" href="#">Rating 3.5+</a></li>
+                </ul>
+            </div>
+            <div>
+                <label class="chip dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Veg/Non Veg</label>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Veg</a></li>
+                    <li><a class="dropdown-item" href="#">Non Veg</a></li>
+
+                </ul>
+            </div>
+
+        </div>
+    </div> *@
+</section>
+
+<div class="foodDash_page_content"
+     id="scrollContainer">
+    <section class="hotals">
+
+        <div class="row">
+            @if ((IsLoading || IsFirstLoading) && (GridData == null || !GridData.Any()))
+            {
+                <div class="text-center p-5">
+
+                    <div class="spinner-border text-success"></div>
+
+                </div>
+            }
+            else if (!IsLoading && (GridData == null || !GridData.Any()))
+            {
+                <div class="text-center p-5">
+
+                    <img src="images/no-data.png"
+                         style="width:90px;opacity:0.4;" />
+
+                    <h5 class="mt-3 fw-bold">
+                        No Restaurants Found
+                    </h5>
+
+                    <p class="text-muted">
+                        No restaurants available for this category
+                    </p>
+
+                </div>
+            }
+            else
+            {
+            <!-- Food Card -->
+            @foreach (var items in GridData)
+            {
+                <div class="col-12">
+                    @* <div class="food-card" onclick="@(() => GoToSelectedHotal(@items.RESTAURANT_ID))"> *@
+                    <div class="food-card @(items.ACTIVE == 0 ? "inactive-card" : "")"
+                         @onclick="() =>
+                         {
+                             if (items.ACTIVE == 1)
+                             {
+                                 GoToSelectedHotal(items.RESTAURANT_ID);
+                             }
+                         }">
+
+                        @if (items.ACTIVE == 0)
+                        {
+                            <div class="closed-overlay">
+                                Currently Unavailable
+                            </div>
+                        }
+
+                        <div class="img-box">
+                            @if (RestaurantImages.ContainsKey(items.RESTAURANT_ID))
+                            {
+                                <div class="image-slider">
+                                    @foreach (var img in RestaurantImages[items.RESTAURANT_ID])
+                                    {
+                                        @* <img src="@img" /> *@
+                                        <img src="@img" loading="lazy" />
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <img src="default.jpg" />
+                            }
+
+                        </div>
+
+                        <div class="htl_card-body position-relative">
+
+                            <div class="card-top-properties">
+                            @*     <span class="tag fast">Fast Delivery</span> *@
+                                @if (@items.SUPPORTS_DINE_IN == 1)
+                                {
+                                    <span class="tag mess">Dinein Available</span>
+                                }
+                            </div>
+
+                            <h6 class="mb-1 proerty-title">@items.RESTAURANT_NAME</h6>
+
+                            <div class="d-flex justify-content-between">
+                                <div class="property-details">
+                                    <span><i class=""></i> @items.AddressLine1</span>
+                                        <span class="mx-2"></span>
+                                        <span>
+                                            ⏱ @GetDeliveryTime(Convert.ToDecimal(items.DISTANCE_KM))
+                                        </span>
+                                    <span class="mx-2">•</span>
+                                        <span>
+                                            <i class="bi bi-geo-alt"></i>
+                                            @Math.Round(items.DISTANCE_KM, 1) km
+                                        </span>
+                                </div>
+                                <span class="food-rating">★ @items.AVERAGE_RATING (@items.TOTAL_REVIEWS)</span>
+                            </div>
+
+                          
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+            }
+      
+
+            }
+        </div>
+    </section>
+
+    @if (Cartpopupdilog==true)
+    {
+   
+
+        <div class="floating-cart d-flex justify-content-between align-items-center">
+
+            <div>
+                <label class="d-flex flex-column">
+                  @*   <span class="fs-6">Restaurant Name</span> *@
+                    @* @CartCount item@(CartCount > 1 ? "s" : "") *@
+                    <p onclick="@(() => GoToSelectedHotal(RestIdCartValue))">View full Menu</p>
+                    @* <span class="fs-6">₹ @CartAmount</span> *@
+                    <span class="fs-6"></span>
+                </label>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-primary btn-sm" @onclick="HandleSubmit">
+                    @CartCount item@(CartCount > 1 ? "s" : "")
+                </button>
+
+                <button class="close-btn" @onclick="openclearcarpopupdiloag">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        
+    }
+
+    @if (ShowOrderPopup)
+    {
+
+        <div class="view-cart view-cart1 border">
+            <div class="btn-orange cart-btn">
+                <div class="d-grid">
+                    <label class="text-center line-height-1"> @GetOrderStatusText(ORDER_STATUS)</label>
+
+                </div>
+
+                <div class="color-white btn-orange">
+                    <span class="" @onclick="GoToFoodTracking">View </span>
+                </div>
+
+            </div>
+
+        </div>
+    }
+   
+ 
+    <!-- Modal -->
+    @if (clearcarpopupdiloag == true)
+    {
+        <div class="modal fade show d-block" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Clear Cart</h1>
+                    <button type="button" class="btn-close" @onclick="close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Are you sure you want to clear your cart from  @CartRestaurantName
+                    </p>
+                </div>
+                <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" @onclick="close">No</button>
+                    <button type="button" class="btn btn-primary" @onclick="ClearCart">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+<style>
+    :root {
+        --green: #3db87a;
+        --green-light: #e8f8f0;
+        --green-mid: #c2ecd6;
+        --green-dark: #1a7a4a;
+        --red: #e84141;
+        --text: #1a2e22;
+        --subtext: #5a7a68;
+        --card-bg: #f0faf5;
+        --white: #ffffff;
+        --shadow: 0 8px 32px rgba(61,184,122,0.13);
+    }
+
+    .floating-cart {
+        position: fixed;
+        bottom: 62px;
+        left: 20px;
+        right: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .close-btn {
+        border: none;
+        background: none;
+        font-size: 18px;
+    }
+    .pos-sticky-t85 {
+        position: sticky;
+        background: #ffffff;
+        z-index: 1;
+        top: 185px;
+    }
+
+    .food-font {
+        @* font-family: cursive; *@
+        color: black;
+    }
+
+    .carousel {
+        position: relative;
+        height: auto;
+    }
+
+    .avatar-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--green-light);
+        border: 2.5px solid var(--green-mid);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--green-dark);
+        font-size: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+
+        .avatar-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(61,184,122,0.25);
+        }
+
+
+
+    <!-- / Auto Slide Food Restaurant Images -->
+    .image-slider {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+    }
+
+    .image-slider img {
+        width: 100%;
+        min-width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+
+    .foodDash_top_content {
+        padding: 7px 15px 0 7px;
+    }
+    <!-- Banners Css -->
+    .carousel-control-next, .carousel-control-prev {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 15%;
+        padding: 0;
+        color: #fff;
+        text-align: center;
+        background: 0 0;
+        border: 0;
+        opacity: .5;
+        transition: opacity .15s ease;
+    }
+
+
+    .modal {
+        display: block !important; /* Hidden by default */
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .view-cart1 {
+        position: fixed;
+        width: 100%;
+        bottom: 54px;
+        left: 0px;
+        z-index:30;
+    }
+
+    .selectaddress {
+        --bs-text-opacity: 1;
+        color: rgba(33, 37, 41, 0.75) !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        width: 90%;
+    }
+
+    .inactive-card {
+        position: relative;
+        filter: grayscale(100%);
+        opacity: 0.7;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .closed-overlay {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 100;
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+
+
+
+
+
+
+
+
+    .food_item_active {
+        background: #e8f8f0;
+        border-radius: 12px;
+        padding: 6px;
+        transition: 0.3s;
+        border: 1px solid #3db87a;
+    }
+
+        .food_item_active .item-category-title {
+            color: #1a7a4a;
+            font-weight: 600;
+        }
+
+    .dropdown-active {
+        background: #3db87a !important;
+        color: white !important;
+    }
+
+    .chip-active {
+        background: #3db87a !important;
+        color: white !important;
+        border-color: #3db87a !important;
+    }
+</style>
+
+
+
+
+

@@ -1,0 +1,184 @@
+﻿@page "/OTP_login/{ParaId?}"
+
+
+
+<div class="text-center logo_dis">
+
+    @* <img class="mobile_icon" src="css/images/Envolop.png" /> *@
+    
+    @* <i class="bi bi-envelope "></i> *@
+    <label class="otp-shield">
+        <i class="bi bi-shield-lock land_icon"></i>
+    </label>
+   
+
+    
+    <div class="login_credentials">
+        <h5 class="fs-1"><b>OTP Verification </b></h5>
+        <p class="enter_num m-0">We've Sent a 6-digit code to</p>
+        <p class="enter_num">+91 @loginViewModels.PhoneNumber</p>
+
+      @*   <div class="mb-3 d-flex gap-2 otp_inputs">
+            <input type="text" maxlength="1" class="form-control text-center" placeholder="0">
+            <input type="text" maxlength="1" class="form-control text-center" placeholder="0">
+            <input type="text" maxlength="1" class="form-control text-center" placeholder="0">
+            <input type="text" maxlength="1" class="form-control text-center" placeholder="0">
+            <input type="text" maxlength="1" class="form-control text-center" placeholder="0">
+            <input type="text" maxlength="1" class="form-control text-center" placeholder="0">
+        </div> *@
+
+
+        <div class="mb-3 d-flex gap-2 otp_inputs">
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp1"
+                   @oninput="(e) => Input(e, 1)"
+                   @ref="otpBox1" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp2"
+                   @oninput="(e) => Input(e, 2)"
+                   @ref="otpBox2" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp3"
+                   @oninput="(e) => Input(e, 3)"
+                   @ref="otpBox3" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp4"
+                   @oninput="(e) => Input(e, 4)"
+                   @ref="otpBox4" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp5"
+                   @oninput="(e) => Input(e, 5)"
+                   @ref="otpBox5" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp6"
+                   @oninput="(e) => Input(e, 6)"
+                   @ref="otpBox6" />
+        </div>
+            
+     
+        <div class="send_to_otp">
+            <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#myModal" onclick="@VerifyOTP"> Verify OTP</button>
+            <p class="enter_num mt-3">
+                Didn't receive code? <span style="color:#214a9b;" @onclick="HandleSubmit">Resend</span>
+            </p>
+        </div>
+
+    
+
+    </div>
+</div>
+
+@if (OtpSuccessPopUp)
+{
+    <div class="modal fade show" style="display:block;" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h5 class="text-green">Success</h5>
+                    <p>Login Successful !</p>
+                    <div class="text-end">
+                        <button type="button" class="no_bg_btn" @onclick="GoTo"> Ok </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- backdrop -->
+    <div class="modal-backdrop fade show"></div>
+}
+
+
+@* @if (OtpSuccessPopUp == true)
+{
+    <div class="modal fade" >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <h5>Sucess</h5>
+                    <p>Login Sucessfull !</p>
+                    <div class="text-end">
+                        <button type="button" class="no_bg_btn" data-bs-dismiss="modal" aria-label="Close" onclick="@GoTo">Ok</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+} *@
+
+<style>
+
+
+    .mobile_icon {
+        width: 100px;
+        margin-bottom: 10px;
+        filter: brightness(0) saturate(100%) invert(18%) sepia(25%) saturate(7040%) hue-rotate(257deg) brightness(89%) contrast(89%);
+    }
+
+    .land_icon{
+        @* font-size: 60px;
+        color: #5b2c91; *@
+
+        font-size: 84px;
+        @* color: #214a9b; *@
+        color: #49be5d;
+    }
+   
+
+    .top-row {
+        display: none !important;
+    }
+
+
+    .login_credentials {
+        width: 85%;
+        margin: 0 auto;
+    }
+
+    .enter_num {
+        font-size: 13px;
+        color: gray;
+    }
+
+    .send_to_otp button {
+        @* background: #5b2c91; *@
+        @* background:#214a9b; *@
+        background:#44a952;
+        color: #fff;
+        width: 94%;
+        margin-top: 10px;
+        border-radius: 10PX;
+    }
+
+    .no_bg_btn{
+        background: none;
+        border: none;
+        color: #44a952;
+    }
+
+
+    .footer_nav {
+        display: none !important;
+    }
+
+
+    
+    btn:hover{
+        background: #D9B573;
+        color: #fff;
+    }
+
+</style>
+<style>
+   
+    .modal {
+        display: block !important; /* Hidden by default */
+        background-color: rgba(0,0,0,0.4);
+    }
+
+
+    
+
+</style>

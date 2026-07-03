@@ -1,0 +1,402 @@
+﻿@page "/Coupons"
+
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Vouchers</h5>
+</div>
+
+
+<div class="page_content">
+
+
+    <!-- TABS -->
+    <ul class="nav nav-tabs notif-tabs bg-white px-2" id="notifTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="Food-tab" data-bs-toggle="tab" data-bs-target="#tab-FoodVoucher" type="button" role="tab">
+                Food Voucher's
+            </button>
+        </li>
+
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="stay-tab" data-bs-toggle="tab" data-bs-target="#tab-StayVoucher" type="button" role="tab">
+                Stayin Voucher's
+            </button>
+        </li>
+    </ul>
+
+
+    <!-- TAB PANES -->
+    <div class="tab-content px-2 pb-5">
+        <!-- ALL -->
+        <div class="tab-pane fade show active" id="tab-FoodVoucher">
+
+            @* <div class="info-banner">
+                You won coupons on booking Hostel/Hotel/ B.Room/Co-Live in/House
+            </div> *@
+            <div class="voucher-list">
+                <div class="discount-coupons mt-4">
+                    @foreach (var item in CouponsList)
+                    {
+                        <div class="cashback-card d-flex">
+
+                            <div class="cashback-side">
+                                CASHBACK @* @item.COUPON_TITLE *@
+                            </div>
+                            <div class="flex-grow-1 p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="fw-semibold cashback-img">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Paytm_logo.png" width="35">
+                                        <span class="cupon-id">@item.COUPON_CODE</span>
+                                    </div>
+                                    <a class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#myModal">Use</a>
+                                </div>
+                                <div class="mt-2 fw-semibold">
+                                    @item.COUPON_TITLE
+                                </div>
+                                <div class="mt-2 fw-semibold">
+                                    @item.COUPON_DESCRIPTION
+                                </div>
+                                <div class="text-muted small mt-2">
+                                    @item.DISCOUNT_TYPE,@item.DISCOUNT_VALUE
+                                </div>
+                                @* <div class="text-muted small mt-1">
+                                    +More
+                                </div> *@
+                            </div>
+
+                        </div>
+                    }
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+
+        <!-- FOOD ONLY -->
+        <div class="tab-pane fade" id="tab-StayVoucher">
+            <!-- hero banner -->
+            @* <div class="hero-card">
+                <div>
+                    <h5 class="hero-left m-0">60%<br>OFF</h5>
+                    <label class="hero-sub m-0">OFFER ZONE</label>
+                </div>
+                <div class="hero-right">
+                    My Voucher's<br><small style="opacity:.85;font-weight:600;">You can get coupons by booking</small>
+                </div>
+            </div> *@
+
+
+            @* <div class="accordion accordion-flush" id="accordionFlushExample">
+                <div class="accordion-item br-8">
+                    <h2 class="accordion-header border br-8" id="flush-headingOne">
+                        <button class="accordion-button br-8 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                           <div class="d-flex justify-content-between w-90-per">
+                                <div class="fs-15">
+                                    <i class="fa-solid fa-utensils me-2 color_green"></i>
+
+                                    Mess
+                               </div>
+                                <p class="text-muted m-0  fs-7">4 offers</p>
+                           </div> 
+                        </button>
+                    </h2>
+                    <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                        <div class="accordion-body vou_acc_body">
+                            <!-- voucher inside Mess (first) -->
+                            <div class="voucher">
+                                <h5>Get Flat 300₹ Off</h5>
+                                <span class="selected-pill">FOR 1 PERSON</span>
+                                <p class="desc">Flat 300₹ Off on mess subscription</p>
+
+                                <hr />
+
+                                <div class="voucher-stats">
+                                    <div class="col">
+                                        <small>Flat Discount</small>
+                                        <b>₹300 Off</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>Min Order</small>
+                                        <b>₹500</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>You Save</small>
+                                        <b style="color:#06a85a;">₹700</b>
+                                    </div>
+                                </div>
+
+                                <div class="voucher-footer">
+                                    <a href="#" class="voucher-terms">Terms and Conditions</a>
+                                    <button class="btn-voucher">Use Voucher</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item br-8 mt-3">
+                    <h2 class="accordion-header border br-8" id="flush-headingOne">
+                        <button class="accordion-button br-8 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#Resturant-collapseOne" aria-expanded="false" aria-controls="Resturant-collapseTwo">
+                            <div class="d-flex justify-content-between w-90-per">
+                                <div class="fs-15">
+                                    <i class="fa-solid fa-utensils me-2 color_green"></i>
+                                    Resturant
+                                </div>
+                                <p class="text-muted m-0 fs-7">4 offers</p>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="Resturant-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample2">
+                        <div class="accordion-body vou_acc_body">
+                            <!-- voucher inside Mess (first) -->
+                            <div class="voucher">
+                                <h5>Get Flat 300₹ Off</h5>
+                                <span class="selected-pill">FOR 1 PERSON</span>
+                                <p class="desc">Flat 300₹ Off on mess subscription</p>
+
+                                <hr />
+
+                                <div class="voucher-stats">
+                                    <div class="col">
+                                        <small>Flat Discount</small>
+                                        <b>₹300 Off</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>Min Order</small>
+                                        <b>₹500</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>You Save</small>
+                                        <b style="color:#06a85a;">₹700</b>
+                                    </div>
+                                </div>
+
+                                <div class="voucher-footer">
+                                    <a href="#" class="voucher-terms">Terms and Conditions</a>
+                                    <button class="btn-voucher">Use Voucher</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item br-8 mt-3">
+                    <h2 class="accordion-header border br-8" id="flush-headingOne">
+                        <button class="accordion-button br-8 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#Hotel-collapseOne" aria-expanded="false" aria-controls="Hotel-collapseThree">
+                            <div class="d-flex justify-content-between w-90-per">
+                                <div class="fs-15">
+                                    <i class="fa-solid fa-bed me-2 color_green"></i>
+                                    Hotel
+                                </div>
+                                <p class="text-muted m-0 fs-7">4 offers</p>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="Hotel-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample2">
+                        <div class="accordion-body vou_acc_body">
+                            <!-- voucher inside Mess (first) -->
+                            <div class="voucher">
+                                <h5>Get Flat 300₹ Off</h5>
+                                <span class="selected-pill">FOR 1 PERSON</span>
+                                <p class="desc">Flat 300₹ Off on mess subscription</p>
+
+                                <hr />
+
+                                <div class="voucher-stats">
+                                    <div class="col">
+                                        <small>Flat Discount</small>
+                                        <b>₹300 Off</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>Min Order</small>
+                                        <b>₹500</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>You Save</small>
+                                        <b style="color:#06a85a;">₹700</b>
+                                    </div>
+                                </div>
+
+                                <div class="voucher-footer">
+                                    <a href="#" class="voucher-terms">Terms and Conditions</a>
+                                    <button class="btn-voucher">Use Voucher</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item br-8 mt-3">
+                    <h2 class="accordion-header border br-8" id="flush-headingOne">
+                        <button class="accordion-button br-8 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#Hostel-collapseOne" aria-expanded="false" aria-controls="Hostel-collapseFour">
+                            <div class="d-flex justify-content-between w-90-per">
+                                <div class="fs-15">
+                                    <i class="fa-solid fa-home me-2 color_green"></i>
+                                    Hostel
+                                </div>
+                                <p class="text-muted m-0 fs-7">4 offers</p>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="Hostel-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample2">
+                        <div class="accordion-body vou_acc_body">
+                            <!-- voucher inside Mess (first) -->
+                            <div class="voucher">
+                                <h5>Get Flat 300₹ Off</h5>
+                                <span class="selected-pill">FOR 1 PERSON</span>
+                                <p class="desc">Flat 300₹ Off on mess subscription</p>
+
+                                <hr />
+
+                                <div class="voucher-stats">
+                                    <div class="col">
+                                        <small>Flat Discount</small>
+                                        <b>₹300 Off</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>Min Order</small>
+                                        <b>₹500</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>You Save</small>
+                                        <b style="color:#06a85a;">₹700</b>
+                                    </div>
+                                </div>
+
+                                <div class="voucher-footer">
+                                    <a href="#" class="voucher-terms">Terms and Conditions</a>
+                                    <button class="btn-voucher">Use Voucher</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item br-8 mt-3">
+                    <h2 class="accordion-header border br-8" id="flush-headingOne">
+                        <button class="accordion-button br-8 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#Colive-collapseOne" aria-expanded="false" aria-controls="Colive-collapseFive">
+                            <div class="d-flex justify-content-between w-90-per">
+                                <div class="fs-15">
+                                    <i class="fa-solid fa-building me-2 color_green"></i>
+                                    Co-Live
+                                </div>
+                                <p class="text-muted m-0 fs-7">4 offers</p>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="Colive-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample2">
+                        <div class="accordion-body vou_acc_body">
+                            <!-- voucher inside Mess (first) -->
+                            <div class="voucher">
+                                <h5>Get Flat 300₹ Off</h5>
+                                <span class="selected-pill">FOR 1 PERSON</span>
+                                <p class="desc">Flat 300₹ Off on mess subscription</p>
+
+                                <hr />
+
+                                <div class="voucher-stats">
+                                    <div class="col">
+                                        <small>Flat Discount</small>
+                                        <b>₹300 Off</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>Min Order</small>
+                                        <b>₹500</b>
+                                    </div>
+                                    <div class="col">
+                                        <small>You Save</small>
+                                        <b style="color:#06a85a;">₹700</b>
+                                    </div>
+                                </div>
+
+                                <div class="voucher-footer">
+                                    <a href="#" class="voucher-terms">Terms and Conditions</a>
+                                    <button class="btn-voucher">Use Voucher</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              
+            </div> *@
+
+            <div class="voucher-list">
+                <div class="discount-coupons mt-4">
+                    @foreach (var item in CouponsList)
+                    {
+                        <div class="cashback-card d-flex">
+
+                            <div class="cashback-side">
+                                CASHBACK @* @item.COUPON_TITLE *@
+                            </div>
+                            <div class="flex-grow-1 p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="fw-semibold cashback-img">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Paytm_logo.png" width="35">
+                                        <span class="cupon-id">@item.COUPON_CODE</span>
+                                    </div>
+                                    <a class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#myModal">Use</a>
+                                </div>
+                                <div class="mt-2 fw-semibold">
+                                    @item.COUPON_TITLE
+                                </div>
+                                <div class="mt-2 fw-semibold">
+                                    @item.COUPON_DESCRIPTION
+                                </div>
+                                <div class="text-muted small mt-2">
+                                    @item.DISCOUNT_TYPE,@item.DISCOUNT_VALUE
+                                </div>
+                                @* <div class="text-muted small mt-1">
+                                    +More
+                                </div> *@
+                            </div>
+
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="modal" id="myModal">
+    <div class="modal-dialog modal-dialog-box modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Apply Coupon</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <p>This coupon can be applied only after you begin a food order.</p>
+                <p class="text-muted small">
+                    Please choose a restaurant to continue and place your order.
+                </p>
+            </div>
+            <!-- Modal footer -->
+            <div class="modal-footer">
+
+                <button type="button" class="btn modal-btn-cancel" data-bs-dismiss="modal">Cancel</button>
+
+                <a type="button" class="btn  modal-btn-success" href="/FoodDashboard">Order</a>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

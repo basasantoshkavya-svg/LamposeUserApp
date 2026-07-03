@@ -1,0 +1,2 @@
+C:\Kavya\Lampose\Lampose User\LAMPOSE\LAMPOSE\obj\Release\net8.0\browser-wasm\PubTmp\Out\emcc-props.json
+C:\Kavya\Lampose\Lampose User\LAMPOSE\LAMPOSE\obj\Release\net8.0\browser-wasm\PubTmp\Out\web.config

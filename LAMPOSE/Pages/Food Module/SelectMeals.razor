@@ -1,0 +1,167 @@
+﻿@page "/SelectMeals"
+@inject IJSRuntime JS
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Goback">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Select Meals</h5>
+</div>
+
+<div class="page_content">
+
+    <h6 class="mb-1 fs-5">Annapurna Mess</h6>
+    <div class="d-flex align-items-baseline gap-2 small-text text-muted">
+        <span class="fs-7">1 Month Subscription</span>
+        <span class="badge-green fs-8">11% OFF</span>
+    </div>
+
+    <hr />
+
+    <h6 class="mb-1 fs-5">Choose Your Meals</h6>
+    <p class="small-text text-muted fs-7">
+        Select the meal times you want to include in your subscription.
+        You can choose one, two, or all three meals.
+    </p>
+
+
+
+
+    
+
+    <!-- Available Meals -->
+    <h6 class="mt-4 mb-3">Available Meals</h6>
+
+    <!-- Breakfast -->
+    <div class="card-ui p-3 mb-3 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+            <div class="icon-wrap">
+                <i class="bi bi-brightness-high-fill breakfast"></i>
+            </div>
+            <div>
+                <div class="fw-600">Breakfast</div>
+                <div class="small-text text-muted">7:00 AM - 10:00 AM</div>
+            </div>
+        </div>
+        <input class="form-check-input" type="checkbox">
+    </div>
+
+    <!-- Lunch -->
+    <div class="card-ui p-3 mb-3 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+            <div class="icon-wrap">
+                <i class="bi bi-cloud-sun-fill lunch"></i>
+            </div>
+            <div>
+                <div class="fw-600">Lunch</div>
+                <div class="small-text text-muted">12:00 PM - 3:00 PM</div>
+            </div>
+        </div>
+        <input class="form-check-input" type="checkbox">
+    </div>
+
+    <!-- Dinner -->
+    <div class="card-ui p-3 mb-4 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+            <div class="icon-wrap">
+                <i class="bi bi-moon-fill dinner"></i>
+            </div>
+            <div>
+                <div class="fw-600">Dinner</div>
+                <div class="small-text text-muted">7:00 PM - 10:00 PM</div>
+            </div>
+        </div>
+        <input class="form-check-input" type="checkbox">
+    </div>
+
+    <!-- What's Included -->
+    <h6 class="mt-4 mb-3">What's Included</h6>
+
+    <div class="card-ui p-3">
+
+        <div class="d-flex align-items-start mb-2">
+            <i class="bi bi-check-circle-fill color_green me-2"></i>
+            <span class="small-text text-muted">Fresh, homemade meals</span>
+        </div>
+
+        <div class="d-flex align-items-start mb-2">
+            <i class="bi bi-check-circle-fill color_green me-2"></i>
+            <span class="small-text text-muted">No advance booking required</span>
+        </div>
+
+        <div class="d-flex align-items-start mb-2">
+            <i class="bi bi-check-circle-fill color_green me-2"></i>
+            <span class="small-text text-muted">Flexible meal timing</span>
+        </div>
+
+        <div class="d-flex align-items-start">
+            <i class="bi bi-check-circle-fill color_green me-2"></i>
+            <span class="small-text text-muted">Cancel or modify anytime</span>
+        </div>
+
+    </div>
+
+    <div class="btn btn-green w-100 mt-4 d-flex justify-content-between" data-bs-toggle="modal" data-bs-target="#paymentSuccessModal">
+        <label>Pay Now</label>
+        <span>₹ 2267</span>
+    </div>
+
+
+</div>
+
+
+
+
+
+@code {
+    async Task Goback()
+    {
+        await JS.InvokeVoidAsync("history.back");
+    }
+}
+
+
+<!-- Payment Success Modal -->
+<div class="modal fade" id="paymentSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-ui p-3">
+
+            <div class="modal-body">
+
+                <h6 class="mb-2">
+                    Payment Successful! ✅
+                </h6>
+
+                <p class="mb-2">🎉 Congratulations!</p>
+
+                <p class="small-text mb-3">
+                    Your payment has been processed successfully and you are now
+                    subscribed to <b>Annapurna Mess</b> for <b>3 Months</b>.
+                </p>
+
+                <p class="fw-600 mb-1">📋 Subscription Details:</p>
+                <ul class="small-text ps-3 mb-3">
+                    <li>Meals: Breakfast, Lunch, Dinner</li>
+                    <li>Amount Paid: <b>₹6800</b></li>
+                </ul>
+
+                <p class="small-text mb-3">
+                    📧 You will receive a confirmation email shortly with all the details.
+                </p>
+
+                <p class="small-text mb-3">
+                    ✨ Thank you for choosing our service!
+                </p>
+
+                <div class="text-end">
+                    <button class="btn btn-green px-4" data-bs-dismiss="modal">
+                        OK
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

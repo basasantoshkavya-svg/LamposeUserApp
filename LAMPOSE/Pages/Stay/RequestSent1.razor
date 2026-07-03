@@ -1,0 +1,499 @@
+﻿@* @page "/RequestSent/{BookId?}/{PTypeId?}"
+
+<div class="">
+
+
+    <div class="confirm-main">
+        <div class="">
+
+
+            @if (RequestSentDialogue == true)
+            {
+                <div class="d-flex justify-content-end">
+                    <div id="timerBox" class="timer-pill">
+                        ⏱  @timerDisplay
+                    </div>
+                </div>
+              
+                <h5 class="confirm-title">Request Sent Successfully</h5>
+
+
+                <div class="tracking-container">
+                    <div class="track active">
+                        <div class="circle"></div>
+                        <div class="track-content">
+                            <h4>1. Your Request Has been Sent</h4>
+                        </div>
+                    </div>
+
+                    <div class="track active delay1">
+                        <div class="circle"></div>
+                        <div class="track-content">
+                            <h4>2. Waiting for Confirmation</h4>
+                        </div>
+                    </div>
+                    @if (BookingMasterVM.BOOKING_STATUS == 19)
+                    {
+                        <div class="track active delay2">
+                            <div class="circle"></div>
+                            <div class="track-content">
+                                <h4>3. Owner Has Just Accepted Your Request</h4>
+                            </div>
+                        </div>
+
+                        <div class="track active delay3">
+                            <div class="circle"></div>
+                            <div class="track-content">
+                                <h4>4. Your Room Is Available</h4>
+                            </div>
+                        </div>
+
+                        <div class="track active delay4">
+                            <div class="circle"></div>
+                            <div class="track-content">
+                                <h4>5. Now You Can Contact Owner</h4>
+                                <p>📞 9999099991</p>
+                            </div>
+                        </div>
+                    
+                    }
+                </div>
+
+
+
+                @if (BookingMasterVM.BOOKING_STATUS == 19)
+                {
+                    <div class="info-note track bookingcon  active delay5">
+                        📍 Directions will be available after booking confirmation
+                    </div>
+                    <div class="action-buttons track bookingcon active delay6">
+
+                        <button type="button" class="btn confirm-btn" @onclick="@(() => HandleSumbit(20, BookingMasterVM.BOOKING_ID))"> Confirm Booking</button>
+
+
+                        <button class="btn cancel-btn" data-bs-toggle="modal" data-bs-target="#cancle">
+                            Cancel
+                        </button>
+                    </div>
+                }
+            }
+            @if (NoVaccencyDialogue == true)
+            {
+                <p class="confirm-sub">
+                    Sorry There Is No Vaccency
+                </p>
+                <button type="button" class="btn confirm-btn" @onclick=Back> Go Back</button>
+            }
+            @if (TimerZeroDialogue == true)
+            {
+                <p class="confirm-sub">
+                    Sorry There Is No Responce Please Try Again Later
+                </p>
+                <button type="button" class="btn confirm-btn" @onclick=Back> Go Back</button>
+            }
+
+        </div>
+
+        <div class="terms-conditions">
+            <label class="terms-title">Terms & Conditions</label>
+
+            <p>
+                <b>1.Valid Information Required </b> <br />
+                Users must provide accurate personal and contact information while booking or listing a stay property.
+            </p>
+            <p>
+                <b>2. Room Availability </b><br />
+                Stay availability depends on real-time confirmation from the property owner or manager. LAMPOSE does not guarantee instant availability.
+            </p>
+
+            <div class="text-end">
+                <label data-bs-toggle="modal" data-bs-target="#TermsConditions">Show More...</label>
+            </div>
+
+
+
+        </div>
+
+
+        <h5 class="my-2">Hotels Nearby</h5>
+
+
+
+        <h5 class="my-2">Advertisements</h5>
+
+        <div class="stay-offer-display mb-4">
+
+            @foreach (var items in GridData)
+            {
+                <div class="listing-card card-wrapper">
+                    <div id="demo_@items.PROPERTY_ID" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            @if (items.Images != null && items.Images.Count > 0)
+                            {
+                                @for (int i = 0; i < items.Images.Count; i++)
+                                {
+                                    <button type="button"
+                                            data-bs-target="#demo_@items.PROPERTY_ID"
+                                            data-bs-slide-to="@i"
+                                            class="@(i == 0 ? "active" : "")">
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+                   
+                    <div class="offer-badge"> 25% <small style="font-weight:700; font-size:.62rem;">OFF</small></div>
+
+                    <div class="card-body">
+
+                        <div class="position-relative  stay-fav-icon "><div class="property-reviews justify-content-end"><i class="fa fa-heart favorite-icon text-white" style="font-size:18px; cursor:pointer;"></i></div></div><!--!-->
+
+                        <div>
+                            <div class="d-flex gap-2 justify-content-between align-items-baseline">
+                                <label class="listing-title w-75 m-0">@items.PROPERTY_NAME</label><br>
+                                <span class="rating">★ @items.AVERAGE_RATING <small class="text-muted"></small></span>
+                            </div>
+
+                            <p class="mb-1 fs-7 add_loc text-muted"><i class="bi bi-geo-alt"></i>@items.CITY , @items.PINCODE ,@items.ADDRESS , @items.STATE</p>
+                        </div>
+                       <div class="d-flex justify-content-between align-items-center">
+                            <div class="price">₹2500/month</div>
+                            <span>Check Availability  -&gt;</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="listing-card card-wrapper">
+                    <div id="demo_3" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators"></div>
+
+
+
+                        <div class="carousel-inner"><div class="carousel-item active"><label class="d-block slide-cart-ing" style="width:100%">No image preview available</label></div></div>
+
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#demo_3" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#demo_3" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                    </div>
+                  <div class="offer-badge"> 25% <small style="font-weight:700; font-size:.62rem;">OFF</small></div>
+
+                    <div class="card-body">
+                        <div class="position-relative  stay-fav-icon "><div class="property-reviews justify-content-end"><i class="fa fa-heart favorite-icon text-white" style="font-size:18px; cursor:pointer;"></i></div></div><!--!-->
+
+                        <div>
+                            <div class="d-flex gap-2 justify-content-between align-items-baseline">
+                                <label class="listing-title w-75 m-0">Teja Hostal</label><br>
+                                <span class="rating">★  0.00 <small class="text-muted"></small></span>
+                            </div>
+
+                            <p class="mb-1 fs-7 add_loc text-muted"><i class="bi bi-geo-alt"></i>Adarsh Nagar Road, Vijayanagar Police Layout, Pithapuram Colony, Pedda Waltair, Visakhapatnam, Visakhapatnam (Urban), Visakhapatnam, Andhra Pradesh, 530001, India Visakhapatnam Andhra Pradesh 530001</p>
+                        </div>
+                      <div class="d-flex justify-content-between align-items-center">
+                            <div class="price">₹2500/month</div>
+                            <span>Check Availability  -&gt;</span>
+                        </div>
+                    </div>
+                </div>
+
+            }
+
+        </div>
+
+
+        <h5 class="my-2">Food Offers</h5>
+
+        <img class="foodoffer-img mb-2" src=" /css/images/offer.png" />
+
+    </div>
+
+</div>
+<div class="modal fade" id="cancle">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+           
+            <div class="modal-body">
+
+                <p>Canceling now means you may loose app support and verified booking benefits</p>
+                <h5>Cancellation Reason </h5>
+                <div class="flex-md-column">
+
+                    @foreach (var item in CancleRList)
+                    {
+                        <div class="form-check mb-2">
+                            <input type="radio"
+                                   id="reason_@item.CancelBookingId"
+                                   name="reason"
+                                   value="@item.CancelBookingId"
+                                   class="form-check-input"
+                                   @onchange="() => SelectedReason = item.CancelBookingId" />
+
+                            <label for="reason_@item.CancelBookingId" class="form-check-label">
+                                @item.REASONS
+                            </label>
+                        </div>
+                    }
+
+                  
+
+                </div>
+                <div class="text-end">
+                    <button type="button" class="no_bg_btn" data-bs-dismiss="modal" aria-label="Close" @onclick="@(() => HandleSumbit(23, BookingMasterVM.BOOKING_ID))">Ok</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="TermsConditions">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          
+            <div class="modal-body">
+                <div class="d-flex justify-content-between align-items-baseline
+">
+                    <div class="terms-title">
+                        <label>Terms & Conditions</label>
+                    </div>
+                    <button type="button" class="no_bg_btn modal-btn-ok" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <div class="terms-conditions">
+                    <b>1.Valid Information Required</b><br />
+                    Users must provide accurate personal and contact information while booking or listing a stay property. <br />
+
+                    <b>2.Room Availability</b><br />
+                    Stay availability depends on real-time confirmation from the property owner or manager. LAMPOSE does not guarantee instant availability. <br />
+
+                    <b>3.Booking Confirmation</b><br />
+                    A booking is considered confirmed only after the owner accepts the request and confirmation is shown in the application. <br />
+
+                    <b>4.Payment Responsibility </b><br />
+                    Users must complete payments through the approved payment method or as instructed by the property owner.<br />
+
+                    <b>5.Cancellation Policy </b><br />
+                    Cancellation and refund rules may vary based on the property owner's policies. Users should review details before confirming booking.<br />
+
+                    <b>6.User Conduct </b><br />
+                    Guests must maintain proper behavior during their stay and avoid damaging property, disturbing neighbors, or violating local rules.<br />
+
+                    <b>7.Property Accuracy </b><br />
+                    Property owners are responsible for uploading correct photos, pricing, amenities, and stay details.<br />
+
+                    <b>8.Security & Safety </b><br />
+                    Users are responsible for keeping their account credentials secure. Suspicious or fraudulent activity may result in account suspension.<br />
+
+                    <b> 9.Check-in & Check-out Rules </b><br />
+                    Guests must follow the check-in and check-out timings mentioned by the property owner or within the application.<br />
+
+                    <b> 10.Platform Rights </b><br />
+                    LAMPOSE reserves the right to update, suspend, or remove listings, bookings, or accounts that violate platform policies or legal requirements.<br />
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .confirm-main {
+        height: 100vh;
+        align-content: center;
+    }
+
+    .footer_nav {
+        display: none !important;
+    }
+    /* BACKGROUND */
+    body {
+        background: #fff;
+    }
+
+
+
+
+
+    /* SUCCESS ICON */
+    .success-icon {
+        width: 60px;
+        height: 60px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 26px;
+        margin: 10px auto;
+        font-weight: bold;
+    }
+
+
+
+    /* BUTTONS */
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: end;
+    }
+
+    .confirm-btn {
+        flex: 1;
+        background: linear-gradient(45deg, #43a047, #2e7d32);
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px;
+        font-weight: 600;
+        border: none;
+    }
+
+        .confirm-btn:hover {
+            opacity: 0.9;
+        }
+
+    .cancel-btn {
+        background: #f44336;
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 600;
+        border: none;
+    }
+
+        .cancel-btn:hover {
+            opacity: 0.9;
+        }
+
+
+    .track-content {
+        padding: 10px 18px;
+        width: 100%;
+    }
+
+    .tracking-container {
+        margin: 10px auto;
+        position: relative;
+    }
+
+    .track {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        position: relative;
+        padding-bottom: 25px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeIn 0.8s forwards;
+    }
+
+        .track::before {
+            content: "";
+            position: absolute;
+            left: 14px;
+            top: 32px;
+            width: 3px;
+            height: 100%;
+            background: #d0d0d0;
+        }
+
+        .track:last-child::before {
+            display: none;
+        }
+
+        .track.bookingcon::before {
+            display: none;
+        }
+
+    .circle {
+        width: 35px;
+        height: 30px;
+        border-radius: 50%;
+        background: #28a745;
+        position: relative;
+        /* box-shadow: 0 0 15px rgba(40, 167, 69, 0.6); */
+        animation: pulse 2.5s infinite;
+    }
+
+        .circle::after {
+            content: "✔";
+            color: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+
+
+    .content h4 {
+        margin: 0;
+        color: #222;
+        font-size: 14px;
+    }
+
+    .delay1 {
+        animation-delay: 0.5s;
+    }
+
+    .delay2 {
+        animation-delay: 1s;
+    }
+
+    .delay3 {
+        animation-delay: 1.5s;
+    }
+
+    .delay4 {
+        animation-delay: 2s;
+        padding: 0px !important;
+    }
+
+    .delay5 {
+        animation-delay: 2.5s;
+        padding: 0px !important;
+    }
+
+    .delay6 {
+        animation-delay: 3s;
+        padding: 0px !important;
+    }
+
+    @@keyframes fadeIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.15);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .card-wrapper {
+        min-width: 90%;
+    }
+
+    .foodoffer-img {
+        height: 222px;
+    }
+
+</style>
+ *@

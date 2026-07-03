@@ -1,0 +1,382 @@
+﻿@page "/Profile/{Address_Id?}"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Profile Details</h5>
+</div>
+
+<div class="page_content">
+    <!-- PROFILE TOP -->
+    <div class="d-flex gap-2 justify-content-around align-items-center text-center bg-pale-green rounded-10 shadow-sm py-3 mb-3">
+        <div class="position-relative d-inline-block">
+            <div class="avatar rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fa-regular fa-user fa-2x text-muted"></i>
+            </div>
+            <button class="btn camera-btn d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-camera"></i>
+            </button>
+        </div>
+        <div>
+
+            <h5 class="mb-0 fw-bold">@UserVM.UserName</h5>
+            <p class="small text-muted my-2">@UserVM.Email</p>
+            <p class="small text-muted m-0">+91 @UserVM.PhoneNumber</p>
+                <p class="small text-muted m-0">Member since January 2024</p>
+
+                <div class="mt-2">
+                    <span class="premium-pill"><i class="fa-solid fa-star me-2"></i> Premium Member</span>
+                </div>
+            
+        </div>
+
+    </div>
+
+
+    <!-- STATS -->
+    <div class="d-flex gap-3 mb-3">
+        <div class="stat-card flex-fill p-3 bg-white rounded-10 shadow-sm text-center">
+            <label class="display-6 fw-bold text-blue">@BookingCount</label><br />
+            <span class="small text-muted">Stay Bookings</span>
+        </div>
+
+        <div class="stat-card flex-fill p-3 bg-pale-green rounded-10 shadow-sm text-center">
+            <label class="display-6 fw-bold text-orange">@OrderCount</label><br />
+            <span class="small text-muted">Food Orders</span>
+        </div>
+
+        <div class="stat-card flex-fill p-3 bg-white rounded-10 shadow-sm text-center">
+            <label class="display-6 fw-bold text-blue">8</label><br />
+            <span class="small text-muted">DineIn Bookings</span>
+        </div>
+    </div>
+
+    <!-- Savings & Points -->
+    @* <div class="d-flex gap-3 mb-3">
+        <div class="info-card flex-fill p-3 bg-white rounded-4 shadow-sm d-flex align-items-center">
+            <i class="fa-solid fa-wallet fa-2x text-success me-3"></i>
+            <div>
+                <div class="fw-bold">₹2450</div>
+                <div class="small text-muted">Total Savings</div>
+            </div>
+        </div>
+
+        <div class="info-card flex-fill p-3 bg-white rounded-4 shadow-sm d-flex align-items-center">
+            <i class="fa-solid fa-star fa-2x text-warning me-3"></i>
+            <div>
+                <div class="fw-bold">350</div>
+                <div class="small text-muted">Loyalty Points</div>
+            </div>
+        </div>
+    </div> *@
+
+
+    <!-- Account Section -->
+    <h6 class="mt-2 mb-2 fw-600">Account : </h6>
+
+    <div class="bg-white rounded-4 shadow-sm mb-3">
+        <a class="list-item d-flex align-items-center justify-content-between p-3" data-bs-toggle="offcanvas" data-bs-target="#demo">
+            <div class="d-flex align-items-center profile-list">
+                <i class="fa-regular fa-user fa-lg me-3"></i>
+                <div>
+                    <div class="fw-semibold">Profile</div>
+                    <div class="small text-muted">Update your personal information</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a>
+
+        <a class="list-item d-flex align-items-center justify-content-between p-3 border-top" @onclick="GoToSaveAddress">
+            <div class="d-flex align-items-center profile-list">
+                <i class="fa-solid fa-location-dot fa-lg me-3"></i>
+                <div>
+                    <div class="fw-semibold">Saved Address</div>
+                    <div class="small text-muted">Manage your delivery addresses</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a>
+
+        <a class="list-item d-flex align-items-center justify-content-between p-3 border-top" href="/Notifications">
+            <div class="d-flex align-items-center profile-list">
+                <i class="fa-solid fa-bell fa-lg me-3"></i>
+                <div>
+                    <div class="fw-semibold">Notifications</div>
+                    <div class="small text-muted">Push notifications & alerts</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a>
+    </div>
+
+
+
+    <!-- My History -->
+
+
+
+    <h6 class="mt-2 mb-2 fw-600">My History : </h6>
+
+    <div class="bg-white rounded-4 shadow-sm mb-3">
+        <div class="accordion" id="historyAccordion">
+            <div class="accordion-item border-0">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        <i class="fa-solid fa-house me-3 text-green"></i> Bookings
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                     data-bs-parent="#historyAccordion">
+                    <div class="accordion-body p-2 ">
+                        <ul class="booking-list">
+                            <a @onclick="GoToStayBookings">
+                            <li class="booking-listt-items">
+                                <label> <i class="fa fa-cutlery me-3 text-green"></i> Stay Booking</label>
+                                <i class="bi bi-chevron-right"></i>
+                            </li>
+                            </a>
+
+                            <a @onclick="GoToFoodBookings">
+                            <li class="booking-listt-items">
+                                <label><i class="bi bi-building text-green me-3"></i> Food Booking</label>
+                                <i class="bi bi-chevron-right"></i>
+                            </li>
+                            </a>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+         @*    <div class="accordion-item border-0">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        <i class="fa-solid fa-utensils me-3 text-green"></i> Food
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                     data-bs-parent="#historyAccordion">
+                    <div class="accordion-body p-2 ">
+                        <ul class="booking-list">
+                            <a href="FoodBookings">
+                            <li class="booking-listt-items">
+                                <label><i class="bi bi-building text-green me-3"></i> Food Booking</label>
+                                <i class="bi bi-chevron-right"></i>
+                            </li>
+                            </a>
+                        </ul>
+                    </div>
+                </div>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                     data-bs-parent="#historyAccordion">
+                    <div class="accordion-body small text-muted">
+                        Orders, address, vouchers & refunds.
+                    </div>
+                </div>
+            </div> *@
+        </div>
+    </div>
+
+    <!-- Other items -->
+    <div class="bg-white rounded-4 shadow-sm mb-3">
+        @* <a class="list-item d-flex align-items-center justify-content-between p-3" href="Coupons">
+            <div class="d-flex align-items-center profile-list">
+                <i class="fa-solid fa-ticket fa-lg  me-3"></i>
+                <div>
+                    <div class="fw-semibold">Coupons</div>
+                    <div class="small text-muted">View available discounts & offers</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a> *@
+
+        <a class="list-item d-flex align-items-center justify-content-between p-3 border-top" href="Refer">
+            <div class="d-flex align-items-center profile-list">
+                <i class="fa-solid fa-user-plus fa-lg me-3"></i>
+                <div>
+                    <div class="fw-semibold">Refer a friend/Host</div>
+                    <div class="small text-muted">Invite friends and earn rewards</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a>
+
+        <a class="list-item d-flex align-items-center justify-content-between p-3 border-top" href="FAQ">
+            <div class="d-flex align-items-center profile-list">
+                <i class="fa-regular fa-circle-question fa-lg me-3"></i>
+                <div>
+                    <div class="fw-semibold">FAQ'S</div>
+                    <div class="small text-muted">Frequently asked questions</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a>
+
+        <a class="list-item d-flex align-items-center justify-content-between p-3 border-top">
+
+            <div class="d-flex align-items-center profile-list cursor-pointer" data-bs-toggle="modal"
+                 data-bs-target="#helpSupportModal">
+                <i class="fa-solid fa-headset fa-lg me-3"></i>
+                <div>
+                    <div class="fw-semibold">Help & Support</div>
+                    <div class="small text-muted">Get help with your account</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a>
+
+        <a class="list-item d-flex align-items-center justify-content-between p-3 border-top"
+           data-bs-toggle="modal" data-bs-target="#logoutModal">
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-arrow-right-from-bracket fa-lg text-danger me-3"></i>
+                <div>
+                    <div class="fw-semibold text-danger">Logout</div>
+                    <div class="small text-muted">Sign out from your account</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-angle-right text-muted"></i>
+        </a>
+    </div>
+
+
+    <!--Modal For Help And Support -->
+
+    <div class="modal fade" id="helpSupportModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-headset me-2 text-orange"></i>
+                        Help & Support
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body text-center">
+                    <p class="text-muted mb-2">Contact our support team</p>
+
+                    <!-- Duplicate Contact Number -->
+                    <h5 class="fw-bold text-primary">📞 +91 98765 43210</h5>
+                    <h6 class="fw-semibold text-secondary">📞 +91 98765 43210</h6>
+
+                    <small class="text-muted">Available: 9 AM – 9 PM</small>
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+
+
+
+<div class="offcanvas offcanvas-bottom" id="demo">
+    <div class="offcanvas-header">
+        <!-- close icon -->
+        <button type="button"
+                class="btn btn-link text-dark p-0 me-2"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close">
+            <i class="fa-solid fa-xmark fs-5"></i>
+        </button>
+
+        <h6 class="m-0 fw-semibold flex-grow-1 text-center">Edit Profile</h6>
+
+        <!-- top-right Save text -->
+        <button type="button" class="btn btn-link p-0 text-orange fw-semibold" data-bs-dismiss="offcanvas" @onclick="HandleSumbit">
+            Save
+        </button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <form>
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label class="form-label small text-muted mb-1">Full Name</label>
+                <input type="text" class="form-control" @bind="UserVM.UserName">
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label small text-muted mb-1">Email Address</label>
+                <input type="email" class="form-control" @bind="UserVM.Email">
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-4">
+                <label class="form-label small text-muted mb-1">Phone Number</label>
+                <input type="tel" class="form-control" @bind="UserVM.PhoneNumber">
+            </div>
+
+            <!-- Bottom buttons -->
+            <div class="d-flex gap-2">
+                <button type="button"
+                        class="btn btn-outline-secondary flex-fill"
+                        data-bs-dismiss="offcanvas">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="btn btn-green flex-fill" data-bs-dismiss="offcanvas" @onclick="HandleSumbit">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+
+
+<!-- Logout Confirmation Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">
+                    <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
+                    Confirm Logout
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body text-center">
+                <p class="mb-2">Are you sure you want to logout?</p>
+                <small class="text-muted">You will need to login again to continue</small>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button class="btn btn-danger" @onclick="Logout" data-bs-dismiss="modal">
+                    Yes, Logout
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

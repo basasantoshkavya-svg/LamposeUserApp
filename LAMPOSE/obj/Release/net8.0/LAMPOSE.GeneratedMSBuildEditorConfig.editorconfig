@@ -1,0 +1,233 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = LAMPOSE
+build_property.RootNamespace = LAMPOSE
+build_property.ProjectDir = C:\Kavya\Lampose\Lampose User\LAMPOSE\LAMPOSE\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Kavya\Lampose\Lampose User\LAMPOSE\LAMPOSE
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Bookings/Bookings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQm9va2luZ3NcQm9va2luZ3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Bookings/FoodBookings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQm9va2luZ3NcRm9vZEJvb2tpbmdzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Bookings/Scan_QR.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQm9va2luZ3NcU2Nhbl9RUi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Bookings/StayBookings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQm9va2luZ3NcU3RheUJvb2tpbmdzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Counter.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/Confirmed.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcQ29uZmlybWVkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/DineIn/BookingConfirmed.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcRGluZUluXEJvb2tpbmdDb25maXJtZWQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/DineIn/BookTable.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcRGluZUluXEJvb2tUYWJsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/DineIn/DineInPayments.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcRGluZUluXERpbmVJblBheW1lbnRzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/DineIn/DineSelectHotel.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcRGluZUluXERpbmVTZWxlY3RIb3RlbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/FoodDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcRm9vZERhc2hib2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/FoodOrder.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcRm9vZE9yZGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/FoodTrack.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcRm9vZFRyYWNrLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/GreatOffer.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcR3JlYXRPZmZlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/MESS/ChoosePlan.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcTUVTU1xDaG9vc2VQbGFuLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/MESS/MessDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcTUVTU1xNZXNzRGV0YWlscy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/MESS/MessServices.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcTUVTU1xNZXNzU2VydmljZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/MESS/SubscriptionConfrimed.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcTUVTU1xTdWJzY3JpcHRpb25Db25mcmltZWQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/OrderTracking.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcT3JkZXJUcmFja2luZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/PaymentOptions.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcUGF5bWVudE9wdGlvbnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/SelectedHotel.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcU2VsZWN0ZWRIb3RlbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/SelectMeals.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcU2VsZWN0TWVhbHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Food Module/ViewCart.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRm9vZCBNb2R1bGVcVmlld0NhcnQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Location/LocationPicker.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9jYXRpb25cTG9jYXRpb25QaWNrZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/LoginPages/Lampose.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW5QYWdlc1xMYW1wb3NlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/LoginPages/OTP_login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW5QYWdlc1xPVFBfbG9naW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/LoginPages/User_Login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW5QYWdlc1xVc2VyX0xvZ2luLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/PaymentType.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF5bWVudFR5cGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/Coupons.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxDb3Vwb25zLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/FAQ.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxGQVEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/Locations.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxMb2NhdGlvbnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/Notifications.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxOb3RpZmljYXRpb25zLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/Profile.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxQcm9maWxlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/Refer.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxSZWZlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/Reviews.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxSZXZpZXdzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/SelectLocation.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxTZWxlY3RMb2NhdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Profile/Voucher_Offers.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZVxWb3VjaGVyX09mZmVycy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Services/SelectServices.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VydmljZXNcU2VsZWN0U2VydmljZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/BookingConfirmation.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxCb29raW5nQ29uZmlybWF0aW9uLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/CompleteBooking.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxDb21wbGV0ZUJvb2tpbmcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/HotalsDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxIb3RhbHNEZXRhaWxzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/RequestSent.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxSZXF1ZXN0U2VudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/RequestSent1.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxSZXF1ZXN0U2VudDEucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/Stay_Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxTdGF5X0Rhc2hib2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/Stay_Hotels.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxTdGF5X0hvdGVscy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Stay/WishList.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RheVxXaXNoTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Pages/Weather.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2VhdGhlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-zx7vrli3jv
+
+[C:/Kavya/Lampose/Lampose User/LAMPOSE/LAMPOSE/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-k4q0jqnygh

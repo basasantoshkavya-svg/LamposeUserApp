@@ -1,0 +1,109 @@
+﻿@page "/"
+
+
+
+<EditForm Model="@loginViewModels" OnvalidSubmit="@HandleSubmit">
+    <DataAnnotationsValidator />
+
+<div class="text-center logo_dis">
+
+    @* <img class="mobile_icon" src="css/images/mobile_otp.png" /> *@
+    <i class="bi bi-phone land_icon"></i>
+   
+    <div class="login_credentials">
+        <h5><b> Login With Phone </b></h5>
+        <p class="enter_num">Enter Your phone number to receive OTP</p>
+      
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">+91</span>
+          <input type="number" class="form-control add-num-input" placeholder="Phone Number" aria-label="Username" aria-describedby="basic-addon1" @bind="loginViewModels.PhoneNumber">
+                
+        </div>
+            <ValidationMessage For="(() => loginViewModels.PhoneNumber)"></ValidationMessage>
+        <div class="send_to_otp">
+
+                <button type="submit" class="btn">Continue</button>
+           
+        </div>
+       
+        @* <div class="hr_break">
+            <hr />
+            <span>or</span>
+        </div>
+
+        <div class="login_google">
+            <a href="">
+                <button class="btn"> <img src="./css/Images/GoogleICON.png" style="width:15px" /> &nbsp; Continue With Google</button>
+            </a>
+        </div> *@
+
+    </div>
+    
+</div>
+
+</EditForm>
+
+
+
+<style>
+
+    .land_icon {
+        /* font-size: 84px;
+        color: #5b2c91; */
+
+        font-size: 84px;
+        color: #48bd5c;
+    }
+
+    .add-num-input{
+        color: #44a952;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+
+    .mobile_icon{
+        width: 100px;
+        margin-bottom: 10px;
+        filter: brightness(0) saturate(100%) invert(18%) sepia(25%) saturate(7040%) hue-rotate(257deg) brightness(89%) contrast(89%);
+    }
+
+    .top-row {
+        display: none !important;
+    }
+
+    
+    .login_credentials{
+        width: 85%;
+        margin: 0 auto;
+    }
+
+    .enter_num{
+        font-size: 13px;
+        color: gray;
+    }
+
+    .send_to_otp button {
+        /* background: #5b2c91; */
+        /* background: #214a9b; */
+        background: #44a952;
+        color: #fff;
+        width: 94%;
+        margin-top: 10px;
+        border-radius: 10PX;
+    }
+
+    .footer_nav {
+        display: none !important;
+    }
+
+    .content {
+        padding: 0px;
+    }
+
+    btn:hover {
+        background: #D9B573;
+        color: #fff;
+    }
+
+</style>

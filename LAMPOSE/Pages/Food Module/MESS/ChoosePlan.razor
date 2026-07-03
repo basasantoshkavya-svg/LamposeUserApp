@@ -1,0 +1,95 @@
+﻿@page "/ChoosePlan/{ParaId?}/{RTypeId?}/{Addres_Id?}"
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Choose Plan</h5>
+</div>
+
+<div class="page_content mb-4">
+    <h6 class="mb-1 fs-5">@RestaurantVm.RESTAURANT_NAME</h6>
+    <p class="small-text text-muted">@RestaurantVm.City,@RestaurantVm.AddressLine1</p>
+
+    <hr />
+
+    <h6 class="mb-1 fs-5">Select Your Subscription Plan</h6>
+    <p class="small-text text-muted">Choose the plan that works best for you</p>
+    @foreach (var items in GridData)
+    {
+
+        <div class="plan-preview mb-3">
+
+            <span class="pp-label"> @items.PLAN_TYPE Month</span>
+
+            <span class="pp-name" id="preview-name">Subscription</span>
+
+            <div class="pp-meals">
+
+
+                <span class="pp-meal-tag pmt-breakfast">🌅 Breakfast</span>
+
+
+
+                <span class="pp-meal-tag pmt-lunch">☀️ Lunch</span>
+
+
+
+                <span class="pp-meal-tag pmt-dinner">🌙 Dinner</span>
+
+
+            </div>
+            <div class="d-flex justify-content-between">
+                <div class="pp-pricing">
+
+                    <span class="pp-base-price" id="preview-base">₹@items.MONTHLY_PRICE</span>
+                    <label class="pp-final-price" id="preview-final">₹ @items.total_amount <span style="font-size:.9rem;color:#27500a;">/ month</span></label>
+
+                </div>
+                <button class="btn btn-sub  mt-2" @onclick="() => SaveUserSub(items.PLAN_ID, items.total_amount)">
+                    <!--!-->
+                    pay →
+                </button>
+            </div>
+        </div>
+    }
+
+
+    <!-- Why Subscribe -->
+    <div class="card-ui mt-3 p-3 border">
+
+        <h6 class="mb-3">Why Subscribe?</h6>
+
+        <div class="d-flex align-items-start mb-3">
+            <i class="bi bi-cash-stack color_green fs-4 me-3"></i>
+            <span class="small-text">Save up to 25% on regular prices</span>
+        </div>
+
+        <div class="d-flex align-items-start mb-3">
+            <i class="bi bi-calendar-check color_green fs-4 me-3"></i>
+            <span class="small-text">No daily booking hassle</span>
+        </div>
+
+        <div class="d-flex align-items-start mb-3">
+            <i class="bi bi-shield-check color_green fs-4 me-3"></i>
+            <span class="small-text">Guaranteed meal availability</span>
+        </div>
+
+        <div class="d-flex align-items-start">
+            <i class="bi bi-star color_green fs-4 me-3"></i>
+            <span class="small-text">Priority customer support</span>
+        </div>
+
+    </div>
+
+
+    @* <button class="btn btn-green w-100 mt-2">
+            Select Plan →
+        </button> *@
+</div>
+
+
+
+
+

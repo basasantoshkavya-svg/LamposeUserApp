@@ -1,0 +1,307 @@
+﻿@page "/PaymentOptions/{ParaId2?}/{RefType?}/{RestaurentId?}/{CouponId?}/{RestaureTyId?}/{CartParaId?}/{Address_Id?}/{BparaId?}"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center gap-3 px-3 py-2 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <div class="flex-column gap-1">
+        <label class="fw-600">Payment Options</label><br />
+        <small class="text-muted"><i class="bi bi-geo-alt-fill"></i> To Pay : ₹258</small>
+    </div>
+
+</div>
+
+<div class="page_content phone px-0">
+
+
+    <!-- OFFER BANNER -->
+    <div class="offer-banner">
+        <div style="display: flex; align-items: center; gap: 9px">
+            <div class="offer-icon">%</div>
+            <span class="offer-text">Save more with payment offers</span>
+        </div>
+        <span style="font-size: 18px; color: #1ba672; font-weight: 700">›</span>
+    </div>
+
+
+    <!-- CREDIT & DEBIT CARDS -->
+    @* <div class="section-label">Credit &amp; Debit Cards</div>
+    <div class="pay-card">
+        <div class="add-card-row" data-bs-toggle="offcanvas"
+             data-bs-target="#demo">
+            <div class="plus-icon">+</div>
+            <div style="flex: 1">
+                <div class="add-card-title">Add New Card</div>
+                <div class="add-card-sub">Save and Pay via Cards.</div>
+            </div>
+            <span style="font-size: 16px; color: #e85d04">›</span>
+        </div>
+    </div> *@
+
+    <!-- UPI -->
+    <div class="upi-label">
+        <div class="upi-badge">
+
+            <span style="
+                  font-size: 11px;
+                  font-weight: 800;
+                  color: #2a5cf5;
+                  letter-spacing: 0.3px;
+                ">UPI</span>
+            <div style="height: 12px; width: 1.5px; background: #e83e3e"></div>
+            <span style="font-size: 9px; font-weight: 800; color: #e83e3e">▶▶</span>
+        </div>
+        <span style="font-weight: 800; font-size: 14.5px; color: #111">Pay by any UPI App</span>
+    </div>
+    <div class="pay-card">
+        @* <div>
+            @foreach (var item in MF_PayList)
+            {
+                <div class="upi-row @(selectedPaymentId == item.MfId ? "active" : "")"
+                     @onclick="() => SelectPayment(item.MfId)">
+
+                    <div class="upi-logo"
+                         style="
+                      background: #5f259f;
+                      color: #fff;
+                      font-size: 15px;
+                      font-weight: 800;
+                    ">
+                        Pe
+                    </div>
+                    <span style="font-weight: 600; font-size: 14.5px; color: #111; flex: 1">@item.ParameterName</span>
+
+                    @if (selectedPaymentId == item.MfId)
+                    {
+                        <div class="check-circle active">✓</div>
+                    }
+                    else
+                    {
+                        <div class="check-circle"></div>
+                    }
+                </div>
+
+
+                @if (selectedPaymentId == item.MfId)
+                {
+                    <button class="gpay-btn" @onclick="HandleSumbit">
+                        Proceed to Place
+                    </button>
+                }
+                <div class="pay-divider"></div>
+            }
+           
+        </div> *@
+        @* <div class="pay-divider"></div> *@
+        <div>
+            @foreach (var item in MF_PayList
+                        .Where(x => !(ReferanceType == "SUBSCRIPTION" && x.MfId == 32)))
+            {
+                <div class="upi-row @(selectedPaymentId == item.MfId ? "active" : "")"
+                     @onclick="() => SelectPayment(item.MfId)">
+
+                    <div class="upi-logo"
+                         style="
+                              background: #5f259f;
+                              color: #fff;
+                              font-size: 15px;
+                              font-weight: 800;
+                            ">
+                        Pe
+                    </div>
+
+                    <span style="font-weight: 600; font-size: 14.5px; color: #111; flex: 1">
+                        @item.ParameterName
+                    </span>
+
+                    @if (selectedPaymentId == item.MfId)
+                    {
+                        <div class="check-circle active">✓</div>
+                    }
+                    else
+                    {
+                        <div class="check-circle"></div>
+                    }
+                </div>
+
+                @if (selectedPaymentId == item.MfId)
+                {
+                    <button class="gpay-btn" @onclick="HandleSumbit">
+                        Proceed to Place
+                    </button>
+                }
+
+                <div class="pay-divider"></div>
+            }
+
+        </div>
+    </div>
+
+
+
+
+    <div class="offcanvas offcanvas-bottom location-bottom-canvas" id="demo" style="bottom:0;">
+        <div class="offcanvas-header">
+            <h1 class="offcanvas-title">Add New Card</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+
+            <!-- LIVE CARD PREVIEW -->
+            <div class="card-preview" id="cardPreview">
+                <div class="card-chip">
+                    <div class="chip-h"></div>
+                    <div class="chip-row">
+                        <div class="chip-cell"></div>
+                        <div class="chip-cell"></div>
+                    </div>
+                    <div class="chip-h"></div>
+                </div>
+                <div class="card-num" id="previewNum">
+                    •••• &nbsp; •••• &nbsp; •••• &nbsp; ••••
+                </div>
+                <div class="card-bot">
+                    <div>
+                        <div class="card-field-label">Card Holder</div>
+                        <div class="card-field-val" id="previewName">YOUR NAME</div>
+                    </div>
+                    <div>
+                        <div class="card-field-label">Expires</div>
+                        <div class="card-field-val" id="previewExp">MM / YY</div>
+                    </div>
+                    <div class="network-badge" id="previewNetwork">💳</div>
+                </div>
+            </div>
+
+            <!-- CARD TYPE TABS -->
+            <div class="form-body">
+                <div class="card-type-row">
+                    <button class="card-type-btn active">
+                        💳 Credit
+                    </button>
+                    <button class="card-type-btn">
+                        🏦 Debit
+                    </button>
+                    <button class="card-type-btn">
+                        🎫 Prepaid
+                    </button>
+                </div>
+
+                <!-- CARD NUMBER -->
+                <div class="field">
+                    <label class="lbl">Card Number</label>
+                    <input class="inp"
+                           id="cardNum"
+                           type="tel"
+                           inputmode="numeric"
+                           maxlength="19"
+                           placeholder="1234  5678  9012  3456"
+                           oninput="fmtCard(this)" />
+                    <div class="err-msg">
+                        Please enter a valid 16-digit card number
+                    </div>
+                </div>
+
+                <!-- CARDHOLDER NAME -->
+                <div class="field">
+                    <label class="lbl">Cardholder Name</label>
+                    <input class="inp"
+                           id="cardName"
+                           type="text"
+                           placeholder="As printed on card"
+                           oninput="updatePreview()" />
+                    <div class="err-msg">Please enter the cardholder name</div>
+                </div>
+
+                <!-- EXPIRY + CVV -->
+                <div class="field-row">
+                    <div class="field">
+                        <label class="lbl">Expiry Date</label>
+                        <input class="inp"
+                               id="cardExp"
+                               type="tel"
+                               inputmode="numeric"
+                               maxlength="5"
+                               placeholder="MM / YY"
+                               oninput="fmtExp(this)" />
+                        <div class="err-msg">Invalid expiry</div>
+                    </div>
+                    <div class="field">
+                        <label class="lbl">
+                            CVV
+                            <span style="
+                          font-size: 10px;
+                          color: #aaa;
+                          font-weight: 400;
+                          margin-left: 4px;
+                        "
+                                  title="3-digit code on back of card">(?)</span>
+                        </label>
+                        <input class="inp"
+                               id="cardCvv"
+                               type="password"
+                               inputmode="numeric"
+                               maxlength="3"
+                               placeholder="•••" />
+                        <div class="err-msg">Enter 3-digit CVV</div>
+                    </div>
+                </div>
+
+                <!-- BILLING NAME (optional) -->
+                <div class="field">
+                    <label class="lbl">
+                        Billing Address
+                        <span style="font-size: 11px; color: #aaa; font-weight: 400">(optional)</span>
+                    </label>
+                    <input class="inp"
+                           id="cardAddr"
+                           type="text"
+                           placeholder="e.g. 42 MG Road, Bengaluru" />
+                </div>
+
+                <!-- SAVE TOGGLE -->
+                <div class="save-row">
+                    <label class="toggle">
+                        <input type="checkbox" id="saveCard" checked />
+                        <div class="toggle-track"></div>
+                    </label>
+                    <div>
+                        <div class="save-text">Securely save this card</div>
+                        <div class="save-sub">For faster checkout next time</div>
+                    </div>
+                    <span style="font-size: 18px">🔒</span>
+                </div>
+
+                <!-- PAY BUTTON -->
+                <button class="pay-btn" onclick="submitCard()">
+                    Add Card &amp; Pay ₹218
+                </button>
+
+                <!-- SECURITY NOTE -->
+                <div class="secure-note">
+                    <svg width="12" height="14" viewBox="0 0 12 14" fill="none">
+                        <rect x="2" y="6" width="8" height="7" rx="1.5" fill="#bbb" />
+                        <path d="M4 6V4a2 2 0 014 0v2"
+                              stroke="#bbb"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              fill="none" />
+                        <circle cx="6" cy="9.5" r="1" fill="#fff" />
+                    </svg>
+                    <span>256-bit SSL encrypted &amp; RBI compliant</span>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div>
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+</style>

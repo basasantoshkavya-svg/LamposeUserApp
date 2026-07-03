@@ -1,0 +1,299 @@
+﻿@using Blazored.LocalStorage
+@using LAMPOSE.Utilities
+@inherits LayoutComponentBase
+@inject IJSRuntime JS
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        </div>
+
+        <article class="content">
+            @Body
+            @if (moduleId == 1)
+            {
+                <div class="footer_nav">
+                    <a class="footer_icon  active" href="/SelectServices">
+                        <i class="bi bi-house-door"></i>
+                        <span class="btm-nav-list">Home</span>
+                        @* <img src="css/Images/BottamHome.png" /> *@
+                    </a>
+
+                    <a class="footer_icon" @onclick="GoToStayBookings">
+                        <i class="bi bi-bag"></i>
+                        <span class="btm-nav-list">Orders</span>
+                        @* <img src="css/Images/BottamHome.png" /> *@
+                    </a>
+
+                    @* <a class="footer_icon" href="Voucher_Offers">
+                        <i class="bi bi-percent"></i>
+                        <span class="btm-nav-list">Offers</span>
+                        <img src="css/Images/QRSCAN.png" />
+                    </a> *@
+
+                 
+
+                    @* <a class="footer_icon" href="/Profile">
+                        <i class="bi bi-person-circle"></i>
+                        <span class="btm-nav-list">Profile</span>
+                        <img src="css/Images/BottamOffer.png" />
+                    </a> *@
+
+                    <a class="footer_food_btn" @onclick="NavigateToFoodDashboard">
+                        <img src="css/Images/FoodButton.png" />
+                    </a>
+                </div>
+            }
+            else if (moduleId == 2)
+            {
+                <div class="footer_nav">
+
+                    <a class="footer_icon active" href="/SelectServices">
+                        <i class="bi bi-house-door"></i>
+                        <span class="btm-nav-list">Home</span>
+                        @* <img src="css/Images/BottamHome.png" /> *@
+                    </a>
+
+                    <a class="footer_icon" @onclick="GoToFoodBookings"  >
+                        <i class="bi bi-bag"></i>
+                        <span class="btm-nav-list">Orders</span>
+                        @* <img src="css/Images/BottamHome.png" /> *@
+                    </a>
+
+                    @* <a class="footer_icon" >
+                            <i class="bi bi-percent"></i>
+                            <span class="btm-nav-list">Offers</span>
+                        <img src="css/Images/QRSCAN.png" />
+                    </a> *@
+
+
+                  @*   <a class="footer_icon" href="/Profile">
+                            <i class="bi bi-person-circle"></i>
+                            <span class="btm-nav-list">Profile</span>
+                        <img src="css/Images/BottamOffer.png" />
+                    </a> *@
+
+                    <a class="footer_food_btn" href="/DineSelectHotel">
+                        @* <img src="css/Images/FoodButton.png" />  *@
+                        <label class="dinein-btn">DINE IN</label>
+                    </a>
+                </div>
+            }
+
+
+        </article>
+    </main>
+</div>
+
+@* @code {
+    [Inject] ILocalStorageService localStorage { get; set; }
+    private int moduleId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        moduleId = await localStorage.GetItemAsync<int>("moduleId");
+    }
+} *@
+
+
+
+@code {
+    [Inject] ILocalStorageService localStorage { get; set; }
+    [Inject] NavigationManager NavigationManager { get; set; }
+    [Parameter] public string StayId { get; set; }
+    [Parameter] public string FoodId { get; set; }
+    [Parameter] public string Address_Id { get; set; }
+    public int AddressId { get; set; }
+    private int moduleId;
+    int SBack = 1; // this is for page navigation
+    int FBack = 1; // this is for page navigation
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadModule();
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private async void OnLocationChanged(object sender, LocationChangedEventArgs e)
+    {
+        await LoadModule();
+        StateHasChanged();
+    }
+
+    // private async Task LoadModule()
+    // {
+    //     moduleId = await localStorage.GetItemAsync<int>("moduleId");
+    // }
+
+    private async Task LoadModule()
+    {
+        var uri = NavigationManager.Uri.ToLower();
+
+        if (uri.Contains("fooddashboard") || uri.Contains("dineselecthotel"))
+        {
+            moduleId = 2;
+            await localStorage.SetItemAsync("moduleId", 2);
+        }
+        else if (uri.Contains("stay_dashboard"))
+        {
+            moduleId = 1;
+            await localStorage.SetItemAsync("moduleId", 1);
+        }
+    }
+
+    // public void Dispose()
+    // {
+    //     NavigationManager.LocationChanged -= OnLocationChanged;
+    // }
+
+    void GoToStayBookings()
+    {
+        var BparaId = EncodeAndDecode.EncodeTo64(SBack.ToString());
+        var Address_Id = EncodeAndDecode.EncodeTo64(Convert.ToString(0));
+
+
+        NavigationManager.NavigateTo($"/StayBookings/{BparaId}/{Address_Id}");
+    }
+    void GoToFoodBookings()
+
+    {
+        var BparaId = EncodeAndDecode.EncodeTo64(FBack.ToString());
+        var Address_Id = EncodeAndDecode.EncodeTo64(Convert.ToString(0));
+
+
+        NavigationManager.NavigateTo($"/FoodBookings/{BparaId}/{Address_Id}");
+    }
+
+    public async Task NavigateToFoodDashboard()
+    {
+        var Address_Id = EncodeAndDecode.EncodeTo64(Convert.ToString(0));
+
+        await localStorage.SetItemAsync("moduleId", 2);
+        NavigationManager.NavigateTo($"/FoodDashboard/{Address_Id}");
+    }
+}
+
+
+<style>
+
+    .footer_nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: #ffffff;
+        padding: 7px 0 10px 0px;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        height: 55px;
+        z-index:15;
+    }
+
+    .footer_icon {
+        padding: 3px 10px;
+        font-size: 18px;
+        text-align: center;
+        line-height: 1;
+        display: grid;
+        gap: 4px;
+        color: #858585;
+    }
+
+    .footer_icon:hover{
+        /* background: #f35a3424; */
+        padding: 6px 8px;
+        border-radius: 5px;
+        color: #cd6445;
+    }
+
+        .footer_icon.active {
+            border-radius: 5px;
+            color: #cd6445 !important;
+            padding: 6px 8px;
+        }
+
+    .footer_food_btn img {
+        width: 55px;
+    }
+
+    .footer_icon img {
+        width: 28px;
+    }
+
+    /* .footer_icon:hover {
+        border-radius: 7px;
+        background: #baf7c470;
+        padding: 0px 12px;
+        color: #44a952;
+    } */
+
+        .footer_icon:hover > img {
+            filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(1%) hue-rotate(293deg) brightness(106%) contrast(101%);
+        }
+
+    .dinein-btn {
+        background: #6f0fb1;
+        color: #fff;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    .ds-border {
+        border: 2px dashed #000;
+        border-radius: 50px;
+        padding: 3px 6px;
+        font-size: 21px;
+        border-style: dashed;
+    }
+
+    .ds-border:hover{
+        border: 2px dashed #44a952;
+    }
+
+    .btm-nav-list{
+        font-size: 12px;
+        /* color: #a73a1f; */
+    }
+
+    .home-nav-list{
+       
+        color: #fff;
+        padding: 4px 5px;
+        border-radius: 5px;
+    }
+
+    .home-nav-list .btm-nav-list {
+            color: #212529;
+    }
+
+        .home-nav-list .btm-nav-list .active {
+                color: #cd6445 !important;
+        }
+
+    .footer_nav {
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .footer_nav.hide {
+        transform: translateY(100%);
+    }
+</style>
+
+
+
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("initFooterScroll");
+        }
+    }
+}

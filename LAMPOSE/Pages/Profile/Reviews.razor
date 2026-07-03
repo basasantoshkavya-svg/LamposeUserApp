@@ -1,0 +1,208 @@
+﻿@page "/Reviews"
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" onclick="@Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Reviews & Ratings</h5>
+</div>
+
+
+<div class="page_content">
+
+    <!-- TOP SUMMARY -->
+    <section class="bg-white rounded-4 shadow-sm p-3 mb-3">
+        <div class="d-flex">
+            <!-- Left: big rating -->
+            <div class="pe-3 text-center">
+                <div class="overall-rating">4.2</div>
+                <div class="stars mb-1">
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <i class="fa-regular fa-star text-warning"></i>
+                </div>
+                <div class="small text-muted">156 reviews</div>
+            </div>
+
+            <!-- Right: distribution -->
+            <div class="flex-grow-1 ps-2">
+                <!-- Row template: rating + bar + count -->
+                <div class="rating-row">
+                    <span class="rating-label">5</span>
+                    <i class="fa-solid fa-star text-warning ms-1 me-2"></i>
+                    <div class="progress flex-grow-1">
+                        <div class="progress-bar bg-rating" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <span class="rating-count ms-2">(68)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span class="rating-label">4</span>
+                    <i class="fa-solid fa-star text-warning ms-1 me-2"></i>
+                    <div class="progress flex-grow-1">
+                        <div class="progress-bar bg-rating" style="width: 45%;"></div>
+                    </div>
+                    <span class="rating-count ms-2">(45)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span class="rating-label">3</span>
+                    <i class="fa-solid fa-star text-warning ms-1 me-2"></i>
+                    <div class="progress flex-grow-1">
+                        <div class="progress-bar bg-rating" style="width: 28%;"></div>
+                    </div>
+                    <span class="rating-count ms-2">(28)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span class="rating-label">2</span>
+                    <i class="fa-solid fa-star text-warning ms-1 me-2"></i>
+                    <div class="progress flex-grow-1">
+                        <div class="progress-bar bg-rating" style="width: 12%;"></div>
+                    </div>
+                    <span class="rating-count ms-2">(10)</span>
+                </div>
+
+                <div class="rating-row">
+                    <span class="rating-label">1</span>
+                    <i class="fa-solid fa-star text-warning ms-1 me-2"></i>
+                    <div class="progress flex-grow-1">
+                        <div class="progress-bar bg-rating" style="width: 5%;"></div>
+                    </div>
+                    <span class="rating-count ms-2">(5)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WRITE REVIEW BUTTON -->
+    <section class="mb-3">
+        <button class="btn btn-green w-100" data-bs-toggle="offcanvas" data-bs-target="#demo">
+            <i class="fa-regular fa-pen-to-square me-2"></i>
+            Write a Review
+        </button>
+    </section>
+
+    <!-- FILTER CHIPS -->
+    <div class="filters d-flex">
+        <div>
+            <label class="chip">Most Recent </label>
+        </div>
+        <div>
+            <labl class="chip">Most Helpful</labl>
+        </div>
+
+        <div>
+            <labl class="chip">5 Stars</labl>
+        </div>
+
+        <div>
+            <labl class="chip">4 Stars</labl>
+        </div>
+
+        <div>
+            <labl class="chip">All</labl>
+        </div>
+    </div>
+
+    <!-- GUEST REVIEWS -->
+    <section class="mb-2">
+        <h6 class="fw-semibold mb-2">Guest Reviews</h6>
+
+        <article class="bg-white rounded-4 shadow-sm p-3 mb-3">
+            <div class="d-flex mb-1">
+                <div class="avatar-circle me-2">RK</div>
+                <div>
+                    <div class="fw-semibold">Rahul Kumar</div>
+                    <div class="small text-muted">
+                        <span class="text-warning">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                        <span class="ms-2 text-muted">2 days ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="small mb-0">
+                Excellent hostel with great facilities. The rooms are clean, staff is helpful,
+                and the location is perfect for college students.
+            </p>
+        </article>
+    </section>
+
+
+</div>
+
+
+
+                        
+<div class="offcanvas offcanvas-bottom" id="demo">
+    <div class="offcanvas-header">
+        <!-- close icon -->
+        <button type="button"
+                class="btn btn-link text-dark p-0 me-2"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close">
+            <i class="fa-solid fa-xmark fs-5"></i>
+        </button>
+
+        <h6 class="m-0 fw-semibold flex-grow-1 text-center">Edit Profile</h6>
+
+        <!-- top-right Save text -->
+        <button type="button" class="btn btn-link p-0 text-orange fw-semibold">
+            Submit
+        </button>
+    </div>
+    <div class="offcanvas-body">
+        <section class="text-center mb-4">
+            <h6 class="fw-semibold mb-3">Rate your experience</h6>
+
+            <div class="rating-stars mb-2">
+                <i class="fa fa-star active_star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+            </div>
+
+            <div class="text-muted small">Tap a star to rate</div>
+        </section>
+
+        <hr>
+
+        <!-- SHARE EXPERIENCE -->
+        <section class="mt-3 mb-4">
+            <h6 class="fw-semibold mb-2">Share your experience</h6>
+
+            <div class="review-box p-2">
+                <textarea class="form-control border-0 shadow-none"
+                          rows="4"
+                          maxlength="500"
+                          placeholder="Tell others about your stay at this hostel..."></textarea>
+            </div>
+            <div class="text-end text-muted small mt-1">0/500</div>
+        </section>
+
+        <!-- TIPS CARD -->
+        <section class="tips-card p-3">
+            <h6 class="fw-semibold mb-2">Tips for writing a great review:</h6>
+            <ul class="mb-0 tips-list">
+                <li>Share specific details about your experience</li>
+                <li>Mention what you liked and what could be improved</li>
+                <li>Be honest and constructive</li>
+                <li>Keep it relevant and helpful for others</li>
+            </ul>
+        </section>
+      
+
+    </div>
+</div>
+

@@ -1,0 +1,221 @@
+﻿@page "/BookTable/{ParaId?}"
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="GoBack">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Book Table</h5>
+</div>
+
+<div class="page_content mb-5">
+    
+    <div class="food-card mb-3">
+
+        <div class="img-box">
+            <img src="https://png.pngtree.com/thumb_back/fh260/background/20241007/pngtree-chicken-biryani-with-onions-herbs-image_16340511.jpg">
+            <span class="tag subscribe">Subscription</span>
+            @* <span class="tag normal">Normal</span> *@
+
+
+            <span class="tag mess"><i class="fa fa-heart"></i></span>
+        </div>
+
+        <div class="htl_card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-0">@RestaurantVm.RESTAURANT_NAME</h6>
+                    @* <span class="fs-8 text-muted ">North Indian, Biriyani, Mugalai</span> *@
+                </div>
+                <span class="food-rating"><i class="bi bi-star-fill"></i> @RestaurantVm.AVERAGE_RATING</span>
+            </div>
+
+            <div class="d-flex gap-4 align-items-center mt-2">
+                <span class="fs-8 text-muted"> <i class="bi bi-clock me-2"></i> @RestaurantVm.DELIVERY_RADIUS_KM mins</span>
+                <span class="fs-8 text-muted"> <i class="bi bi-geo-alt"></i> 2.1 km away</span>
+                <span class="fs-8 text-muted"> <i class="bi bi-credit-card"></i> ₹@RestaurantVm.MIN_PRICE for two</span>
+            </div>
+
+            @* <div class="d-flex gap-4 align-items-center mt-2">
+                <span class="fs-8 color_green"> <i class="bi bi-wifi"></i> Free WiFi</span>
+                <span class="fs-8 color_green"> <i class="bi bi-p-square-fill"></i> Parking</span>
+                <span class="fs-8 color_green"> <i class="bi bi-snow2"></i> AC</span>
+            </div> *@
+
+            <!-- Reservation Card -->
+            <div class="card my-3 p-3 rounded-4 border">
+                <b> <i class="bi bi-calendar-check text-warning me-2"></i> Table Reservation</b>
+                <div class="small text-muted">Book your table in advance</div>
+            </div>
+
+
+
+            <!-- Party Box -->
+
+
+            <section class="select-party-sec">
+                <h6> <i class="bi bi-people-fill me-2 color_green"></i> Party Size:</h6>
+                <div class="party-box">
+                    <button disabled="@(GuestCount == 0)"
+                            @onclick="Decrease">
+                        -
+                    </button>
+                    <div class="text-center lh-1">
+                        <label class="count mb-0">@GuestCount</label><br />
+                        <span class="fs-5 text-muted">Guests</span>
+
+                    </div>
+
+                    <button @onclick="Increase">+</button>
+                </div>
+
+
+            </section>
+            @*   <div class="d-flex gap-3 mt-2 justify-content-center">
+                    <span class="party-pill">1</span>
+                    <span class="party-pill active">2</span>
+                    <span class="party-pill">4</span>
+                    <span class="party-pill">6</span>
+                    <span class="party-pill">8</span>
+                </div> *@
+
+
+            <hr>
+
+            <section class="select-party-sec">
+                <h6>  <i class="bi bi-calendar  me-2 color_green"></i> Select Date:</h6>
+
+                <!-- Filters -->
+                <div class="filters d-flex">
+                    @foreach (var date in DateList)
+                    {
+
+                        <div class="date-box @(date.Date == SelectedDate.Date ? "active" : "")"
+                             @onclick="() => SelectDate(date)">
+                            <b>@GetDayLabel(date)</b><br />
+                            <small>@date.ToString("dd MMM")</small>
+                        </div>
+                        @* <div class="date-box">
+                            <b>Tomorrow</b><br><small>3 Jan</small>
+                        </div>
+
+                        <div class="date-box">
+                            <b>Tomorrow</b><br><small>3 Jan</small>
+                        </div>
+
+                        <div class="date-box">
+                            <b>Tomorrow</b><br><small>3 Jan</small>
+                        </div>
+
+                        <div class="date-box">
+                            <b>Tomorrow</b><br><small>3 Jan</small>
+                        </div>
+
+                        <div class="date-box">
+                            <b>Tomorrow</b><br><small>3 Jan</small>
+                        </div> *@
+                    }
+                </div>
+
+            </section>
+
+            <hr>
+
+
+
+            <section class="select-time-sec">
+                <h6>  <i class="bi bi-clock  me-2 color_green"></i> Select Time:</h6>
+
+
+                <div class="d-flex gap-2 my-3">
+                    <button class="btn border sel-food-sec @(SelectedMealId == 10 ? "select" : "")"
+                            @onclick="@(() => SelectMeal(10))">
+                        <i class="fa fa-cutlery"></i> Lunch
+                    </button>
+                    <button class="btn border  sel-food-sec @(SelectedMealId == 11 ? "select" : "")"
+                            @onclick="@(() => SelectMeal(11))">
+                        <i class="fa fa-coffee">
+                        </i>  Dinner
+                    </button>
+                </div>
+
+                <div class="time-grid">
+                    @if (FilteredSlots.Any())
+                    {
+                        @foreach (var item in FilteredSlots)
+                        {
+                            <span class="time @(SelectedSlotId == item.SLOT_ID ? "select" : "")"
+                                  @onclick="@(() => SelectSlot(item))">
+                                @FormatTime(item.START_TIME)
+                            </span>
+                            @* <span class="time select"</span>
+                        <span class="time">6:30 PM</span>
+                        <span class="time">7:00 PM</span>
+                        <span class="time">7:30 PM</span>
+                        <span class="time">8:00 PM</span>
+                        <span class="time">8:30 PM</span>
+                        <span class="time">9:30 PM</span>
+                        <span class="time">10:00 PM</span> *@
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">No slots available</span>
+                    }
+
+                </div>
+
+
+            </section>
+
+            <hr>
+
+
+        </div>
+
+    </div>
+    
+</div>
+
+
+<div class="view-cart px-3 text-center bg-white py-3">
+    <div class="booking-details">
+        <span>@GuestCount Guestd</span>
+        <span><i class="bi bi-dot me-2 fs-4"></i> @SelectedSlotTime</span>
+        <span><i class="bi bi-dot me-2 fs-4"></i> @SelectedDate</span>
+    </div>
+
+    <button class="text-center btn-tbl-confirm w-100 mt-2" disabled="@(GuestCount <= 0 || SelectedSlotId == null)"
+            @onclick="HandleSumbit">
+        <i class="bi bi-calendar-check"></i> Confirm Table Booking
+    </button>
+</div>
+
+
+<style>
+    .footer_nav {
+        display: none !important;
+    }
+</style>
+
+
+
+
+
+
+
+@code {
+    async Task GoBack()
+    {
+        await JS.InvokeVoidAsync("history.back");
+    }
+
+    void BookingConfirmed()
+    {
+        Navigation.NavigateTo("/BookingConfirmed");
+    }
+
+}

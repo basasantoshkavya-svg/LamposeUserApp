@@ -1,0 +1,129 @@
+﻿@page "/BookingConfirmed/{DineIn?}"
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+
+
+<div class="page_content">
+    <!-- Success Icon -->
+    <div class="text-center mb-3">
+        <i class="bi bi-check-lg fs-1 tbl-book-check"></i>
+     
+        <h4 class="mt-3">Booking Confirmed!</h4>
+        <p class="text-muted">Your table has been successfully reserved</p>
+    </div>
+
+    <!-- Booking Details -->
+    
+
+        <div class="px-4 border rounded-3">
+            <h6 class="section-title">
+            🍴 Booking Details
+        </h6>
+
+        <div class="detail-row">
+            <span>Booking ID</span><b>Res_@DineInVm.BOOKING_ID</b>
+        </div>
+        <div class="detail-row">
+            <span>Restaurant</span><b>@DineInVm.RESTAURANT_NAME</b>
+        </div>
+        <div class="detail-row">
+            <span>Date & Time</span><b>@DineInVm.BOOKING_DATE</b>
+        </div>
+        <div class="detail-row">
+            <span>Party Size</span><b>@DineInVm.NO_OF_GUESTS Guests</b>
+        </div>
+        @* <div class="detail-row">
+            <span>Contact Person</span><b>Dudu</b>
+        </div> *@
+        @* <div class="detail-row">
+            <span>Phone Number</span><b>868686</b>
+        </div> *@
+        @* <div class="detail-row">
+            <span>Special Requests</span><b>High chair</b>
+        </div> *@
+    </div>
+    
+    <!-- Important Info -->
+
+
+
+
+
+
+
+    <section class="px-4 py-3 mt-3 border rounded-3">
+        <h6>  <i class="bi bi-card-text me-2 color_green "></i> Important Infrmation :</h6>
+
+        <div class="booking-policies mt-3">
+            <div class="policies mb-3">
+                <i class="bi bi-clock  me-2 color_green"></i>
+                <div>
+                    <label>Please arraive on time</label>
+                    <p class="m-0 text-muted fs-8">Table will be held for 15 minitues</p>
+                </div>
+
+            </div>
+
+            <div class="policies mb-3">
+                <i class="bi bi-telephone-fill me-2 eye-blue"></i>
+                <div>
+                    <label>Contact resturant if needed</label>
+                    <p class="m-0 text-muted fs-8">Call ahead if running late</p>
+                </div>
+
+            </div>
+
+            <div class="policies mb-3">
+                <i class="bi bi-x-circle-fill me-2 color-warning"></i>
+                <div>
+                    <label>Free Cancelllation</label>
+                    <p class="m-0 text-muted fs-8">Up to 2 hours before booking</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="px-4 py-3 mt-3 border rounded-3">
+        <h6>  <i class="bi bi-card-text me-2 color_green "></i> Quick Actions :</h6>
+
+        <div class="row g-2">
+            <div class="col-4">
+                <button class="btn btn-orange w-100">
+                    <i class="bi bi-share"></i> Share
+                </button>
+            </div>
+            <div class="col-4">
+                <button class="btn btn-orange w-100">
+                    <i class="bi bi-calendar"></i> Calendar
+                </button>
+            </div>
+            <div class="col-4">
+                <button class="btn btn-orange w-100">
+                    <i class="bi bi-telephone"></i> Call
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CTA Buttons -->
+    <button class="btn outline-orange w-100 mb-2 mt-3">
+        🍽 View Menu & Pre-Order
+    </button>
+
+    <button class="btn outline-blue w-100 mb-3">
+        📍 Get Directions
+    </button>
+
+    <div class="d-flex gap-2 mb-3">
+        <button class="btn btn-light w-50">View All Bookings</button>
+        <button class="btn btn-orange w-50">Done</button>
+    </div>
+
+</div>
+
+

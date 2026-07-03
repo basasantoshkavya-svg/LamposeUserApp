@@ -1,0 +1,765 @@
+﻿@page "/Stay/Stay_Hotels/{PTypeId?}"
+@* @inject NavigationManager Navigation
+@inject IJSRuntime JS *@
+
+
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">
+        @(
+                PropertyTypeId == 1 ? "Hostel" :
+                PropertyTypeId == 2 ? "Bachelor Rooms" :
+                PropertyTypeId == 3 ? "House & Co-Livein" :
+                PropertyTypeId == 4 ? "Hotels" : "" 
+                )
+    </h5>    
+    <i class="fa fa-heart text-danger" style="font-size:18px; width:25px;" onclick="@GoToList"></i>
+
+</div>
+
+
+<div class="page_content">
+    <div class="search_input">
+        <i class="fa fa-search search_icon"></i>
+        <input type="text"
+               class="form-control search_bar"
+               placeholder="search.."
+               value="@SearchText"
+               oninput="@OnSearch" />
+    </div>
+
+
+
+    <section class="carousel_sec mt-3">
+        <div id="myCarousel" class="carousel carousel-stay slide" data-bs-ride="carousel">
+
+            <div class="carousel-indicators">
+                @* <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" ></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button> *@
+                @foreach (var item in BannerList)
+                {
+                    var i = BannerList.IndexOf(item);
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@i" class="@(i == card ? "active" : "a")" aria-current="true" aria-label="Slide 1"></button>
+                }
+            </div>
+            <div class="carousel-inner">
+                @foreach (var item in BannerList)
+                {
+                    var i = BannerList.IndexOf(item);
+                    <div class="carousel-item  @(i == card ? "active" : "a")">
+                        @* <div class="offer-card">
+                 <div class="offer-content">
+                     <div class="offer-card-title">@item.BANNER_TITLE</div>
+
+                     <div class="offer-card-desc">
+                         @item.BANNER_SUBTITLE
+                     </div>
+
+                     <button class="order-btn">Book now</button>
+                 </div>
+                 <img src="@item.BANNER_IMAGE" class="offer-img" />
+             </div> *@
+                        <div class="bnr bnr1">
+
+                            <div class="bnr-left">
+                                <span class="bnr-badge"> @item.BANNER_TITLE</span>
+                                <div>
+                                    <div class="bnr-ttl">@item.BANNER_SUBTITLE</div>
+                                    <div class="bnr-sub">@item.VALID_FROM.ToString("ddd") - @item.VALID_TO.ToString("ddd")  ONLY</div>
+                                </div>
+                                <button class="bnr-cta" style="color: #b71c1c">
+                                    Grab deal
+                                </button>
+                            </div>
+
+                            <div class="bnr-art">
+                                <img src=@item.BANNER_IMAGE"
+                                     alt="Biryani"
+                                     onerror="this.style.display = 'none'" />
+                            </div>
+                        </div>
+                    </div>
+                }
+                @* <div class="carousel-item">
+             <div class="offer-card">
+                 <div class="content">
+                     <div class="offer-card-title">Stay Offers & Hotel Deals</div>
+
+                     <div class="offer-card-desc">
+                         Book hotels and stays with exclusive discounts and rewards.
+                     </div>
+
+                     <button class="order-btn">Book now</button>
+                 </div>
+
+                 <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/426452722.jpg?k=76ae3b462af1eadd770ac26bbe3427a96bbf7b2f468943e360d4cb5cfa119b0b&o="
+                      class="offer-img" />
+             </div>
+         </div>
+         <div class="carousel-item">
+             <div class="offer-card">
+                 <div class="content">
+                     <div class="offer-card-title">Stay Offers & Hotel Deals</div>
+
+                     <div class="offer-card-desc">
+                         Book hotels and stays with exclusive discounts and rewards.
+                     </div>
+
+                     <button class="order-btn">Book now</button>
+                 </div>
+
+                 <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/426452722.jpg?k=76ae3b462af1eadd770ac26bbe3427a96bbf7b2f468943e360d4cb5cfa119b0b&o="
+                      class="offer-img" />
+             </div>
+         </div>
+         <div class="carousel-item">
+             <div class="offer-card">
+                 <div class="content">
+                     <div class="offer-card-title">Stay Offers & Hotel Deals</div>
+
+                     <div class="offer-card-desc">
+                         Book hotels and stays with exclusive discounts and rewards.
+                     </div>
+
+                     <button class="order-btn">Book now</button>
+                 </div>
+
+                 <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/426452722.jpg?k=76ae3b462af1eadd770ac26bbe3427a96bbf7b2f468943e360d4cb5cfa119b0b&o="
+                      class="offer-img" />
+             </div>
+         </div> *@
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev" onclick="@OnClickPrev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next" onclick="@OnClickNext">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Filters -->
+    @*     <div class="pos-sticky-t35">
+        <div class="filters d-flex">
+            <div>
+                <label class="chip chip-active" data-bs-toggle="offcanvas" data-bs-target="#filterCanvas">  <i class="fas fa-sliders-h"></i> Filters </label>
+                <div class="offcanvas offcanvas-bottom filter-bottom-canvas" tabindex="-1" id="filterCanvas" style="height: 50vh;">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">Filters</h5>
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+                    </div>
+
+                    <div class="offcanvas-body" style="background: #f3f3f370;" @key="Model">
+                        <div class="row" style="height:100%">
+
+                            <div class="col-4" style="height: 100%;background: #fff;">
+                                <div class=" pt-2 d-flex flex-column justify-content-between" style="height:-webkit-fill-available;padding: 6px;">
+                                    <ul class="nav nav-tabs1 flex-column nav-tabs1 gap-3">
+                                          @foreach (var header in Model.FilterHeaders)
+                                        {
+                                            <li class="nav-item">
+                                                <a class="nav-link active @(header.Value == 1 ? "active" : "")" data-bs-toggle="tab" href="@GetTabId(header.Value)">@header.Lable</a>
+                                            </li>
+                                        }
+
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <div class="col-8" style="background: #fff;
+ border-left: 1px solid #ddd;">
+                                <div class="tab-content custom-tab-content">
+
+                                    <div id="gender" class="tab-pane fade show active">
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Hostel Type</label>
+                                            @foreach (var item in Model.GenderFilters)
+                                            {
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" checked="@(SelectedGenders.Contains(item.Value))"
+                                                           @onchange="(e => OnGenderChange(e, item.Value))">
+                                                    <label class="form-check-label label-filter" for="male"> @item.Lable</label>
+                                                </div>
+                                            }
+
+
+                                        </div>
+
+
+                                    </div>
+
+                                    <div id="sharing" class="tab-pane fade">
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Sharing Type</label>
+                                            @foreach (var item in Model.SharingFilters)
+                                            {
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" checked="@(SelectedSharing.Contains(item.Value))"
+                                                           @onchange="(e => OnSharingChange(e, item.Value))">
+                                                    <label class="form-check-label label-filter" for="1">@item.Lable</label>
+                                                </div>
+                                            }
+                                        </div>
+
+                                    </div>
+
+
+                                    <div id="price" class="tab-pane fade">
+                                        <div class="range_container">
+                                            <div class="sliders_control">
+                                                <input id="fromSlider" type="range" value="10" min="0" max="100" />
+                                                <input id="toSlider" type="range" value="40" min="0" max="100" />
+                                            </div>
+                                            <div class="form_control">
+                                                <div class="form_control_container">
+                                                    <div class="form_control_container__time">Min</div>
+                                                    <input class="form_control_container__time__input" type="number" id="fromInput" value="10" min="0" max="100" />
+                                                </div>
+                                                <div class="form_control_container">
+                                                    <div class="form_control_container__time">Max</div>
+                                                    <input class="form_control_container__time__input" type="number" id="toInput" value="40" min="0" max="100" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Price</label>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="price1" value="All">
+                                                <label class="form-check-label label-filter" for="price1">All Prices</label>
+                                            </div>
+                                             @foreach (var item in Model.PriceFilters)
+                                            {
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" id="price2" value="500" checked="@(item.Value == 0 ? SelectedMinPrice == null : SelectedMinPrice == item.Value)"
+                                                           @onchange="(e => OnPriceChange(item.Value, item.Value2))">
+                                                    <label class="form-check-label label-filter" for="price2"> @item.Lable</label>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div id="loc" class="tab-pane fade">
+
+                                        <div class="form-group mt-3">
+
+                                            <label class="fw-bold label-filter mb-2">Location</label>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc1" value="Visakhapatnam">
+                                                <label class="form-check-label label-filter" for="loc1">Visakhapatnam</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc2" value="Vizianagaram">
+                                                <label class="form-check-label label-filter" for="loc2">Vizianagaram</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc3" value="Kakinada">
+                                                <label class="form-check-label label-filter" for="loc3">Kakinada</label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" id="loc4" value="Rajahmundry">
+                                                <label class="form-check-label label-filter" for="loc4">Rajahmundry</label>
+                                            </div>
+
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="offcanvas-footer d-flex justify-content-end gap-2 py-2 px-3 border-top bg-white">
+                        <button type="button" class="btn btn_cancel" @onclick="ClearFilters">Clear</button>
+                        <button type="button" class="btn btn-booking w-25" @onclick="ApplyFilters">Apply</button>
+                    </div>
+                </div>
+
+            </div>
+       
+
+       @foreach (var header in Model.FilterHeaders)
+            {
+                <div>
+                    <label class="chip dropdown-toggle" data-bs-toggle="dropdown">
+                        @GetIcon(header.Value) @header.Lable
+                    </label>
+
+                    <ul class="dropdown-menu">
+
+                        @if (header.Value == 1)
+                        {
+                            @foreach (var item in Model.GenderFilters)
+                            {
+                                <li>
+                                    <a class="dropdown-item
+                                                        @(
+                                                                                   item.Value == 0 && !SelectedGenders.Any() ? "active" :
+                                                                                   SelectedGenders.Contains(item.Value) ? "active" : ""
+                                                                                                  )"
+                                   href="javascript:void(0)"
+                                   @onclick="() => ToggleGender(item.Value)">
+                                    @item.Lable
+                                </a>
+                            </li>
+                                        }
+                        }
+
+                        @if (header.Value == 2)
+                        {
+                            @foreach (var item in Model.SharingFilters)
+                            {
+                                <li>
+                                    <a class="dropdown-item
+                                                    @(
+                                                                                  item.Value == 0 && !SelectedSharing.Any() ? "active" :
+                                                                                   SelectedSharing.Contains(item.Value) ? "active" : ""
+                                                                                              )"
+                                   href="javascript:void(0)"
+                                   @onclick="() => ToggleSharing(item.Value)">
+                                    @item.Lable
+                                </a>
+                            </li>
+                                        }
+                        }
+
+                        @if (header.Value == 3)
+                        {
+                            @foreach (var item in Model.PriceFilters)
+                            {
+                                <li>
+                                    <a class="dropdown-item
+                                @(
+                                                                                                  item.Value == 0 && SelectedMinPrice == null ? "active" :
+                                                                                                  SelectedMinPrice == item.Value ? "active" : "" )"
+                           href="javascript:void(0)"
+                           @onclick="() => SelectPrice(item.Value, item.Value2)">
+                            @item.Lable
+                        </a>
+                    </li>
+                                        }
+                        }
+
+                    </ul>
+
+                </div>
+
+            }
+        </div>
+    </div> *@
+
+    <div class="pos-sticky-t35">
+        <!-- Filters -->
+       <div class="filters  d-flex">
+                    <div>
+                        <label class="chip chip-active" data-bs-toggle="offcanvas" data-bs-target="#filterCanvas">  <i class="fas fa-sliders-h"></i> Filters </label>
+                    </div>
+
+
+                    @foreach (var header in Model.FilterHeaders)
+                    {
+                        <div>
+                            <label class="chip dropdown-toggle" data-bs-toggle="dropdown">
+                                @GetIcon(header.Value) @header.Lable
+                            </label>
+
+                            <ul class="dropdown-menu">
+
+                                @if (header.Value == 1)
+                                {
+                                    @foreach (var item in Model.GenderFilters)
+                                    {
+                                        <li>
+                                            <a class="dropdown-item
+                                                                                @(
+                                                                                                                                                                                         item.Value == 0 && !SelectedGenders.Any() ? "active" :
+                                                                                                                                                                                         SelectedGenders.Contains(item.Value) ? "active" : ""
+                                                                                                                                                                                                                                                                                                                                                                                                                                            )"
+                                           href="javascript:void(0)"
+                                           @onclick="() => ToggleGender(item.Value)">
+                                            @item.Lable
+                                        </a>
+                                    </li>
+                                                        }
+                                }
+
+                                @if (header.Value == 2)
+                                {
+                                    @foreach (var item in Model.SharingFilters)
+                                    {
+                                        <li>
+                                            <a class="dropdown-item
+                                                                            @(
+                                                                                                                                                                                        item.Value == 0 && !SelectedSharing.Any() ? "active" :
+                                                                                                                                                                                         SelectedSharing.Contains(item.Value) ? "active" : ""
+                                                                                                                                                                                                                                                                                                                                                                                                                            )"
+                                           href="javascript:void(0)"
+                                           @onclick="() => ToggleSharing(item.Value)">
+                                            @item.Lable
+                                        </a>
+                                    </li>
+                                                        }
+                                }
+
+                                @if (header.Value == 3)
+                                {
+                                    @foreach (var item in Model.PriceFilters)
+                                    {
+                                        <li>
+                                            <a class="dropdown-item
+                                                        @(
+                                                                                                                                                                                                        item.Value == 0 && SelectedMinPrice == null ? "active" :
+                                                                                                                                                                                                        SelectedMinPrice == item.Value ? "active" : "" )"
+                                   href="javascript:void(0)"
+                                   @onclick="() => SelectPrice(item.Value, item.Value2)">
+                                    @item.Lable
+                                </a>
+                            </li>
+                                                        }
+                                }
+
+                            </ul>
+
+                        </div>
+
+                    }
+                
+                </div>
+    </div>
+
+    <div class="row gap-1">
+        <!-- Card 1 -->
+        @foreach (var items in GridData)
+        {
+            <div class="col-12 mb-2">
+                <div class="listing-card card-wrapper">
+
+                  
+
+                    <div id="demo_@items.PROPERTY_ID" class="carousel slide" data-bs-ride="carousel">
+                       
+                        <div class="carousel-indicators">
+                            @if (items.Images != null && items.Images.Count > 0)
+                            {
+                                @for (int i = 0; i < items.Images.Count; i++)
+                                {
+                                    <button type="button"
+                                            data-bs-target="#demo_@items.PROPERTY_ID"
+                                            data-bs-slide-to="@i"
+                                            class="@(i == 0 ? "active" : "")">
+                                    </button>
+                                }
+                            }
+                        </div>
+                        <div class="carousel-inner" @onclick="@(() => GoToHotalDetails(items.PROPERTY_ID))">
+
+                            @if (items.Images != null && items.Images.Count > 0)
+                            {
+                                @for (int i = 0; i < items.Images.Count; i++)
+                                {
+                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                        <img src="@items.Images[i].IMAGE_URL"
+                                             class="d-block slide-cart-ing"
+                                             style="width:100%" />
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="carousel-item active">
+                                   
+                                    <label class="d-block slide-cart-ing"
+                                           style="width:100%">No image preview available</label>
+                                </div>
+                            }
+
+                        </div>
+                       
+
+                        <!-- Left and right controls/icons -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#demo_@items.PROPERTY_ID" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#demo_@items.PROPERTY_ID" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                      
+                    </div>
+
+
+                    <div class="offer-badge"> 25% <small style="font-weight:700; font-size:.62rem;">OFF</small></div>
+
+                    <div class="card-body" @onclick="@(() => GoToHotalDetails(items.PROPERTY_ID))">
+                        <div class="position-relative  stay-fav-icon ">
+                            <div class="property-reviews justify-content-end">
+
+
+                                <i class="fa fa-heart favorite-icon @(items.favstatus == 1 ? "text-danger" : "text-white")"
+                                   style="font-size:18px; cursor:pointer;"
+                                   @onclick="() => ToggleFavourite(items)"
+                                   @onclick:stopPropagation="true">
+                                </i>
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex gap-2 justify-content-between align-items-baseline">
+                                <label class="listing-title w-75 m-0">@items.PROPERTY_NAME</label><br />
+                                <span class="rating">★  @items.AVERAGE_RATING (@items.TOTAL_REVIEWS) <small class="text-muted"> </small></span>
+                            </div>
+
+                            <p class="mb-1 fs-7 add_loc text-muted"><i class="bi bi-geo-alt"></i>@items.ADDRESS @items.CITY @items.STATE @items.PINCODE </p>
+                            @* <span class="status-available m-0"> @items.AVAILABILITY_STATUS</span> *@
+                        </div>
+                        @* <div class="listing-title">Green Valley Hostel</div>
+                        <div class="status-available">Available</div> *@
+
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="price">₹2500/month</div>
+                            <span>Check Availability  -></span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        }
+
+    </div>
+
+
+</div>
+
+
+
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="filterCanvas" style="height:50vh; bottom:0px;">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Filters</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body" @key="Model">
+        <div class="row" style="height:100%">
+
+            <div class="col-4 border-right-1" style="height:100%">
+                <div class="pt-2 d-flex flex-column justify-content-between" style="height:-webkit-fill-available;">
+                    <ul class="nav nav-tabs1 flex-column nav-tabs1 gap-3">
+                        @foreach (var header in Model.FilterHeaders)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(header.Value == 1 ? "active" : "")"
+                                   data-bs-toggle="tab"
+                                   href="@GetTabId(header.Value)">
+                                    @header.Lable
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-8">
+                <div class="tab-content custom-tab-content">
+
+                    <!-- GENDER TAB -->
+                    <div id="gender" class="tab-pane fade show active">
+                        <div class="form-group mt-3">
+
+                            <label class="fw-bold label-filter mb-2">Hostel Type</label>
+
+                            @foreach (var item in Model.GenderFilters)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           checked="@(SelectedGenders.Contains(item.Value))"
+                                           @onchange="(e => OnGenderChange(e, item.Value))" />
+
+                                    <label class="form-check-label label-filter">
+                                        @item.Lable
+                                    </label>
+                                </div>
+                            }
+
+                        </div>
+
+
+                    </div>
+
+                    <div id="sharing" class="tab-pane fade">
+                        <div class="form-group mt-3">
+
+                            <label class="fw-bold label-filter mb-2">Sharing Type</label>
+                            @foreach (var item in Model.SharingFilters)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           checked="@(SelectedSharing.Contains(item.Value))"
+                                           @onchange="(e => OnSharingChange(e, item.Value))" />
+
+                                    <label class="form-check-label label-filter">
+                                        @item.Lable
+                                    </label>
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="price" class="tab-pane fade">
+                        <div class="range_container">
+                            <div class="sliders_control">
+                                <input id="fromSlider" type="range" value="10" min="0" max="100" />
+                                <input id="toSlider" type="range" value="40" min="0" max="100" />
+                            </div>
+                            <div class="form_control">
+                                <div class="form_control_container">
+                                    <div class="form_control_container__time">Min</div>
+                                    <input class="form_control_container__time__input" type="number" id="fromInput" value="10" min="0" max="100" />
+                                </div>
+                                <div class="form_control_container">
+                                    <div class="form_control_container__time">Max</div>
+                                    <input class="form_control_container__time__input" type="number" id="toInput" value="40" min="0" max="100" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+
+                            <label class="fw-bold label-filter mb-2">Price</label>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="price1" value="All">
+                                <label class="form-check-label label-filter" for="price1">All Prices</label>
+                            </div>
+
+                            @foreach (var item in Model.PriceFilters)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="price"
+                                           checked="@(item.Value == 0 ? SelectedMinPrice == null : SelectedMinPrice == item.Value)"
+                                           @onchange="(e => OnPriceChange(item.Value, item.Value2))" />
+
+                                    <label class="form-check-label label-filter">
+                                        @item.Lable
+                                    </label>
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="loc" class="tab-pane fade">
+
+                        <div class="form-group mt-3">
+
+                            <label class="fw-bold label-filter mb-2">Location</label>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="loc1" value="Visakhapatnam">
+                                <label class="form-check-label label-filter" for="loc1">Visakhapatnam</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="loc2" value="Vizianagaram">
+                                <label class="form-check-label label-filter" for="loc2">Vizianagaram</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="loc3" value="Kakinada">
+                                <label class="form-check-label label-filter" for="loc3">Kakinada</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="loc4" value="Rajahmundry">
+                                <label class="form-check-label label-filter" for="loc4">Rajahmundry</label>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="offcanvas-footer d-flex justify-content-between gap-2 p-3 border-top bg-white">
+        <button type="button" class="btn btn_cancel" @onclick="ClearFilters">Clear</button>
+        <button type="button" class="btn btn-booking w-25" @onclick="ApplyFilters">Apply</button>
+    </div>
+</div>
+
+
+
+
+<style>
+    .pos-sticky-t35 {
+        top: 0px;
+    }
+
+    .carousel-control-next, .carousel-control-prev {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 15%;
+        padding: 0;
+        color: #fff;
+        text-align: center;
+        background: 0 0;
+        border: 0;
+        opacity: .5;
+        transition: opacity .15s ease;
+    }
+
+    .view-cart {
+        bottom: 54px;
+    }
+
+    .bnr {
+        width: 100%;
+    }
+</style>

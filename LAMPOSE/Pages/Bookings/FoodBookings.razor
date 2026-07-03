@@ -1,0 +1,354 @@
+﻿@page "/FoodBookings/{BparaId}/{Address_Id?}"
+
+<!-- HEADER -->
+<div class="d-flex align-items-center px-3 py-3 border-bottom bg-white page_header">
+    <button class="btn btn-link p-0 text-dark" aria-label="Back" @onclick="Back">
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Food Bookings</h5>
+</div>
+
+
+<div class="page_content">
+    <div class="tab-content" id="bookingsTabContent">
+
+
+        <!-- TABS (Bootstrap) -->
+        <div class="bg-white border-bottom">
+            <ul class="nav nav-tabs booking_navtabs px-3" id="bookingsTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active py-3 d-flex align-items-center" id="stay-tab" data-bs-toggle="tab" data-bs-target="#stay" type="button" role="tab" aria-controls="stay" aria-selected="true">
+                        <i class="fa-solid fa-utensils me-2"></i> Food
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link py-3 d-flex align-items-center" id="food-tab" data-bs-toggle="tab" data-bs-target="#food" type="button" role="tab" aria-controls="food" aria-selected="false">
+                        <i class="fas fa-glass-cheers me-2"></i> DineIn
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <!-- BOOKING CARD 1 -->
+        <!-- Food BOOKINGS TAB -->
+        <div class="tab-pane fade show active mt-3" id="stay" role="tabpanel" aria-labelledby="stay-tab">
+
+            @foreach (var items in GridData)
+            {
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="restaurant-info">
+                            @* <img src="/css/images/dosa.jpg" alt="Sarvani Sweets" class="restaurant-img"> *@
+                            <div class="restaurant-details">
+                                <h3 class="restaurant-name">@items.RESTAURANT_Name</h3>
+                                <p class="restaurant-location"> @RestaurantVm.AddressLine1</p>
+                            </div>
+                        </div>
+                        <span class="status-badge"> @GetOrderStatusText(items.ORDER_STATUS) </span>
+                    </div>
+
+                    <div class="side-list-head" data-bs-toggle="collapse"
+                         data-bs-target="#demo-@items.ORDER_ID" @onclick="@(() => OrderItemList(items.ORDER_ID))">
+                        <span><i class="bi bi-backpack4-fill me-1"></i> Details</span>
+
+                        <div class="d-flex gap-2">
+                            <label class="">@items.OItemsCount Items</label>
+                            <i class="bi bi-chevron-down">
+
+
+                            </i>
+                        </div>
+
+                    </div>
+                    <div id="demo-@items.ORDER_ID" class="collapse">
+
+                        @foreach (var item in OrderItmLst.Where(x => x.ORDER_ID == items.ORDER_ID))
+                        {
+                            <div class="item-card">
+                                <div class="item-header">
+                                    <span class="item-name">
+                                        <span class="veg-dot"></span>
+                                        <span class="qty-badge">@item.QUANTITY x</span>
+                                        @item.ITEM_NAME
+                                    </span>
+
+                                    <span class="item-price">₹@item.ITEM_PRICE</span>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+
+
+                    <div class="side-list-head" data-bs-toggle="collapse"
+                         data-bs-target="#bill-@items.ORDER_ID">
+                        <span class="total-price"><i class="bi bi-receipt me-2"></i> Total Bill</span>
+                        <div class="d-flex gap-2">
+                            <label class="">₹@items.TOTAL_AMOUNT</label>
+                            <i class="bi bi-chevron-down">
+
+                            </i>
+                        </div>
+                    </div>
+
+                    <div class="bill-summaray">
+                        <div id="bill-@items.ORDER_ID" class="collapse">
+                            <div class="item-card">
+                                <div class="item-header">
+                                    <span class="item-name">Taxes</span>
+                                    <span class="item-price">₹0</span>
+                                </div>
+                            </div>
+
+                            <div class="item-card">
+                                <div class="item-header">
+                                    <span class="item-name">Discount</span>
+                                    <span class="item-price">₹-150</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*            <div class="order-items">
+                        <div class="d-flex justify-content-between">
+                            <div class="order-item">
+                                <span class="quantity-badge">2 X</span>
+                                <span>Samosa Chat</span>
+                            </div>
+                            <button class="show-more-btn" data-bs-toggle="collapse" data-bs-target="#otherItems" style="border: none;
+            background: white;">
+                                <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                        </div>
+
+                        <div class="collapse" id="otherItems">
+                            <div class="order-item">
+                                <span class="quantity-badge">1 X</span>
+                                <span>Masala Pav Bhaji</span>
+                            </div>
+                        </div>
+
+
+                    </div> *@
+
+
+
+
+
+                    <div class="ratings-section">
+                        <div class="rating-group border-right-1">
+                            <p class="rating-label">Your Food Rating</p>
+                            <div class="stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    int rating = i;
+
+                                    bool isDisabled =
+                                    IsFoodRatingSubmitted.ContainsKey(items.ORDER_ID)
+                                    && IsFoodRatingSubmitted[items.ORDER_ID];
+
+                                    <i class="fa-star
+                                @(SelectedFoodRatings.ContainsKey(items.ORDER_ID)
+                                                                                                                             && SelectedFoodRatings[items.ORDER_ID] >= rating
+                                                                                                                             ? "fa-solid filled"
+                                                                                                                             : "fa-regular empty")
+        @(isDisabled ? "disabled-star" : "")"
+                               @onclick='async () =>
+                                                                                                     {
+                                           if (!isDisabled)
+                                           {
+                                               SelectedFoodRatings[items.ORDER_ID] = rating;
+
+                                               await FoodRatings(items, "FOOD", rating);
+                                           }
+                                       }'>
+                                      </i>
+                                }
+                            </div>
+                        </div>
+                        <div class="rating-group">
+                            <p class="rating-label">Delivery Rating</p>
+                            <div class="stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    int rating = i;
+
+                                    bool isDisabled =
+                                    IsDeliveryRatingSubmitted.ContainsKey(items.ORDER_ID)
+                                    && IsDeliveryRatingSubmitted[items.ORDER_ID];
+
+                                    <i class="fa-star
+                                @(SelectedDeliveryRatings.ContainsKey(items.ORDER_ID)
+                                                                                                                             && SelectedDeliveryRatings[items.ORDER_ID] >= rating
+                                                                                                                             ? "fa-solid filled"
+                                                                                                                             : "fa-regular empty")
+        @(isDisabled ? "disabled-star" : "")"
+                               @onclick='async () =>
+                                                                                                     {
+                                           if (!isDisabled)
+                                           {
+                                               SelectedDeliveryRatings[items.ORDER_ID] = rating;
+
+                                               await FoodRatings(items, "DELIVERY", rating);
+                                           }
+                                       }'>
+                                      </i>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    @* <button class="reorder-btn">REORDER ›</button> *@
+
+                    <div class="order-footer">
+                        <span class="order-date">Ordered:@items.ORDER_DATE</span>
+                        <span class="bill-info">Bill Total: <strong class="bill-amount">₹@items.TOTAL_AMOUNT</strong></span>
+                    </div>
+
+
+                </div>
+            }
+
+            @* @foreach (var items in GridData)
+            {
+                <div class="border booking-card shadow-sm p-3 mb-3 bg-white rounded-4">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="fw-semibold mb-1">@items.RESTAURANT_Name</h5>
+                        <span class="status-badge confirmed">Delivered</span>
+                    </div>
+                    <p class="text-muted m-0">
+                        <i class="fa-solid fa-location-dot me-1"></i>
+                        Chicken Biryani, Paneer Butter Masala
+                    </p>
+
+                    <p class="small text-muted">
+                        <i class="fa fa-clock-o"></i> @items.ORDER_DATE
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <p class="fw-bold fs-5"> ₹ @items.TOTAL_AMOUNT</p>
+                        <p class="text-muted small">#@items.ORDER_CODE</p>
+                    </div>
+                </div>
+
+            } *@
+        </div>
+        <div class="tab-pane fade mt-3" id="food" role="tabpanel" aria-labelledby="food-tab">
+            <!-- Dinein ORDER 1 -->
+            @foreach (var items in Slotlist)
+            {
+                <div class="border booking-card shadow-sm p-3 mb-3 bg-white rounded-4">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="fw-semibold mb-1">@items.RESTAURANT_NAME </h5>
+                        <span class="status-badge confirmed" @onclick="() => DinePay(items.BOOKING_ID)">Pay Now</span>
+                    </div>
+                    @* <p class="text-muted m-0">
+                    <i class="fa-solid fa-location-dot me-1"></i>
+                    Chicken Biryani, Paneer Butter Masala
+                </p> *@
+
+                    <p class="small text-muted">
+                        <i class="fa fa-clock-o"></i> @items.BOOKING_DATE
+                    </p>
+
+                    @* <div class="d-flex justify-content-between align-items-center mt-3">
+                    <p class="fw-bold fs-5"> ₹ 180</p>
+                    <p class="text-muted small">#FD987654</p>
+                </div> *@
+                </div>
+            }
+
+            @* <div class="border booking-card shadow-sm p-3 mb-3 bg-white rounded-4">
+                <div class="d-flex justify-content-between">
+                    <h5 class="fw-semibold mb-1">South Indian Delight</h5>
+                    <span class="status-badge confirmed">Delivered</span>
+                </div>
+                <p class="text-muted m-0">
+                    <i class="fa-solid fa-location-dot me-1"></i>
+                    Chicken Biryani, Paneer Butter Masala
+                </p>
+
+                <p class="small text-muted">
+                    <i class="fa fa-clock-o"></i> 2025-11-07 14:30
+                </p>
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <p class="fw-bold fs-5"> ₹ 180</p>
+                    <p class="text-muted small">#FD987654</p>
+                </div>
+            </div> *@
+
+
+        </div>
+    </div>
+</div>
+<style>
+
+
+    .disabled-star {
+        pointer-events: none;
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .order-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+
+
+    .restaurant-name {
+        padding: 0px;
+        box-shadow: none;
+    }
+
+
+
+    .rating-label {
+        width: 117px;
+        text-align: left;
+        font-size: 14px;
+        margin: 5px 0px;
+    }
+
+    .order-items {
+        margin: 0px;
+    }
+
+    .status-badge {
+        padding: 3px 9px;
+    }
+    /* Responsive */
+    @@media (max-width: 576px) {
+        .order-card {
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .stars i {
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 4px;
+            transition: 0.2s;
+        }
+
+        .empty {
+            color: #d1d5db;
+        }
+
+        .filled {
+            color: #fbbf24;
+        }
+
+        .stars i:hover {
+            transform: scale(1.1);
+        }
+    }
+</style>
+
+
+
